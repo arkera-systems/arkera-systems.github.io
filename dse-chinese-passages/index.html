@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文言經典 · 兩日複習框架 — HKDSE</title>
+<style>
+:root{
+  --bg:#1a1b26; --panel:#1f2335; --panel2:#24283b; --border:#2f354d; --border2:#414868;
+  --text:#c0caf5; --muted:#787c99; --muted2:#565f89; --quote:#a9b1d6;
+  --blue:#7aa2f7; --green:#9ece6a; --cyan:#7dcfff; --purple:#bb9af7; --orange:#e0af68;
+  --red:#f7768e; --yellow:#e0af68; --teal:#73daca;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);
+ font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+ font-size:15px;line-height:1.75;padding-bottom:64px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(26,27,38,.92);
+ border-bottom:1px solid var(--border);backdrop-filter:blur(6px)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding:10px 20px}
+.topbar .title{font-weight:700;font-size:15px;letter-spacing:.02em}
+.topbar .title small{color:var(--muted);font-weight:400;margin-left:8px;font-size:12px}
+.topbar .spacer{flex:1}
+.btn{background:var(--panel2);color:var(--text);border:1px solid var(--border2);
+ border-radius:6px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+
+/* header */
+header{padding:44px 0 28px;border-bottom:1px solid var(--border);margin-bottom:32px}
+h1{font-size:26px;font-weight:700;letter-spacing:.02em}
+h1 .accent{color:var(--blue)}
+.subtitle{color:var(--muted);margin-top:8px;font-size:14px}
+.kicker{color:var(--muted2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+
+/* sections */
+section{margin-bottom:40px}
+h2{font-size:18px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+h2 .bar{width:4px;height:18px;border-radius:2px;background:var(--blue);flex:none}
+.sec-note{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+
+/* framework box */
+.frame{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.frame .big{font-size:16px;font-weight:700;letter-spacing:.02em;margin-bottom:12px}
+.frame .big b{color:var(--cyan)}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.q{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px}
+.q b{display:block;color:var(--blue);margin-bottom:2px;font-size:12.5px}
+
+/* spine table */
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel);
+ border:1px solid var(--border);border-radius:10px;overflow:hidden}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--panel2);color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.05em}
+tr:last-child td{border-bottom:none}
+td b{color:var(--text)}
+
+/* spine section header */
+.spine-head{display:flex;align-items:baseline;gap:12px;margin:44px 0 14px;padding-bottom:10px;
+ border-bottom:1px solid var(--border2)}
+.spine-head .tag{font-size:12px;font-weight:700;letter-spacing:.08em;padding:2px 10px;border-radius:20px;flex:none}
+.spine-head h3{font-size:16.5px;font-weight:700}
+.spine-head .idea{color:var(--muted);font-size:13px}
+.spA .tag{background:rgba(122,162,247,.15);color:var(--blue);border:1px solid rgba(122,162,247,.4)}
+.spB .tag{background:rgba(158,206,106,.15);color:var(--green);border:1px solid rgba(158,206,106,.4)}
+.spC .tag{background:rgba(125,209,255,.15);color:var(--cyan);border:1px solid rgba(125,209,255,.4)}
+.spD .tag{background:rgba(187,154,247,.15);color:var(--purple);border:1px solid rgba(187,154,247,.4)}
+.spE .tag{background:rgba(224,175,104,.15);color:var(--orange);border:1px solid rgba(224,175,104,.4)}
+
+/* card */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;
+ padding:22px 24px;margin-bottom:18px}
+.card-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.card-head h4{font-size:17.5px;font-weight:700;letter-spacing:.02em}
+.card-head .author{color:var(--muted);font-size:13px}
+.card-head .mini{margin-left:auto;font-size:11.5px;color:var(--muted2);letter-spacing:.06em}
+.thesis{background:var(--panel2);border-left:3px solid var(--blue);border-radius:0 6px 6px 0;
+ padding:8px 14px;margin-bottom:16px;font-size:14px}
+.thesis .lbl{color:var(--muted);font-size:11.5px;letter-spacing:.1em;margin-right:8px}
+.spA .thesis{border-left-color:var(--blue)} .spB .thesis{border-left-color:var(--green)}
+.spC .thesis{border-left-color:var(--cyan)} .spD .thesis{border-left-color:var(--purple)}
+.spE .thesis{border-left-color:var(--orange)}
+
+.block-label{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin:14px 0 8px}
+
+/* structure flow */
+.flow{list-style:none;counter-reset:st}
+.flow li{counter-increment:st;display:flex;gap:10px;padding:5px 0;font-size:13.5px;align-items:baseline}
+.flow li::before{content:counter(st);flex:none;width:20px;height:20px;border-radius:50%;
+ background:var(--panel2);border:1px solid var(--border2);color:var(--muted);
+ font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;
+ transform:translateY(3px)}
+.flow b{color:var(--text);margin-right:6px;white-space:nowrap}
+.flow .arr{color:var(--muted2)}
+
+/* techniques */
+.techs{display:grid;gap:8px}
+.tech{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:13.5px}
+.tech b{display:inline-block;margin-right:8px}
+.spA .tech b{color:var(--blue)} .spB .tech b{color:var(--green)} .spC .tech b{color:var(--cyan)}
+.spD .tech b{color:var(--purple)} .spE .tech b{color:var(--orange)}
+.tech span{color:var(--quote)}
+
+/* quotes */
+.quotes{list-style:none}
+.quotes li{padding:6px 0 6px 14px;border-left:2px solid var(--border2);margin-bottom:6px}
+.quotes q{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:14.5px;color:#e7e9f6;quotes:none}
+.quotes .use{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+
+/* details */
+details{margin-top:14px;border-top:1px dashed var(--border2);padding-top:10px}
+summary{cursor:pointer;color:var(--muted);font-size:13px;user-select:none;list-style:none}
+summary::before{content:"▸ ";color:var(--blue)}
+details[open] summary::before{content:"▾ "}
+summary:hover{color:var(--text)}
+.deep{margin-top:10px;font-size:13.5px}
+.deep li{margin:6px 0 6px 2px;list-style:none;padding-left:2px}
+.deep li::before{content:"—";color:var(--muted2);margin-right:8px}
+.deep .bad{color:var(--red);font-weight:600}
+.deep .good{color:var(--teal);font-weight:600}
+
+/* plan */
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.plan-grid{grid-template-columns:1fr}.qgrid{grid-template-columns:1fr}}
+.plan{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.plan h4{font-size:14.5px;margin-bottom:4px}
+.plan .sub{color:var(--muted);font-size:12.5px;margin-bottom:10px}
+.plan ol{margin-left:18px;font-size:13px}
+.plan ol li{margin-bottom:5px}
+.rule{margin-top:14px;background:rgba(247,118,142,.08);border:1px solid rgba(247,118,142,.3);
+ border-radius:8px;padding:10px 14px;font-size:13px;color:#f3c0c8}
+
+/* trap table */
+td .x{color:var(--red);font-weight:600}
+td .v{color:var(--teal);font-weight:600}
+
+footer{border-top:1px solid var(--border);margin-top:48px;padding-top:20px;color:var(--muted2);font-size:12.5px;text-align:center}
+
+@media print{
+ body{background:#fff;color:#111}
+ .topbar,.btn{display:none}
+ .card,.frame,.plan{border-color:#ccc;background:#fff;break-inside:avoid}
+ .thesis{background:#f4f4f4}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div class="title">文言經典 · 兩日複習<small>HKDSE 卷一 閱讀</small></div>
+  <div class="spacer"></div>
+  <button class="btn" onclick="toggleAll(true)">全部展開</button>
+  <button class="btn" onclick="toggleAll(false)">全部收起</button>
+</div></div>
+<div class="wrap">
+<header>
+  <div class="kicker">HKDSE CHINESE · READING · CLASSICAL TEXTS</div>
+  <h1>文言經典 <span class="accent">兩日複習框架</span></h1>
+  <div class="subtitle">12 課文 · 15 篇作品 · 5 大主脈 · 每課：主旨 → 結構 → 易記手法 ×3 → 招牌句 → 可展開的深入細節</div>
+</header>
+
+<section id="framework">
+  <h2><span class="bar"></span>萬用框架 — 先背這個，不是背課文</h2>
+  <div class="sec-note">每課文 = 3 個問題；每答案 = 4 個槽位。工作記憶只容 ~5 個塊，所以先記 5 條主脈。</div>
+  <div class="frame">
+    <div class="big">1 主旨 → 3 結構步 → 1 手法族 → 2 金句</div>
+    <div class="qgrid">
+      <div class="q"><b>Q1 為何寫</b>寫作動機／主旨 — 諫君？說理？貶謫？懷古？</div>
+      <div class="q"><b>Q2 怎樣寫</b>結構步 ＋ 手法 — 先敘後議？借景抒情？對比？</div>
+      <div class="q"><b>Q3 寫什麼</b>內容／論點 — 中心論點、形象、情懷</div>
+    </div>
+  </div>
+</section>
+
+<section id="spines">
+  <h2><span class="bar" style="background:var(--green)"></span>5 大記憶主脈</h2>
+  <table>
+    <tr><th>#</th><th>主脈</th><th>課文</th><th>唯一核心</th></tr>
+    <tr><td><b style="color:var(--blue)">A</b></td><td><b>諫君</b> — 說服君主</td><td>出師表、六國論</td><td>直接（宜／不宜）vs 借古諷今</td></tr>
+    <tr><td><b style="color:var(--green)">B</b></td><td><b>說理</b> — 論學·論德·論道</td><td>勸學、師說、魚我所欲、論仁論孝論君子、逍遙遊</td><td>比喻＋對比＋正反論證（B1 方法論／B2 人性論／B3 寓言說理）</td></tr>
+    <tr><td><b style="color:var(--cyan)">C</b></td><td><b>貶謫山水</b> — 景 → 情 → 理</td><td>岳陽樓記、始得西山宴遊記</td><td>借景抒情；以物喜 vs 不以物喜</td></tr>
+    <tr><td><b style="color:var(--purple)">D</b></td><td><b>詩詞</b> — 情 × 景</td><td>山居秋暝、月下獨酌、登樓、念奴嬌、聲聲慢、青玉案</td><td>借景／觸景生情；以樂景反襯哀情</td></tr>
+    <tr><td><b style="color:var(--orange)">E</b></td><td><b>史傳</b> — 人物 via 事件</td><td>廉頗藺相如列傳</td><td>三事件 → 一形象；襯托＋矛盾衝突</td></tr>
+  </table>
+</section>
+
+<section id="plan">
+  <h2><span class="bar" style="background:var(--orange)"></span>兩日計劃</h2>
+  <div class="plan-grid">
+    <div class="plan">
+      <h4>Day 1 — Encode（先結構，後字词）</h4>
+      <div class="sub">每課 20 分鐘：只讀 主旨→內容總結→作品賞析，然後默寫</div>
+      <ol>
+        <li><b>0:00–0:15</b> 憑記憶抄寫 5 主脈表，對答案</li>
+        <li><b>0:15–1:30</b> Spine A＋B（6 課）— 每課 20 分鐘：讀主旨→內容→賞析，然後默寫 論點／結構步／手法／金句。<b>唔好標色</b></li>
+        <li><b>1:30–1:50</b> 休息＋空白紙回想 A＋B</li>
+        <li><b>1:50–3:10</b> Spine C＋D＋E — 同樣 20 分鐘協議（詩詞每首：情＋景＋手法＋典故）</li>
+        <li><b>3:10–3:25</b> 空白紙回想 C＋D＋E</li>
+        <li><b>3:25–4:45</b> 詩詞加操：每首寫 情（1 字）＋景＋手法＋1 典故</li>
+        <li><b>4:45–5:15</b> 詞解 30 項快閃：遮答案， aloud 講出所有粗體字解釋；錯的 repeat</li>
+      </ol>
+    </div>
+    <div class="plan">
+      <h4>Day 2 — Retrieve + Write（真正取分的日子）</h4>
+      <div class="sub">今日唔再讀原文 — 只係回想、寫、對答案</div>
+      <ol>
+        <li><b>0:00–0:45</b> 冷回想：11 課 × 90 秒，只講 主旨＋結構步。漏的全部寫上一張 <b>A5 紙</b></li>
+        <li><b>0:45–2:00</b> <b>陷阱 drill</b>（下表）— 全日最高價值的一小時</li>
+        <li><b>2:00–3:00</b> 限時寫 4 篇完整答案：借古諷今 ×1、手法＋說明 ×1、形象／對比 ×1、比較兩文 ×1</li>
+        <li><b>3:00–3:30</b> 對準答案自我評分 — 數要點命中，唔係感覺良好</li>
+        <li><b>3:30–4:15</b> 用原文措辭重写最差的 2 篇</li>
+        <li><b>4:15–4:45</b> 最後一遍：只看 A5 紙。然後收工</li>
+      </ol>
+      <div class="rule">規則：Day 2 唔准再讀 source doc。只有回想、寫、對答案。</div>
+    </div>
+  </div>
+</section>
+
+<div class="spA">
+  <div class="spine-head">
+    <span class="tag">SPINE A</span>
+    <h3>諫君 — 說服君主</h3>
+    <span class="idea">直接勸諫 (宜/不宜) vs 借古諷今</span>
+  </div>
+  
+<div class="card spA">
+  <div class="card-head"><h4>六國論</h4><span class="author">蘇洵</span><span class="mini">Spine A</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>諫北宋勿輸幣求和 — 六國破滅，弊在賂秦；勿重蹈六國覆轍。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>開門見山立論</b>「六國破滅，非兵不利，戰不善，弊在賂秦」— 一句立中心論點 + 兩分論點</span></li><li><span><b>正面論證 (賂秦者)</b>「賂秦而力虧，破滅之道也」— 割地事秦如抱薪救火，助長秦欲</span></li><li><span><b>反面補充 (不賂者)</b>「不賂者以賂者喪，蓋失強援，不能獨完」— 燕趙後亡，仍因失去強援</span></li><li><span><b>假設反證</b>若六國各保其地、禮天下之才、同心抗秦 → 「秦人食之不得下嚥」</span></li><li><span><b>借古諷今收結</b>「為國者無使為積威之所劫」— 全文無一字提北宋，諷刺力最強</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>借古諷今</b><span>全文不直評北宋，以六國賂秦亡國為鏡 — 答「寫作動機／用意」必寫</span></div><div class="tech"><b>比喻論證</b><span>「以地事秦，猶抱薪救火，薪不盡，火不滅」— 抽象道理形象化</span></div><div class="tech"><b>設問</b><span>「或曰：六國互喪，率賂秦耶？」自設自答，補充論點、重申「弊在賂秦」</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「六國破滅，非兵不利，戰不善，弊在賂秦。」</q><span class="use">中心論點 — 必背必默，開頭直接搬入答案</span></li><li><q>「不賂者以賂者喪，蓋失強援，不能獨完。」</q><span class="use">解釋第二分論點 — 「為什麼不賂秦也亡？」的標準答案</span></li><li><q>「以地事秦，猶抱薪救火。」</q><span class="use">比喻論證例 — 問修辭／論證方法時引用</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>陷阱：<span class="bad">✗ 蘇洵直接批評北宋</span> → <span class="good">✓ 全文無一字提及北宋，靠借古諷今</span>（答動機題最易中伏）</li><li>加分位：先破後立 — 破「兵不利、戰不善」之俗見，立「弊在賂秦」</li><li>感情線：「嗚呼」「悲夫」— 為六國錯失反敗為勝而婉惜，實對積弱北宋的控訴</li></ul></details>
+</div>
+<div class="card spA">
+  <div class="card-head"><h4>出師表</h4><span class="author">諸葛亮</span><span class="mini">Spine A</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>勉後主發憤圖強、復興漢室 — 兼報先帝知遇、表忠貞之志。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>分析形勢</b>不利：先帝崩殂、天下三分、益州疲弊；有利：文臣不懈於內、武將忘身於外</span></li><li><span><b>四項勸勉</b>① 虛懷納諫（不宜妄自菲薄、引喻失義）② 賞罰分明（宮中府中俱為一體，陟罰臧否不宜異同）③ 選用賢能（董允等，咸宜，以侍中）④ 親賢遠佞（先漢興隆 vs 後漢傾頹）</span></li><li><span><b>表明心志</b>「受任於敗軍之際，奉命於危難之間」— 出師目的 + 報先帝、忠陛下之職分</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>情理兼備</b><span>動之以情（追先帝殊遇、三顧草廬）＋說之以理（形勢分析）— 勸諫效果強</span></div><div class="tech"><b>對比論證</b><span>「親賢臣，遠小人→先漢興隆」vs「親小人，遠賢臣→後漢傾頹」— 史例對比警惕後主</span></div><div class="tech"><b>語氣得體</b><span>父執身份告誡＋臣子之禮 — 不卑不亢；散中有駢，用詞樸素</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「親賢臣，遠小人，此先漢所以興隆也。」</q><span class="use">四項勸勉之核心 — 對比論證招牌句</span></li><li><q>「先帝不以臣卑鄙，猥自枉屈，三顧臣於草廬之中。」</q><span class="use">情理兼備之「情」— 動之以情例證</span></li><li><q>「受任於敗軍之際，奉命於危難之間。」</q><span class="use">表明心志 — 答「出師目的／忠貞形象」用</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>陷阱：<span class="bad">✗ 文末提先帝遺詔＝說明北伐目的</span> → <span class="good">✓ 是勉後主振作、繼承遺志</span></li><li>加分位：開首分析形勢的目的 — 強調形勢危急使後主警惕，並藉有利條件鼓舞士氣（廣開言路）</li><li>文風：甚少艱深用字、不用典故 — 「樸素雅淡」「散中有駢」</li></ul></details>
+</div>
+</div>
+
+<div class="spB">
+  <div class="spine-head">
+    <span class="tag">SPINE B</span>
+    <h3>說理 — 論學·論德·論道</h3>
+    <span class="idea">比喻 + 對比 + 正反論證</span>
+  </div>
+  
+<div class="card spB">
+  <div class="card-head"><h4>勸學（節錄）</h4><span class="author">荀子</span><span class="mini">Spine B</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>學不可以已 — 借助外物、積累不舍專一，博學日參則知明而行無過。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>開篇立論</b>君子曰「學不可以已」— 學習永無止境</span></li><li><span><b>學習的意義</b>連用五喻：青出於藍／冰寒於水／輮木為輪／木受繩則直／金就礪則利 → 博學而日參省乎己</span></li><li><span><b>學習的方法</b>善假於物：登高而招／順風而呼／假輿馬／假舟楫 — 君子生非異也，善假於物也</span></li><li><span><b>學習的態度</b>積累（積土成山、風雨興焉）→ 不舍（騏驥一躍 vs 駑馬十駕；鍥而不舍金石可鏤）→ 專一（螾用心一 vs 蟹用心躁）</span></li><li><span><b>結語</b>勸勉：君子博学而日參省乎己，則知明而行無過</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>博喻</b><span>一連五個生活化比喻說明抽象意義 — 答「如何說理」的萬能例</span></div><div class="tech"><b>對比論證</b><span>三組強烈對比：騏驥/駑馬（不舍）、螾/蟹（專一）、積/不積 — 突顯事理、加強氣勢</span></div><div class="tech"><b>排比對偶＋句式錯落</b><span>四字句居多，似對非對（「取之於藍」vs「水為之」）— 氣勢磅礡</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「青，取之於藍，而青於藍。」</q><span class="use">學習意義 — 比喻可提升、超越本源</span></li><li><q>「君子生非異也，善假於物也。」</q><span class="use">學習方法核心句 — 「藉助外物」的標準表述</span></li><li><q>「鍥而不舍，金石可鏤。」</q><span class="use">學習態度「不舍」— 堅持之喻</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>陷阱：<span class="bad">✗ 騏驥/駑馬＝用心專一</span> → <span class="good">✓ 論「不舍」（堅持）；螾/蟹才是專一</span></li><li>口訣：態度三項 <b>累 — 舍 — 一</b>（積累、不舍、專一）；方法一項：<b>假於物</b></li><li>「木受繩則直」「金就礪則利」→ 博學＋日參省己 → 知明而行無過（問比喻目的必答此）</li></ul></details>
+</div>
+<div class="card spB">
+  <div class="card-head"><h4>師說</h4><span class="author">韓愈</span><span class="mini">Spine B</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>貶「恥從師」歪風，宣揚從師之道 — 道之所存，師之所存也。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>正面立論</b>師之職責（傳道受業解惑）→ 從師之必要（人非生而知之，孰能無惑）→ 擇師之原則（道之所存，師之所存；無貴無賤，無長無少）</span></li><li><span><b>反面對比一</b>古之學者（為己、從師而問）vs 今之學者（為他人、句讀之不知惑之不解 — 小學而大遺）</span></li><li><span><b>反面對比二</b>巫醫樂師百工之人（不恥相師）vs 士大夫之族（位卑則足羞，官盛則近諛）— 智乃反不能及</span></li><li><span><b>孔子例證</b>孔子師郯子、萇弘、師襄、老聃＋引「三人行，則必有我師」— 聖人尚且從師</span></li><li><span><b>寫作缘起</b>余嘉其能行古道，作《師說》以貽李蟠</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>對比論證</b><span>兩組對比（古/今學者；百工/士大夫）— 論證從師重要、不從師之愚昧</span></div><div class="tech"><b>舉例論證</b><span>孔子從師事 — 連「萬世師表」都虛心從師，常人更有理由從師</span></div><div class="tech"><b>引用＋排句散句</b><span>引孔子言增強說服力；排句與散句夾用（「生乎吾前……」）— 節奏感與氣勢</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「道之所存，師之所存也。」</q><span class="use">擇師原則 — 全文核心句，必背</span></li><li><q>「師者，所以傳道受業解惑也。」</q><span class="use">師之職責 — 開篇定義，答「老師的作用」</span></li><li><q>「位卑則足羞，官盛則近諛。」</q><span class="use">士大夫心病 —  contrasts 例證，點出歪風根源</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>陷阱①：<span class="bad">✗ 「古道」＝精通儒家學問</span> → <span class="good">✓ 指古人「從師學習」的風尚</span></li><li>陷阱②：<span class="bad">✗ 《師說》的「君子」符合《論語》君子</span> → <span class="good">✓ 不符合 — 文中君子重面子、不肯虛心從師</span></li><li>感情：歎詞（嗟乎／嗚呼）＋反問（孰能無惑）＋肯定語氣（吾未見其明也）— 憤慨不滿溢於言表</li></ul></details>
+</div>
+<div class="card spB">
+  <div class="card-head"><h4>魚我所欲也</h4><span class="author">《孟子》</span><span class="mini">Spine B</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>義重於生 — 人所欲有甚於生、所惡有甚於死，人皆有本心，賢者能勿喪；舍生取義。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>比喻引論</b>魚與熊掌不可得兼 → 舍魚取熊掌；生與義不可得兼 → 舍生取義</span></li><li><span><b>正面論證</b>所欲有甚於生（義）、所惡有甚於死（不義）→ 非獨賢者有是心也，人皆有之</span></li><li><span><b>例證</b>一簞食一豆羹 — 行道之人弗受、乞人不屑（呼爾而與之／蹴爾而與之）— 義重於生之實例</span></li><li><span><b>反面論證</b>萬鍾則不辨禮義而受之 — 鄉為身死而不受，今為宮室之美／妻妾之奉／所識窮乏者得我而為之</span></li><li><span><b>結論</b>「是亦不可以已乎？此之謂失其本心。」</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>比喻引論</b><span>魚／熊掌喻生／義 — 開篇即令抽象選擇形象化，邏輯立於不敗</span></div><div class="tech"><b>正反論證＋對比</b><span>正面：人皆有舍生取義之心；反面：見利忘義失本心。簞豆 vs 萬鍾 — 小義與大節對比</span></div><div class="tech"><b>排比＋反詰</b><span>三個「鄉為身死而不受」排比＋「是亦不可以已乎」反詰 — 氣勢磅礡、諷刺強烈</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「生，亦我所欲也；義，亦我所欲也。二者不可得兼，舍生而取義者也。」</q><span class="use">核心論點 — 必背，答「主張」用</span></li><li><q>「萬鍾則不辨禮義而受之，萬鍾於我何加焉？」」</q><span class="use">反面論證例 — 「見利忘義」的標準表述</span></li><li><q>「此之謂失其本心。」</q><span class="use">結句 — 解釋「為什麼會失本心」</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>加分位：「是心」＝「本心」— 同指羞惡之心、能舍生取義之心</li><li>失本心原因：<span class="good">後天環境（富貴宮室妻妾之奉）誘惑，非本性不善</span> — 問「是否出於本性」答此</li><li>孟子文風：邏輯性強＋氣勢磅礡（排比、反問）— 答「寫作特色」用</li></ul></details>
+</div>
+<div class="card spB">
+  <div class="card-head"><h4>論仁、論孝、論君子</h4><span class="author">《論語》</span><span class="mini">Spine B</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>仁者修養（克己復禮）· 孝道（敬·諫·記年）· 君子與小人之分。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>仁 — 綱與目</b>綱：克己復禮為仁 → 目：非禮勿言、勿動、勿視、勿聽 → 為仁由己（意志堅定的必要性）</span></li><li><span><b>仁者品德</b>仁者愛人／知者利仁（動機有別：仁者發自內心，知者圖利）→ 恭寬信敏惠 → 殺身成仁（環境不變：貧富、倉卒、顛沛、生死一以貫之）</span></li><li><span><b>孝 — 四層</b>無違（禮）→ 敬（「不敬，何以別乎」）→ 諫（事父母幾諫，勞而不怨）→ 記年（父母之年，一喜一懼）</span></li><li><span><b>君子 — 對比</b>君子坦蕩蕩 vs 小人長戚戚；和而不同 vs 同而不和；周而不比 vs 比而不周；求諸己 vs 求諸人</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>對比</b><span>君子／小人層層對比 — 「君子」形象的答題骨架</span></div><div class="tech"><b>言簡意賅</b><span>簡練語言載深刻思想 — 殺身成仁、成人之美等已成成語（答「體裁特點」）</span></div><div class="tech"><b>語錄體＋對話</b><span>章節短小獨立、以記言為主；對話見人物 — 顏淵「請事斯語矣」見誠懇好學</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「克己復禮為仁。」</q><span class="use">仁之綱目 — 答「仁的內涵／方法」必用</span></li><li><q>「君子坦蕩蕩，小人長戚戚。」</q><span class="use">君子形象核心對比句</span></li><li><q>「事父母幾諫，見志不從，又敬不違，勞而不怨。」</q><span class="use">孝之「諫」— 答「如何孝」的完整表述</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>加分位：仁者與知者行仁動機有別 — 仁者發自內心不求回報，高尚得多（評價題）</li><li>孝題陷阱：「養」≠孝 — 只供養不敬，與犬馬無異（敬才是分別）</li><li>「非禮勿言」等四勿 — 克己復禮的具體條目，答「如何行仁」列四項</li></ul></details>
+</div>
+<div class="card spB">
+  <div class="card-head"><h4>逍遙遊（節錄）</h4><span class="author">莊子</span><span class="mini">Spine B</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>打破世俗成見（有蓬之心）、靈活變通 — 「無用」方為大用，方可逍遙自得。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>不龜手之藥寓言</b>宋人世世洴澼絖僅得數金 → 客以百金鬻技、大敗越人獲封 → 「所用之異也」</span></li><li><span><b>大瓠之喻</b>惠子嫌大瓠「瓠落無所容」而掊之 → 莊子：何不慮以為大樽而浮乎江湖 — 用法在心</span></li><li><span><b>大樗之喻</b>惠子以「大本擁腫不中繩墨」判其無用 → 莊子：樹之廣莫之野，彷徨無為其側，逍遙寢臥其下</span></li><li><span><b>狸狌 vs 斄牛對比</b>狸狌敏捷捕鼠卻死於機辟（有用招禍）vs 斄牛無用而保天年（無用全身）→ 無用之用</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>寓言說理</b><span>不龜手之藥、大瓠、大樗 — 生動有趣、讓讀者自領道理（答「說理特色」）</span></div><div class="tech"><b>對比</b><span>狸狌／斄牛、宋人／客、惠子／莊子 — 突出「所用之異」「有蓬之心」</span></div><div class="tech"><b>誇飾想像＋對偶</b><span>「大若垂天之雲」「呺然」— 天馬行空；「大本擁腫而不中繩墨，其小枝卷曲而不中規矩」句式工整</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「今子有大樹，患其無用，樹之於廣莫之野，彷徨乎無為其側，逍遙乎寢臥其下。」</q><span class="use">無用之大用 — 主旨句</span></li><li><q>「能不龜手，一也；或以封，或不免於洴澼絖，則所用之異也。」</q><span class="use">寓言結論 — 變通則大用</span></li><li><q>「猶有蓬之心也夫！」」</q><span class="use">惠子寫照 — 思想閉塞、不能通達事理</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>陷阱：<span class="bad">✗ 惠子＝故事中的「客」</span> → <span class="good">✓ 惠子＝「宋人」— 同不懂變通、把有用之物浪費</span></li><li>加分位：斄牛句用「明喻＋誇飾」（「若垂天之雲」有喻詞「若」，且形體誇大）— 修辭題易错</li><li>成語來源：大而無用、廣莫之野、不夭斤斧 — 答「語言特色」可舉</li></ul></details>
+</div>
+</div>
+
+<div class="spC">
+  <div class="spine-head">
+    <span class="tag">SPINE C</span>
+    <h3>貶謫山水 — 景 → 情 → 理</h3>
+    <span class="idea">借景抒情；以物喜 vs 不以物喜</span>
+  </div>
+  
+<div class="card spC">
+  <div class="card-head"><h4>岳陽樓記</h4><span class="author">范仲淹</span><span class="mini">Spine C</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>勉滕子京兼自勉 — 以古仁人之心為範：不以物喜，不以己悲；先天下之憂而憂，後天下之樂而樂。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>作記之因</b>滕子京謫守巴陵，越明年政通人和、百廢俱興 → 屬予作文以記之</span></li><li><span><b>總寫勝景</b>銜遠山、吞長江，朝暉夕陰，氣象萬千 — 大景鋪墊</span></li><li><span><b>分寫覽物之情</b>霪雨霏霏 → 感極而悲（去國懷鄉、憂讒畏譏）；春和景明 → 其喜洋洋（心曠神怡、寵辱偕忘）— 此即「以物喜，以己悲」</span></li><li><span><b>過渡（承上啟下）</b>「予嘗求古仁人之心，或異二者之為，何哉？」— 「二者」承悲喜，「古仁人」啟下</span></li><li><span><b>議論殿後</b>不以物喜不以己悲 → 居廟堂則憂其民、處江湖則憂其君 → 先憂後樂（議論文將論點放結尾 — 卒章顯志）</span></li><li><span><b>結語</b>「微斯人，吾誰與歸？」— 自勉＋勉滕子京</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>借景抒情</b><span>雨景 → 悲；晴景 → 景 — 一景一情，情因景生</span></div><div class="tech"><b>對比襯托</b><span>遷客騷人之悲喜（以物喜以己悲）vs 古仁人（不以物喜）— 以平凡襯高尚</span></div><div class="tech"><b>先敘後議</b><span>議論置於篇末 — 有別一般議論文「先議後敘」，卒章顯志</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「不以物喜，不以己悲。」</q><span class="use">古仁人之心 — 核心句必背</span></li><li><q>「先天下之憂而憂，後天下之樂而樂。」</q><span class="use">全文論點 — 結尾才出，答「主旨／抱負」用</span></li><li><q>「居廟堂之高則憂其民，處江湖之遠則憂其君。」</q><span class="use">進退皆憂 — 解釋「不以己悲」的具體表現</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>陷阱：<span class="bad">✗ 本文記述修葺岳陽樓經過</span> → <span class="good">✓ 全無敍述修葺過程</span></li><li>加分位：「微斯人吾誰與歸」= 對古仁人的敬佩＋自期 — 答「作者情懷」用</li><li>勉滕子京：滕本遷客騷人，「處江湖之遠則憂其君」正是被貶仍勤政的寫照 — 勉其不耿耿於懷</li></ul></details>
+</div>
+<div class="card spC">
+  <div class="card-head"><h4>始得西山宴遊記</h4><span class="author">柳宗元</span><span class="mini">Spine C</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>貶永州後恆惴慄 — 經西山之遊得心凝形釋、與萬化冥合，由抑鬱得解脫；寄特立不群之孤高情操。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>前遊作襯</b>自余為僇人，恆惴慄 → 每年遊覽幽泉怪石、醉而眠 — 「未始知西山之怪特」（承上啟下）</span></li><li><span><b>發現西山</b>因坐法華西亭，望西山，始指異之 → 斫榛莽、焚茅茷，窮山之高而止</span></li><li><span><b>山上特立之景</b>登高而望：他州土地皆在坐席之下；丘墳如小土堆、谿谷如螻蟻穴（襯高峻）→ 悠悠乎與顥氣俱、洋洋乎與造物者遊</span></li><li><span><b>感悟解脫</b>引觴滿酌、頹然就醉 → 心凝形釋，與萬化冥合 → 「然後知吾向之未始遊，遊於是乎始」</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>襯托</b><span>首段前遊（興盡而歸）襯西山之遊的可貴；培塿／蟻穴襯西山高峻 — 「特立」三面寫法</span></div><div class="tech"><b>象徵</b><span>西山之「特立」＝詩人特立不群、不與世俗同流之孤高人格</span></div><div class="tech"><b>記敍＋描寫＋抒情結合</b><span>「始」字一以貫之：始指異之 → 始遊 — 經歷與領悟交織，境界高遠</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「心凝形釋，與萬化冥合。」</q><span class="use">感悟核心 — 解脫境界，必背</span></li><li><q>「然後知吾向之未始遊，遊於是乎始。」</q><span class="use">呼應開篇 — 點題「始得」</span></li><li><q>「而未始知西山之怪特。」</q><span class="use">承上啟下句 — 問結構作用答：總結前遊＋引出西山</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>陷阱：<span class="bad">✗ 首段寫他遊＝偏離主題</span> → <span class="good">✓ 旨在襯托西山怪特、突顯西山之遊可貴；該句承上啟下</span></li><li>「特立」三面：① 他州在坐席下（最高）② 丘墳如小堆、谿谷如蟻穴（襯托）③ 青山白水與天相接、四望如一（高聳）</li><li>心情線：恆惴慄 → 惘然 → 心凝形釋 — 貶謫解脫的情感弧線</li></ul></details>
+</div>
+</div>
+
+<div class="spD">
+  <div class="spine-head">
+    <span class="tag">SPINE D</span>
+    <h3>詩詞 — 情 × 景</h3>
+    <span class="idea">借景／觸景生情；以樂景反襯哀情</span>
+  </div>
+  
+<div class="card spD">
+  <div class="card-head"><h4>山居秋暝</h4><span class="author">王維</span><span class="mini">Spine D</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>樂於歸隱 — 山中生活勝於朝廷為官，反用《招隱士》典故直抒歸隱之志。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>首聯</b>空山新雨後，天氣晚來秋 — 環境：清新、靜謐、初秋</span></li><li><span><b>頷聯</b>明月松間照，清泉石上流 — 水月澄明，純潔靜謐</span></li><li><span><b>頸聯</b>竹喧歸浣女，蓮動下漁舟 — 人聲舟影，動中見靜（山居不寂寥）</span></li><li><span><b>尾聯</b>随意春芳歇，王孫自可留 — 反用典故，直抒歸隱</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>以動襯靜</b><span>竹「喧」、蓮「動」— 聲音與動態反襯山間寧靜（答「意境」必寫：動靜相宜）</span></div><div class="tech"><b>倒裝</b><span>「竹喧歸浣女」＝竹喧浣女歸 — 突出「歸」「下」，為靜夜添動感</span></div><div class="tech"><b>反用典故</b><span>《招隱士》「王孫兮歸來，山中兮不可久留」→「王孫自可留」— 山中勝朝廷</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「竹喧歸浣女，蓮動下漁舟。」</q><span class="use">以動襯靜＋倒裝 — 一舉兩手法，必背</span></li><li><q>「明月松間照，清泉石上流。」</q><span class="use">水月澄明之景 — 答「四周景色」用</span></li><li><q>「随意春芳歇，王孫自可留。」</q><span class="use">反用典故 — 歸隱之志的直抒</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>答題陷阱（MCQ）：全詩<span class="good">不算寂寥</span>（有泉聲、人語、漁舟之動）；全詩<span class="good">不曾寫山勢奇險</span>；花木茂盛（竹林、蓮）正確</li><li>王維「詩佛」— 意境高遠、清秀明淨，心境與境界契合無間</li><li>答「景」題框架：新雨（清新）＋晚秋（涼意）＋明月清泉（澄明）＋人聲舟影（生機）</li></ul></details>
+</div>
+<div class="card spD">
+  <div class="card-head"><h4>月下獨酌（其一）</h4><span class="author">李白</span><span class="mini">Spine D</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>孤獨中自我開解 — 藉想像邀月影為伴，排遣孤獨鬱悶；感情真摰，赤子之心。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>獨酌起筆</b>花間一壺酒，獨酌無相親 — 直陳孤獨，不加掩飾</span></li><li><span><b>想像成三人</b>舉杯邀明月，對影成三人 — 月影人格化，轉孤獨為熱鬧</span></li><li><span><b>回落孤獨</b>月既不解飲，影徒隨我身 — 醒時同交歡，醉後各分散（跌宕）</span></li><li><span><b>歌舞為伴</b>我歌月徘徊，我舞影零亂 — 以月影為友的暫時的歡</span></li><li><span><b>曠達收結</b>永結無情遊，相期邈雲漢 — 自我開解，超脫</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>擬人</b><span>月、影人格化為友 — 「不解飲」「徘徊」「零亂」皆人情態</span></div><div class="tech"><b>大膽想像</b><span>對影成三人、永結無情遊 — 天馬行空，馳騁想像（浪漫風格）</span></div><div class="tech"><b>以熱鬧襯孤獨／情節跌宕</b><span>成三人之樂 vs 不解飲之孤 — 時而高昂振奮、時而低沉愁悶，曲折有致</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「我歌月徘徊，我舞影零亂。」</q><span class="use">擬人＋熱鬧寫孤 — 招牌句</span></li><li><q>「舉杯邀明月，對影成三人。」</q><span class="use">想像之奇 — 答「浪漫特色」用</span></li><li><q>「永結無情遊，相期邈雲漢。」</q><span class="use">自我開解 — 結尾曠達，答「情懷」用</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>感情線：孤獨 → 暫樂（三人）→ 失落（分散）→ 開解（雲漢之約）— 曲折跌宕</li><li>李白性情率真：直言「獨酌無相親」，不掩飾失落 — 「感情真摰，不作矯飾」</li><li>答「孤獨如何排遣」：藉想像把月影人格化為伴，自我開解 — 非消極頹廢</li></ul></details>
+</div>
+<div class="card spD">
+  <div class="card-head"><h4>登樓</h4><span class="author">杜甫</span><span class="mini">Spine D</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>憂國憂民（外敵侵侮、君主昏庸、小人弄權）＋報國無門（日暮老大，無路效諸葛亮之為）。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>傷客心</b>花近高樓傷客心，萬里多愁復登樓 — 「客」即詩人自己；樂景（花近高樓）反起哀情</span></li><li><span><b>登樓所見</b>锦江春色來天地（視野遼闊），玉壘浮雲變古今（穿梭古今）— 立體河山圖；浮雲＝世事變遷之象徵</span></li><li><span><b>祝願與告誡</b>北極朝廷終不改（「終」— 祝願國祚長存），西山寇盜莫相侵（「莫」— 堅決告誡吐蕃＋憤慨）</span></li><li><span><b>用典寄託</b>可憐後主還祠廟（暗諷代宗＋憂國事），日暮聊為《梁甫吟》（慕諸葛亮＋懷才不遇；日暮＝年華老去）</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>樂景寫哀</b><span>锦江春色、花近高樓之美，反襯傷客之心 — 以樂景寫哀，哀更顯</span></div><div class="tech"><b>象徵</b><span>浮雲＝世事變遷不定；日暮＝年華老去、報國無門</span></div><div class="tech"><b>用典委婉</b><span>後主祠廟＋《梁甫吟》典故 — 寄託情思，委婉含蓄（不直斥君王）</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「北極朝廷終不改，西山寇盜莫相侵。」</q><span class="use">憂國＋告誡 — 「終」「莫」二字炼字，答「用字準確」用</span></li><li><q>「锦江春色來天地，玉壘浮雲變古今。」</q><span class="use">樂景寫哀＋象徵 — 登樓所見之壯闊</span></li><li><q>「日暮聊為《梁甫吟》。」</q><span class="use">用典寄託 — 慕諸葛亮、自傷老大，主旨所在</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>杜甫「詩聖」— 悲天憫人的濟世情懷；此詩為《登樓》代表作</li><li>煉字題：<span class="good">「終」</span>由衷心祝願國祚長存；<span class="good">「莫」</span>堅決有力告誡外敵，流露憤慨</li><li>要旨句是尾聯 — 前句以劉禪暗諷代宗，後句以諸葛亮典故寄懷才不遇（問「主旨」答尾聯）</li></ul></details>
+</div>
+<div class="card spD">
+  <div class="card-head"><h4>念奴嬌·赤壁懷古</h4><span class="author">蘇軾</span><span class="mini">Spine D</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>借周瑜少年得志反襯自己早生華髮、壯志未酬 — 最終以「人間如夢」自我開解。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>眼前江景起</b>大江東去，浪淘盡，千古風流人物 — 江水流逝 → 聯想人物（時光流逝，非人生無常）</span></li><li><span><b>古戰場之景</b>亂石穿空，驚濤拍岸，捲起千堆雪 — 崖壁陡峭、白浪滔天，氣象恢宏</span></li><li><span><b>遙想周瑜</b>小喬初嫁了、雄姿英發、談笑間檣櫓灰飛煙滅 — 少年得志、從容破敵</span></li><li><span><b>反襯自身</b>多情應笑我，早生華髮 — 功業未成而老之將至</span></li><li><span><b>自我開解</b>人間如夢，一尊還酹江月 — 呼應開首，豪放收結</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>借代</b><span>「檣櫓」代戰船／曹軍</span></div><div class="tech"><b>借喻</b><span>「千堆雪」喻巨浪 — 無喻詞、以本體之外形象直接代替</span></div><div class="tech"><b>襯托（懷古抒懷）</b><span>周瑜之少年有成 vs 己之早生華髮 — 反襯，非自勉</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「大江東去，浪淘盡，千古風流人物。」</q><span class="use">開篇 — 時光流逝之慨，豪放起筆</span></li><li><q>「談笑間，檣櫓灰飛煙滅。」</q><span class="use">借代＋誇張 — 周瑜從容破敵</span></li><li><q>「人間如夢，一尊還酹江月。」</q><span class="use">自我開解 — 主旨收結</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>陷阱①：<span class="bad">✗ 以周瑜功業自勉報國</span> → <span class="good">✓ 反襯自己年華老去、功業未成</span></li><li>陷阱②：<span class="bad">✗ 「大江東去」＝人生無常</span> → <span class="good">✓ 是時光流逝、英雄隨水之慨</span></li><li>豪放派：選材氣象恢宏（赤壁戰場）＋詞中說理（人間如夢）— 不同婉約派；佈局奇巧：層層聯想、呼應開首</li></ul></details>
+</div>
+<div class="card spD">
+  <div class="card-head"><h4>聲聲慢·秋情</h4><span class="author">李清照</span><span class="mini">Spine D</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>喪夫亡國之愁 — 寂寞生活與孤單悲苦，難以排遣；通篇緊扣一個「愁」字。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>疊字起筆</b>尋尋覓覓，冷冷清清，悽悽慘慘戚戚 — 尋（不獲）→ 清冷（結果）→ 悲從中來（感受），三層遞進</span></li><li><span><b>淡酒晚風</b>三杯兩盞淡酒，怎敵他、晚來風急 — 愁重，酒敵不住寒風</span></li><li><span><b>雁過傷心</b>雁過也，正傷心，卻是舊相識 — 觸景生情：雁為舊相識，勾起家國之思</span></li><li><span><b>黃花憔悴</b>满地黃花堆积，憔悴損，如今有誰堪摘 — 以花自喻，年華老去、無人懂得</span></li><li><span><b>愁字收結</b>守著窗兒，獨自怎生得黑……這次第，怎一個愁字了得 — 直抒胸臆，一愁收束</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>疊字開篇</b><span>七組疊字分三句，層層递進（尋→清冷→悲）— 為秋情奠下悲愴基調，起筆奇特</span></div><div class="tech"><b>觸景生情＋緣情寫景</b><span>淡酒、晚風、雁、黃花 — 一切景物皆著「愁」色</span></div><div class="tech"><b>直接抒情＋感官＋白話</b><span>「怎敵他」「怎一個愁字了得」— 淺白口語直吐衷曲，一字一淚</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「尋尋覓覓，冷冷清清，悽悽慘慘戚戚。」</q><span class="use">疊字起筆 — 必背，答「起筆奇特」用</span></li><li><q>「雁過也，正傷心，卻是舊相識。」</q><span class="use">觸景生情例 — 雁＝舊相識</span></li><li><q>「這次第，怎一個愁字了得。」</q><span class="use">結句 — 愁到極處，非一言可盡</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>陷阱：<span class="bad">✗ 深秋景物抒自甘淡泊</span> → <span class="good">✓ 抒難以排遣的孤苦愁緒（喪夫亡國）</span></li><li>背景：南渡後夫歿、文物散失 — 愁＝家愁＋國愁＋身世之愁</li><li>李清照：婉約派；感情真摯深沉、從不造作 — 「情真意切，感人肺腑」</li></ul></details>
+</div>
+<div class="card spD">
+  <div class="card-head"><h4>青玉案·元夕</h4><span class="author">辛棄疾</span><span class="mini">Spine D</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>眾里尋「那人」— 追尋不慕繁華、自甘寂寞之孤高人格；弦外之音暗諷朝廷偏安、醉生夢死。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>花千樹</b>東風夜放花千樹 — 元夕燈會如千樹繁花（花＝燈，借喻）</span></li><li><span><b>星如雨</b>更吹落、星如雨 —  fireworks 如星隕落</span></li><li><span><b>寶馬香車</b>寶馬雕車香滿路 — 仕女之盛、車馬之華</span></li><li><span><b>鳳簫玉壺</b>鳳簫聲動，玉壺光轉，一夜魚龍舞 — 燈會熱鬧達致極點</span></li><li><span><b>千百度</b>眾里尋他千百度 — 執意尋找，鋪墊</span></li><li><span><b>驀然回首</b>那人卻在，燈火闌珊處 — 「那人」不在了熱鬧中，反在冷清處 — 強烈反差</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>對比反襯</b><span>上片極寫熱鬧繁華 vs 那人在燈火闌珊處 — 一個「卻」字反差強烈，不隨俗形象突出</span></div><div class="tech"><b>借喻</b><span>「花千樹」＝燈、「星如雨」＝fireworks、「玉壺」＝燈 — 不點本體</span></div><div class="tech"><b>暗藏機鋒（寄託）</b><span>歌舞昇平場面放進生平時代 → 暗諷朝廷不思進取；尋「那人」＝追尋理想人格 — 委婉深意</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「驀然回首，那人卻在，燈火闌珊處。」</q><span class="use">名句 — 孤高人格之象徵，必背</span></li><li><q>「東風夜放花千樹，更吹落，星如雨。」</q><span class="use">借喻燈與煙花 — 上片熱鬧之起</span></li><li><q>「眾里尋他千百度。」</q><span class="use">執著尋找 — 與「驀然回首」形成張力</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>答「那人」象徵：不慕繁華、自甘寂寞、不隨俗攀附之理想人格 — 詞人自我期許</li><li>弦外之音：<span class="good">南宋朝廷偏安江左、醉生夢死之控訴</span> — 問「深層用意」必答（暗藏機鋒）</li><li>結構妙處：先極力鋪寫景與人，「那人」偏偏不在其中 — 欲揚先抑、水到渠成</li></ul></details>
+</div>
+</div>
+
+<div class="spE">
+  <div class="spine-head">
+    <span class="tag">SPINE E</span>
+    <h3>史傳 — 人物 via 事件</h3>
+    <span class="idea">三事件 → 一形象；襯托 + 矛盾衝突</span>
+  </div>
+  
+<div class="card spE">
+  <div class="card-head"><h4>廉頗藺相如列傳（節錄）</h4><span class="author">司馬遷</span><span class="mini">Spine E</span></div>
+  <div class="thesis"><span class="lbl">主旨</span>借三事件塑造藺相如智勇雙全、深明大義（以國家之急為先）；廉頗忠君愛國、直率知錯。</div>
+  <div class="block-label">結構 STRUCTURE</div>
+  <ol class="flow"><li><span><b>完璧歸趙</b>秦廷索璧 → 相如持璧卻立、睨柱欲擊（智：識破秦王以城易璧之詐；勇：視死如歸）→ 完璧歸趙</span></li><li><span><b>澠池之會</b>秦王令趙王鼓瑟（辱趙）→ 相如請秦王擊缻 → 「五步之內，相如請得以頸血濺大王矣」→ 维护國格，功大拜上卿</span></li><li><span><b>負荊請罪</b>廉頗宣言「必辱之」→ 相如每朝稱病、欲廉頗相让（先國家之急而後私讎）→ 廉頗感其義，肉袒負荊請罪 → 卒相與歡，為刎頸之交</span></li></ol>
+  <div class="block-label">易記手法 ×3（最易記）</div>
+  <div class="techs"><div class="tech"><b>借言記事</b><span>借人物言辭記事 — 相如秦廷一席話交代陰謀與對策；澠池寥寥數語推進情節，簡潔俐落</span></div><div class="tech"><b>襯托</b><span>秦王之勢襯相如之勇；廉頗之奮揚怒襯相如之隱忍 — 人物形象在映對中凸顯</span></div><div class="tech"><b>張弛有度（矛盾衝突）</b><span>秦趙之矛盾的「張」（危機）—「弛」（化解）相間；廉藺矛盾又轉為刎頸之交 — 戲劇效果</span></div></div>
+  <div class="block-label">招牌句 CATCHPHRASES</div>
+  <ul class="quotes"><li><q>「吾所以為此者，以強秦之所以不敢加兵於趙者，徒以吾兩人在也。」</q><span class="use">相如讓廉頗之理 — 深明大義核心句</span></li><li><q>「以先國家之急而後私讎也。」</q><span class="use">形象總括 — 答「人物形象」必用</span></li><li><q>「卒相與歡，為刎頸之交。」</q><span class="use">結局 — 將相和，主題收結</span></li></ul>
+  <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>陷阱：<span class="bad">✗ 廉頗器量狹小＝非忠君愛國</span> → <span class="good">✓ 五項全中：①有謀略 ②直率 ③知錯能改 ④器量狹小 ⑤忠君愛國</span></li><li>答形象題框架：藺相如（智：識破陰謀／勇：廷叱秦王／義：先國急後私讎）＋廉頗（忠勇直率、知錯能改）</li><li>開首段寫二人出身地位的作用：交代背景＋地位懸殊（宦者舍人 vs 名將）為下文「位在其上」之爭議張本</li></ul></details>
+</div>
+</div>
+
+<section id="traps">
+  <h2><span class="bar" style="background:var(--red)"></span>陷阱總表 — 拉分位</h2>
+  <div class="sec-note">以下全部是你檔案中實際失分位。Day 2 第一件事：遮住右欄，self-test。</div>
+  <table>
+    <tr><th>課文</th><th>陷阱（錯誤理解）</th><th>正確理解</th></tr>
+    <tr><td><b>出師表</b></td><td><span class="x">✗ 文末提先帝遺詔＝說明北伐目的？</span></td><td><span class="v">✓ 是勉後主振作、繼承遺志</span></td></tr><tr><td><b>岳陽樓記</b></td><td><span class="x">✗ 本文記述修葺岳陽樓經過？</span></td><td><span class="v">✓ 全無敍述修葺過程</span></td></tr><tr><td><b>始得西山</b></td><td><span class="x">✗ 首段寫他遊＝偏題？</span></td><td><span class="v">✓ 襯托西山怪特；該句是承上啟下</span></td></tr><tr><td><b>念奴嬌</b></td><td><span class="x">✗ 以周瑜功業自勉報國？</span></td><td><span class="v">✓ 反襯自己年華老去、功業未成</span></td></tr><tr><td><b>念奴嬌</b></td><td><span class="x">✗ 「大江東去」借景抒人生無常？</span></td><td><span class="v">✓ 是時光流逝之慨，非人生無常</span></td></tr><tr><td><b>聲聲慢</b></td><td><span class="x">✗ 深秋景物抒自甘淡泊？</span></td><td><span class="v">✓ 抒難以排遣的孤苦愁緒</span></td></tr><tr><td><b>勸學</b></td><td><span class="x">✗ 騏驥／駑馬＝用心專一？</span></td><td><span class="v">✓ 論不舍（堅持）；螾／蟹才是專一</span></td></tr><tr><td><b>廉頗</b></td><td><span class="x">✗ 廉頗器量狹小＝非忠君愛國？</span></td><td><span class="v">✓ ①謀略②直率③知錯能改④器量狹小⑤忠君愛國 全中</span></td></tr><tr><td><b>六國論</b></td><td><span class="x">✗ 蘇洵直接批評北宋？</span></td><td><span class="v">✓ 全文無一字提及北宋，靠借古諷今</span></td></tr><tr><td><b>師說</b></td><td><span class="x">✗ 「古道」＝精通儒家學問？</span></td><td><span class="v">✓ 指古人從師學習的風尚</span></td></tr><tr><td><b>師說</b></td><td><span class="x">✗ 「君子」是否符合論語君子？</span></td><td><span class="v">✓ 重面子、不肯從師，不符合</span></td></tr><tr><td><b>逍遙遊</b></td><td><span class="x">✗ 惠子＝故事中的「客」？</span></td><td><span class="v">✓ 惠子＝「宋人」— 同不懂變通</span></td></tr>
+  </table>
+</section>
+
+<footer>1 主旨 → 3 結構步 → 1 手法族 → 2 金句 · Day 1 Encode · Day 2 Retrieve</footer>
+</div>
+<script>
+function toggleAll(open){document.querySelectorAll('details').forEach(d=>d.open=open);}
+</script>
+</body></html>
