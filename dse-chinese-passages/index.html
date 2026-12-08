@@ -145,6 +145,39 @@ footer{border-top:1px solid var(--border);margin-top:48px;padding-top:20px;color
  .card,.frame,.plan{border-color:#ccc;background:#fff;break-inside:avoid}
  .thesis{background:#f4f4f4}
 }
+
+
+
+/* ===== keys section ===== */
+.kcard{background:var(--panel);border:1px solid var(--border);border-radius:10px;margin:0 0 10px;padding:0}
+.kcard>summary{display:flex;align-items:center;gap:10px;padding:13px 18px;cursor:pointer;user-select:none;font-size:14.5px;color:var(--text)}
+.kcard>summary::before{content:"▸";color:var(--blue);font-size:11px;flex:none}
+.kcard[open]>summary::before{content:"▾"}
+.kdot{width:8px;height:8px;border-radius:50%;flex:none}
+.spA .kdot{background:var(--blue)}.spB .kdot{background:var(--green)}.spC .kdot{background:var(--cyan)}
+.spD .kdot{background:var(--purple)}.spE .kdot{background:var(--orange)}
+.kauth{color:var(--muted);font-size:12.5px}
+.kmeta{margin-left:auto;color:var(--muted2);font-size:11.5px;letter-spacing:.03em;text-align:right}
+.kbody{padding:4px 20px 18px;border-top:1px dashed var(--border2)}
+.kbody h5{font-size:12px;letter-spacing:.1em;color:var(--muted);margin:16px 0 8px;font-weight:600}
+.ktable{width:100%;border-collapse:collapse;font-size:13px;background:transparent;border:none;border-radius:0}
+.ktable th{background:transparent;padding:5px 10px 5px 0;color:var(--muted2);font-size:11.5px;border-bottom:1px solid var(--border2)}
+.ktable td{padding:6px 10px 6px 0;border-bottom:1px solid var(--border);font-size:13px}
+.ktable tr:last-child td{border-bottom:none}
+.ktable td.w{color:var(--cyan);font-weight:700;white-space:nowrap}
+.ktable td.s{color:var(--quote);font-size:12.5px}
+.ktable td.p{color:var(--muted2);font-size:11.5px;white-space:nowrap;text-align:right}
+.ktr,.kqa{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:13px;line-height:1.8}
+.kqa .kq{font-weight:600;margin-bottom:4px}
+.kqa .ka{color:var(--quote)}
+.pt{color:var(--muted2);font-size:11px}
+.ok{color:var(--teal)}
+.ktext{white-space:pre-wrap;font-size:13px;line-height:1.85;color:var(--quote);background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.ksub{margin-top:10px}
+@media print{
+ .kcard,.ktr,.kqa,.ktext{background:#fff;border-color:#ccc}
+ .kcard{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -159,7 +192,7 @@ footer{border-top:1px solid var(--border);margin-top:48px;padding-top:20px;color
 <header>
   <div class="kicker">HKDSE CHINESE · READING · CLASSICAL TEXTS</div>
   <h1>文言經典 <span class="accent">兩日複習框架</span></h1>
-  <div class="subtitle">12 課文 · 15 篇作品 · 5 大主脈 · 每課：主旨 → 結構 → 易記手法 ×3 → 招牌句 → 可展開的深入細節</div>
+  <div class="subtitle">12 課文 · 15 篇作品 · 5 大主脈 · 每課：主旨 → 結構 → 易記手法 ×3 → 招牌句 → 可展開的深入細節<br>＋ 試題密鑰：詞解 · 語譯模範答案 · 長答模範答案 · 是非密鑰 · 作品賞析全文</div>
 </header>
 
 <section id="framework">
@@ -439,6 +472,533 @@ footer{border-top:1px solid var(--border);margin-top:48px;padding-top:20px;color
   <details><summary>展開深入（陷阱・加分位・答題提示）</summary><ul class="deep"><li>陷阱：<span class="bad">✗ 廉頗器量狹小＝非忠君愛國</span> → <span class="good">✓ 五項全中：①有謀略 ②直率 ③知錯能改 ④器量狹小 ⑤忠君愛國</span></li><li>答形象題框架：藺相如（智：識破陰謀／勇：廷叱秦王／義：先國急後私讎）＋廉頗（忠勇直率、知錯能改）</li><li>開首段寫二人出身地位的作用：交代背景＋地位懸殊（宦者舍人 vs 名將）為下文「位在其上」之爭議張本</li></ul></details>
 </div>
 </div>
+
+
+
+
+
+
+<section id="keys">
+  <h2><span class="bar" style="background:var(--teal)"></span>試題密鑰 — 詞解 · 語譯 · 模範答案 · 是非 · 賞析全文</h2>
+  <div class="sec-note">你檔案內所有模擬試題的完整答案密鑰，以及作品賞析全文。這是一層「查詢層」：Day 2 自我測試時先打開，不用死背。每課可按標題展開，內部再分項展開。</div>
+<details class="kcard spA">
+  <summary><span class="kdot"></span><b>六國論</b><span class="kauth">蘇洵</span><span class="kmeta">詞解×5 · 語譯×1 · 模範答案×7 · 是非×2 · 賞析全文</span></summary>
+  <div class="kbody">
+    <h5>詞解密鑰</h5>
+    <table class="ktable"><tr><th>出處句</th><th>字詞</th><th>解釋</th><th>分數</th></tr>
+      <tr><td class="s">非兵不利，戰不善。</td><td class="w">善</td><td>優勝</td><td class="p">2分</td></tr>
+      <tr><td class="s">賂秦而力虧，破滅之道也。</td><td class="w">虧</td><td>虧損／衰弱</td><td class="p">2分</td></tr>
+      <tr><td class="s">暴秦之欲無厭。</td><td class="w">厭</td><td>滿足</td><td class="p">2分</td></tr>
+      <tr><td class="s">奉之彌繁，侵之愈急。</td><td class="w">彌</td><td>愈加</td><td class="p">2分</td></tr>
+      <tr><td class="s">李牧連卻之。</td><td class="w">卻</td><td>擊退</td><td class="p">2分</td></tr>
+    </table>
+    <h5>語譯模範答案</h5>
+    <div class="ktr">蓋失強援，不能獨完。 因為<span class="pt">（1分）</span>失去強而有力的援助<span class="pt">（1分）</span>，沒法單獨保全<span class="pt">（1分）</span>。</div>
+    <h5>長答・短答模範答案（按分數排列）</h5>
+    <div class="kqa"><div class="kq">蘇洵在文末認為六國的力量雖比秦國弱，但「猶有可以不賂而勝之之勢」。試根據本文內容，說明六國「不賂而勝」的方法。（6分）</div><div class="ka">作者認為六國要戰勝秦國，韓、魏、楚三國必須珍惜土地不賂秦；<span class="pt">（1分）</span>齊國不親附秦國而幫助五國；<span class="pt">（1分）</span>燕國不派刺客荊軻行刺秦王；<span class="pt">（1分）</span>趙王不聽信讒言處死良將李牧；<span class="pt">（1分）</span>六國亦要把賂秦的土地分封謀士，禮待天下有才能的人，<span class="pt">（1分）</span>並合力對抗秦國，<span class="pt">（1分）</span>這樣便有機會取勝。</div></div>
+    <div class="kqa"><div class="kq">在《六國論》中，蘇洵怎樣運用借古諷今的手法，表達自己對朝政的意見？試加以說明，並指出這種手法的好處。（5分）</div><div class="ka">：作者將六國與北宋的情況聯繫起來，借六國因賂秦而滅亡的史事，諷刺北宋朝廷向外族輸幣求和的政策。<span class="pt">（1分）</span>作者在文末含蓄地告誡北宋統治者應以史為鑒，不應賄賂外族以求苟安，否則只會重蹈六國滅亡的覆轍，連六國也不如了。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">蘇洵在《六國論》中運用了「先破後立」的手法，試指出作者所「破」的是甚麼論點，然後又「立」了甚麼論點。（4分）</div><div class="ka">破：一般人以為六國滅亡是因為兵器不鋒利，作戰不得法。<span class="pt">（2分）</span> 立：六國破滅的原因，在於割地賂秦。賂秦的國家因割地而導致國力虧損，不賄賂秦國的國家則因失去強大的外援，無法自保，結果它們最終都被秦國消烕。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">試根據第3段的內容判斷以下陳述。（4分）</div><div class="ka">正確。第3段明確提到「是故燕雖小國而後亡，斯用兵之效也」。 錯誤。作者指出趙國與秦國交戰，「二敗而三勝」，旨在證明趙國在軍事方面有能力抗秦。</div></div>
+    <div class="kqa"><div class="kq">以下引文運用了甚麼修辭手法？（2分）試略加說明。（3分）</div><div class="ka">或曰：「六國互喪，率賂秦耶？」曰：「不賂者以賂者喪，蓋失強援，不能獨完，故曰弊在賂秦也。」（第1段）</div></div>
+    <div class="kqa"><div class="kq">作者以上述引文論證了甚麼觀點？試以自己的文句說明。（3分）</div><div class="ka">秦國因韓、魏、楚三國的賄賂而得的土地，比打勝仗而得的多出百倍；三國因賂秦而失的土地，比戰敗而失的多出百倍。作者把秦國之得與賂秦國家之失作對比，<span class="pt">（1分）</span>藉此指出賂秦只會坐大秦國，並自削國力，<span class="pt">（1分）</span>從而論證賂秦的禍害。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">《六國論》中，蘇洵認為六國被秦所滅的原因是甚麼？（2分）</div><div class="ka">軍力懸殊 錯失優勢 戰略錯誤 目光短淺 趙國曾戰勝秦國，軍力相當，所以不正確。「猶有可以不賂而勝之之勢」，卻仍割讓土地討好秦國，所以正確。燕太子丹遣荊軻刺秦王失敗，所以正確。為了「一夕安寢」而賂秦，苟且偷安，所以正確。</div></div>
+    <h5>是非題密鑰</h5>
+    <table class="ktable"><tr><th>陳述</th><th>答案</th></tr>
+      <tr><td class="s">作者認為燕國很晚才滅亡，是因為它與秦抗戰。</td><td><b class="v">正確</b></td></tr>
+      <tr><td class="s">作者記述秦 趙兩國的交戰結果，目的是突顯秦的強大。</td><td><b class="x">錯誤</b></td></tr>
+    </table>
+    <details class="ksub"><summary>作品賞析 · 全文</summary>
+      <div class="ktext">一、結構嚴謹，議論透闢
+本文採用了「引論─本論─結論」的結構佈局，論證綿密，脈絡清晰。
+
+二、感情強烈，情理兼備
+作者寫作本文的動機，是勸誡北宋當權者勿重蹈六國覆轍，必須吸取歷史的教訓。作者為國家積弱的形勢憂心忡忡，溢於言表。
+作者論證「六國破滅，非兵不利，戰不善，弊在賂秦」的觀點後，假設六國如果沒有犯歷史上的錯誤，反而團結一致，不但可以抗衡秦國，而且可以威脅秦國，令秦人惶惶不可終日。走筆至此，作者為六國錯失反敗為勝的機會深感婉惜，發出「嗚呼」、「悲夫」的感歎，又強調「為國者無使為積威之所劫」，明顯是對積弱的北宋朝廷提出沉重的控訴，字裏行間充滿作者憂國憂民的激動感情。
+三、語言生動，富於變化
+本文用詞準確，語言生動，例如第4段「則吾恐秦人食之不得下嚥也」一句，就將秦人 惶恐不安的情態寫得活靈活現。另外，本文亦運用了對偶、比喻、設問等多種修辭手法，使文章富於變化，起伏跌宕，氣勢充沛。
+《六國論》蘇洵</div>
+    </details>
+  </div>
+</details>
+<details class="kcard spA">
+  <summary><span class="kdot"></span><b>出師表</b><span class="kauth">諸葛亮</span><span class="kmeta">詞解×5 · 語譯×1 · 模範答案×8 · 是非×2 · 賞析全文</span></summary>
+  <div class="kbody">
+    <h5>詞解密鑰</h5>
+    <table class="ktable"><tr><th>出處句</th><th>字詞</th><th>解釋</th><th>分數</th></tr>
+      <tr><td class="s">誠宜開張聖聽，以光先帝遺德。</td><td class="w">開張</td><td>展開／擴大</td><td class="p">2分</td></tr>
+      <tr><td class="s">陟罰臧否，不宜異同。</td><td class="w">異同</td><td>不同／不一致</td><td class="p">2分</td></tr>
+      <tr><td class="s">是以先帝簡拔以遺陛下。</td><td class="w">遺</td><td>留給</td><td class="p">2分</td></tr>
+      <tr><td class="s">必能使行陣和睦，優劣得所。</td><td class="w">行陣</td><td>軍隊</td><td class="p">2分</td></tr>
+      <tr><td class="s">三顧臣於草廬之中。</td><td class="w">顧</td><td>拜訪</td><td class="p">2分</td></tr>
+    </table>
+    <h5>語譯模範答案</h5>
+    <div class="ktr">蓋追先帝之殊遇。<span class="pt">（3分）</span> 這是因為<span class="pt">（1分）</span>（他們）追念<span class="pt">（1分）</span>先帝特別的知遇<span class="pt">（1分）</span>。 此皆良實，志慮忠純。<span class="pt">（3分）</span> 這些人都是賢良誠實<span class="pt">（1分）</span>，志向忠貞<span class="pt">（1分）</span>，思想純潔的<span class="pt">（1分）</span>。</div>
+    <h5>長答・短答模範答案（按分數排列）</h5>
+    <div class="kqa"><div class="kq">《出師表》和《六國論》的目的都是勸諫君主，兩者所用的手法有何不同？試加以說明。（6分）</div><div class="ka">《出師表》採用的是直接勸諫的方法。<span class="pt">（1分）</span>諸葛亮在文中直接向後主說明「宜」做甚麼，「不宜」做甚麼；<span class="pt">（1分）</span>又直接向後主提出施政建議，例如軍營中的一切事務，都應諮詢將軍向寵的意見等，希望後主依從。<span class="pt">（1分）</span>《六國論》則相反，全文並無一字直接提及北宋朝廷，而是通過借古諷今的方法勸諫君主。<span class="pt">（1分）</span>蘇洵借六國因賂秦而相繼滅亡的史事，諷喻北宋朝廷向外族輸幣求和的政策，<span class="pt">（1分）</span>含蓄委婉地告誡統治者應吸取六國滅亡的歷史教訓，避免重蹈六國覆轍。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">諸葛亮在《出師表》開首向後主分析天下形勢，他指出蜀漢有甚麼不利和有利的因素？試以自己的文句說明。（4分）</div><div class="ka">不利的因素：先帝駕崩，未竟統一大業；<span class="pt">（1分）</span>加上當時三國鼎立，而蜀漢國勢疲弱，處境危急<span class="pt">（1分）</span>。 有利的因素：朝廷之上，官員努力不懈，堅守崗位；<span class="pt">（1分）</span>朝廷以外，將士奮不顧身，保家衞國<span class="pt">（1分）</span>。</div></div>
+    <div class="kqa"><div class="kq">7	諸葛亮寫作本文，旨在為出師部署，卻在第6段追述往事，這是否偏離了主題？試說明你的看法。（4分）</div><div class="ka">沒有偏離。諸葛亮重提昔日追隨先帝的往事，跟預備出師有莫大關係。<span class="pt">（1分）</span>首先，他藉此強調自己父執的身份，加強勸誡後主的權威，希望後主在他出師後能發憤圖強；<span class="pt">（1分）</span>其次，他表明自己出師的動機純正，是為了報答先帝知遇之恩，並無私心，以獲得後主信任。<span class="pt">（1分）</span>另外，諸葛亮藉此說明自己為「興復漢室」鞠躬盡瘁，期望後主亦珍惜先帝遺業，授命諸葛亮出師，成全先帝遺願。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">在《出師表》中，為甚麼諸葛亮只略提出師的準備和計劃，而對後主的勸諫卻非常詳盡？試略加分析。（4分）</div><div class="ka">諸葛亮身負「北伐討賊」和「興復漢室」的重任，<span class="pt">（1分）</span>北伐方面，由於他有足夠能力應付，所以只作簡單交代，讓後主不用為此事擔憂。<span class="pt">（1分）</span>然而，要復興漢室，除了北伐曹魏外，還需後主施政配合，<span class="pt">（1分）</span>但後主在施政上有不少缺失，因此諸葛亮着重勸諫後主修明政治，重用賢臣。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">諸葛亮身為臣子，卻屢以父執輩的語氣規勸後主，你認為是否恰當？試加以說明。（4分）</div><div class="ka">我認為恰當。雖然諸葛亮與後主名義上是君臣關係，但劉備臨終前曾託孤予諸葛亮，並囑咐他輔佐後主，<span class="pt">（1分）</span>因此後主與諸葛亮實際上是世姪與世叔伯的關係，諸葛亮以父執輩的語氣告誡後主，是符合其身份的。<span class="pt">（1分）</span>此外，諸葛亮告誡之語委曲婉轉，情真意切，<span class="pt">（1分）</span>並沒有逾越臣子應有的禮節，恰如其分，令後主易於接受。<span class="pt">（1分）</span>（答案僅供參考，言之成理即可）</div></div>
+    <div class="kqa"><div class="kq">諸葛亮在《出師表》中多次提及先帝，試就其目的判斷以下陳述。（4分）</div><div class="ka">正確。諸葛亮憶述往事，表明自己忠於國家，是為了報答先帝三顧草廬的知遇之恩。 錯誤。諸葛亮在文末提及先帝遺詔，旨在鼓勵後主振作自謀，繼承先帝遺志，並非說明北伐目的。</div></div>
+    <div class="kqa"><div class="kq">作者通過上述引文，旨在向後主說明甚麼道理？（3分）</div><div class="ka">作者指出先漢興隆的原因是親賢臣遠小人，<span class="pt">（1分）</span>而後漢桓、靈二帝親小人遠賢臣，則是最終招致亡國的主要原因。<span class="pt">（1分）</span>作者以先漢興隆、後漢傾頹的史例作對比，說明親賢遠佞的重要，警惕後主不要親近小人。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">承上題，在《出師表》中，諸葛亮一開始便向後主分析天下形勢，有何目的？（2分）</div><div class="ka">諷刺後主昏庸，導致國家形勢危急。 感歎先帝壯志未酬，責備自己事主不力。 強調蜀漢形勢危急，希望後主有所警惕。 勸勉後主把握有利條件，藉廣開言路振作士氣。</div></div>
+    <h5>是非題密鑰</h5>
+    <table class="ktable"><tr><th>陳述</th><th>答案</th></tr>
+      <tr><td class="s">通過憶述與先帝相遇的往事，感念先帝的知遇之恩。</td><td><b class="v">正確</b></td></tr>
+      <tr><td class="s">文末提及先帝遺詔，旨在說明北伐目的。</td><td><b class="x">錯誤</b></td></tr>
+    </table>
+    <details class="ksub"><summary>作品賞析 · 全文</summary>
+      <div class="ktext">情理兼備，說服力強
+本文旨在勸勉後主發憤圖強，復興漢室。諸葛亮為了使後主接納他的意見，運用了動之以情和說之以理的技巧，全文說理透闢，情詞懇切，感人心脾，產生強烈的勸諫效果。
+
+語氣得體，不亢不卑
+諸葛亮既是後主的長輩，亦是他的臣子，他在文中以父執身份告誡後主，卻又不失君臣之禮，態度不卑不亢，恰如其分。
+
+用詞樸素，散中有駢
+本文甚少艱深用字，亦沒有運用典故，文字淺白易懂，例如「臣本布衣，躬耕於南陽， 苟全性命於亂世，不求聞達於諸侯。先帝不以臣卑鄙，猥自枉屈，三顧臣於草廬之中，諮臣以當世之事；由是感激，遂許先帝以驅馳」一段，就以毫不雕飾的文字，率真地展現諸葛亮的深厚情感。另外，雖然本文以散句為主，但亦加入了不少對偶句，如「親賢臣，遠小人，此先漢所以興隆也；親小人，遠賢臣，此後漢所以傾頹也」，就令句式富於對稱美； 而這些對偶句同樣順其自然，沒有刻意雕飾，顯現樸素雅淡的文風。
+《出師表》 諸葛亮</div>
+    </details>
+  </div>
+</details>
+<details class="kcard spB">
+  <summary><span class="kdot"></span><b>勸學</b><span class="kauth">荀子</span><span class="kmeta">詞解×5 · 語譯×1 · 模範答案×5 · 是非×2 · 賞析全文</span></summary>
+  <div class="kbody">
+    <h5>詞解密鑰</h5>
+    <table class="ktable"><tr><th>出處句</th><th>字詞</th><th>解釋</th><th>分數</th></tr>
+      <tr><td class="s">木直中繩。</td><td class="w">中</td><td>符合／合於</td><td class="p">2分</td></tr>
+      <tr><td class="s">其曲中規。</td><td class="w">規</td><td>圓規</td><td class="p">2分</td></tr>
+      <tr><td class="s">輮使之然也。</td><td class="w">然</td><td>這樣</td><td class="p">2分</td></tr>
+      <tr><td class="s">假輿馬者，非利足也。</td><td class="w">輿</td><td>車</td><td class="p">2分</td></tr>
+      <tr><td class="s">積水成淵。</td><td class="w">淵</td><td>深水之處</td><td class="p">2分</td></tr>
+    </table>
+    <h5>語譯模範答案</h5>
+    <div class="ktr">金就礪則利。 刀劍<span class="pt">（1分）</span>在磨刀石<span class="pt">（1分）</span>上磨過就變得鋒利<span class="pt">（1分）</span>。</div>
+    <h5>長答・短答模範答案（按分數排列）</h5>
+    <div class="kqa"><div class="kq">4	在《勸學》（節錄）一文中，荀子如何以「木受繩則直」、「金就礪則利」兩個比喻，說明學習的道理？試綜合有關內容說明。（4分）</div><div class="ka">木材用墨線量過就能取直，刀劍在磨刀石上磨過就會變得鋒利，<span class="pt">（1分）</span>這就好比君子廣泛學習不同的知識，並每天省察自己，<span class="pt">（1分）</span>就能增長智慧，行為不會有過錯，<span class="pt">（1分）</span>荀子藉此指出「博學」和「修身」就是提升個人能力的關鍵。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">荀子認為先天資質重要，還是後天學習更重要？試略加說明。（4分）</div><div class="ka">荀子認為後天學習比先天資質更重要。<span class="pt">（1分）</span>他指出君子的本性與一般人沒有分別，只是善於借助外物學習。<span class="pt">（1分）</span>接着，他以「騏驥」和「駑馬」、「螾」和「蟹」作對比，指出就算先天條件優異，但若未能堅持不懈、用心專一地學習，也難以有所成就；<span class="pt">（1分）</span>相反，即使資質不佳，但憑着後天努力，專心一志，也能將勤補拙，學有所成。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">13	試綜合《勸學》一文，判斷以下陳述。（4分）</div><div class="ka">正確。荀子以「積土成山」、「積水成淵」類比「積善成德」，從而論證為學必須累積。 錯誤。荀子以「騏驥」對比「駑馬」，旨在論證「不舍」的重要。</div></div>
+    <div class="kqa"><div class="kq">承上題，你同意荀子的觀點嗎？試舉例說明你的看法。（3分）</div><div class="ka">我同意荀子的觀點。<span class="pt">（1分）</span>以北宋的方仲永為例，他年幼時天資過人，但他的父親只懂得利用他賺錢，卻不讓他學習，結果他長大後才能完全消失，成為一個普通人。由此可見，即使一個人天生聰明，但如果後天不學習，也無法有所成就。<span class="pt">（2分）</span>（答案僅供參考，言之成理即可）</div></div>
+    <div class="kqa"><div class="kq">5	在《勸學》（節錄）一文中，荀子筆下的「君子」有甚麼特質？（2分）</div><div class="ka">德智兼備 天賦異稟 舉一反三 經常自省 荀子指君子「知明而行無過」，「知明」和智有關，「行無過」和德有關，所以正確。荀子指君子「生非異也」，所以不正確。文中並未提及君子能舉一反三，所以不正確。荀子指君子「日參省乎己」，所以正確。故、正確。</div></div>
+    <h5>是非題密鑰</h5>
+    <table class="ktable"><tr><th>陳述</th><th>答案</th></tr>
+      <tr><td class="s">荀子以類比論證手法，論述為學必須累積。</td><td><b class="v">正確</b></td></tr>
+      <tr><td class="s">荀子以「騏驥」對比「駑馬」，論述用心專一的重要。</td><td><b class="x">錯誤</b></td></tr>
+    </table>
+    <details class="ksub"><summary>作品賞析 · 全文</summary>
+      <div class="ktext">一、緊扣主題，層次分明
+本文的目的是勸勉人們學習。荀子先強調必須不停學習，然後從學習的意義、方法和應有態度幾方面深入說明，邏輯周密，條理清晰。
+
+二、運用博喻，說理明晰
+荀子在文中大量運用比喻來說理，能具體地說明抽象的道理，例如說明學習的意義時，就一連運用了五個比喻：「青於藍」、「冰寒於水」、「輮木為輪不復挺」、「木受繩則直」、「金就礪則利」。文中所用的比喻形象生動，又取材自日常生活，令讀者更易理解。
+
+三、對比強烈，突顯事理
+文章運用多個對比，一方面能加強文章的氣勢，另一方面更能突顯所要說明的事理，留給讀者更深刻的印象。荀子說明學習的方法和應有的態度時，就一連運用三組強烈對比。
+
+四、語言生動，富於氣勢
+荀子說理深入淺出，又善用靈活多變的句式。除了多用排比和對偶，還有以錯落不整齊的句式，寫成接近對偶的散句，似對非對，如：
+　　青，取之於藍，而青於藍；冰，水為之，而寒於水。
+　　騏驥一躍，不能十步；駑馬十駕，功在不舍。
+鍥而舍之，朽木不折；鍥而不舍，金石可鏤。
+螾無爪牙之利，筋骨之強，上食埃土，下飲黃泉，用心一也。
+      蟹六跪而二螯，非蛇蟺之穴無可寄託者，用心躁也。
+以上各組句子，每組分句意思成對，但形式上卻非兩兩相對嚴格的對偶，在句式結構和詞性相稱方面均有破例之處，如例句中，「取之於藍」與「水為之」字數、詞性均不對稱；而例句中，「不能十步」與「功在不舍」雖然字數相等，但語法結構也非對稱。全篇文章 以四字句居多，散句與排偶句式相間，句式富於變化，使全文氣勢磅礡，文氣錯落有致。
+
+《勸學》（節錄） 《荀子》</div>
+    </details>
+  </div>
+</details>
+<details class="kcard spB">
+  <summary><span class="kdot"></span><b>師說</b><span class="kauth">韓愈</span><span class="kmeta">詞解×5 · 語譯×1 · 模範答案×4 · 是非×2 · 賞析全文</span></summary>
+  <div class="kbody">
+    <h5>詞解密鑰</h5>
+    <table class="ktable"><tr><th>出處句</th><th>字詞</th><th>解釋</th><th>分數</th></tr>
+      <tr><td class="s">是故聖益聖，愚益愚。</td><td class="w">益</td><td>更加</td><td class="p">2分</td></tr>
+      <tr><td class="s">其皆出於此乎！</td><td class="w">其</td><td>大概</td><td class="p">2分</td></tr>
+      <tr><td class="s">聖人無常師。</td><td class="w">常</td><td>固定的 / 恆常的</td><td class="p">2分</td></tr>
+      <tr><td class="s">聞道有先後，術業有專攻，如是而已。</td><td class="w">攻</td><td>鑽研 / 從事</td><td class="p">2分</td></tr>
+      <tr><td class="s">余嘉其能行古道。</td><td class="w">嘉</td><td>讚許</td><td class="p">2分</td></tr>
+    </table>
+    <h5>語譯模範答案</h5>
+    <div class="ktr">不拘於時，學於余。 不受社會風氣<span class="pt">（1分）</span>的拘束<span class="pt">（1分）</span>，向我學習。<span class="pt">（1分）</span></div>
+    <h5>長答・短答模範答案（按分數排列）</h5>
+    <div class="kqa"><div class="kq">7 《師說》一文，韓愈曾提及他的學生李蟠。試根據有關內容判斷以下陳述。（4分）</div><div class="ka">(1)   正確。韓愈指李蟠「不拘於時」，可見李蟠不是一個隨波逐流的人。 (2)   錯誤。「古道」是指古人從師學習的風尚。</div></div>
+    <div class="kqa"><div class="kq">《師說》中的「君子」，是否符合《論仁、論孝、論君子》中對君子的描述？試根據引文加以說明。（4分）</div><div class="ka">不符合。《師說》中的「君子」重視面子，不肯虛心從師學習，才智連巫醫、樂師、百工也比不上，卻不會反省自己的缺失和加以改進。<span class="pt">（2分）</span>孔子口中的「君子」則會擔憂自己沒有才能，力求上進，所以《師說》中的「君子」並不符合《論仁、論孝、論君子》中對君子的描述。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">5	《師說》一文中，韓愈闡述了「巫醫、樂師、百工之人」和「士大夫之族」對於從師學習的態度，他在這裏運用了甚麼論證方法？（1分）他又以此論證甚麼觀點？試加以說明。（3分）</div><div class="ka">論證的觀點：韓愈以「巫醫、樂師、百工之人」和「士大夫之族」作對比，指出巫醫、樂師、各類工匠等社會低下層的人，都能互相學習，<span class="pt">（1分）</span>士大夫卻因年紀、地位等問題而不願意從師學習，結果才智連被他們看不起的巫醫、樂師、百工都比不上。<span class="pt">（1分）</span>韓愈藉此論證從師學習的重要，以及不從師學習的愚昧。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">9	「說」是用來闡發事理的文體，不過在《師說》一文中，韓愈除了闡述從師學習的道理外，還帶有明顯的個人感情。試舉例說明韓愈在文中流露了怎樣的感情。（3分）</div><div class="ka">韓愈在文章中流露他對時人不願從師求學的憤慨和不滿。<span class="pt">（1分）</span>例如他慨歎從師之道失傳已久，人的疑惑都得不到解答，是十分可悲的，從「嗟乎」一句可見他對師道失傳的感慨；<span class="pt">（1分）</span>他又不滿士大夫不願從師學習，結果才智連他們看不起的巫醫、樂師和工匠也比不上，最後更以「其可怪也歟」一句表達他對這種奇怪荒謬現象的憤慨和不滿。<span class="pt">（1分）</span></div></div>
+    <h5>是非題密鑰</h5>
+    <table class="ktable"><tr><th>陳述</th><th>答案</th></tr>
+      <tr><td class="s">(1) 李蟠不是一個隨波逐流的人。</td><td><b class="v">正確</b></td></tr>
+      <tr><td class="s">(2) 韓愈稱讚李蟠「能行古道」，是指他精通儒家的學問。</td><td><b class="x">錯誤</b></td></tr>
+    </table>
+    <details class="ksub"><summary>作品賞析 · 全文</summary>
+      <div class="ktext">一、結構嚴謹，說理透徹
+本文可分為四部分，各部分皆緊扣文章主旨，論證全面，說理透闢。
+
+二、感情充沛，溢於言表
+作者寫這篇文章，雖說是送給學生李蟠以作勉勵，實是宣洩他對當時社會歪風的不滿。作者在文中運用以下方法表達感情：
+1 運用感歎詞，嗟歎連連，流露出憤慨、不滿的感情，例如：
+(1) 嗟乎！師道之不傳也久矣！欲人之無惑也難矣！
+(2) 是故聖益聖，愚益愚；聖人之所以為聖，愚人之所以為愚，其皆出於此乎！
+(3) 嗚呼！師道之不復，可知矣！
+(4) 巫醫、樂師、百工之人，君子不齒，今其智乃反不能及，其可怪也歟！
+2 運用反問，加強語氣，例如：
+人非生而知之者，孰能無惑？
+夫庸知其年之先後生於吾乎？
+3 運用肯定的語氣，直截了當，表達對當時士大夫的鄙夷，例如：
+小學而大遺，吾未見其明也。
+
+三、善用排句，句式多樣
+本文以散行奇句（句式靈活而富有變化的句子，長短不一）為主，兼用不少整齊排句（兩句或多句結構相同或相類的句子）。善用排句可加強文章的節奏感，營造氣勢，與散句夾雜運用，能令文章句式多變。
+例1 生乎吾前，其聞道也，固先乎吾，吾從而師之；生乎吾後，其聞道也，亦先乎吾，吾從而師之。（排句）吾師道也，夫庸知其年之先後生於吾乎！（散句）是故無貴無賤， 無長無少，道之所存，師之所存也。（排句）
+例2 是故聖益聖，愚益愚，聖人之所以為聖，愚人之所以為愚，（排句）其皆出於此乎！（散句）
+從上述例子中，可見本文的句式變化多樣，有些短至三字，有些長達十二字，長短不一， 錯綜變化；加上散句和排句相互結合，就令文章讀起來聲律和諧，語感優美。
+
+《師說》 韓愈</div>
+    </details>
+  </div>
+</details>
+<details class="kcard spB">
+  <summary><span class="kdot"></span><b>魚我所欲也</b><span class="kauth">孟子</span><span class="kmeta">詞解×5 · 語譯×1 · 模範答案×6 · 是非×2 · 賞析全文</span></summary>
+  <div class="kbody">
+    <h5>詞解密鑰</h5>
+    <table class="ktable"><tr><th>出處句</th><th>字詞</th><th>解釋</th><th>分數</th></tr>
+      <tr><td class="s">所惡有甚於死者。</td><td class="w">甚</td><td>勝於／超過</td><td class="p">2分</td></tr>
+      <tr><td class="s">故患有所不辟也。</td><td class="w">辟</td><td>躲避</td><td class="p">2分</td></tr>
+      <tr><td class="s">如使人之所欲莫甚於生。</td><td class="w">如使</td><td>如果／假使</td><td class="p">2分</td></tr>
+      <tr><td class="s">萬鍾於我何加焉？</td><td class="w">加</td><td>益處</td><td class="p">2分</td></tr>
+      <tr><td class="s">今為所識窮乏者得我而為之。</td><td class="w">得</td><td>感激</td><td class="p">2分</td></tr>
+    </table>
+    <h5>語譯模範答案</h5>
+    <div class="ktr">嘑爾而與之，行道之人弗受。<span class="pt">（3分）</span> 呼喝<span class="pt">（1分）</span>着給人，過路的行人<span class="pt">（1分）</span>不會接受<span class="pt">（1分）</span>。 萬鍾則不辯禮義而受之。<span class="pt">（3分）</span> 為了優厚的俸祿<span class="pt">（1分）</span>卻不分辨<span class="pt">（1分）</span>是否合於禮義就接受<span class="pt">（1分）</span>了。</div>
+    <h5>長答・短答模範答案（按分數排列）</h5>
+    <div class="kqa"><div class="kq">承上題，孟子怎樣論證「所欲有甚於生者、所惡有甚於死者」的觀點？試加以說明。（5分）</div><div class="ka">孟子先從正面論述，指出人渴求義甚於生存，厭惡不義甚於死亡，所以不會為了求生避死而違背禮義。<span class="pt">（2分）</span>接着又從反面論述，指出如果人最渴求的是生存，最厭惡的是死亡，那麼就會為了求生避死而違背禮義。但事實上並非人人如此。<span class="pt">（2分）</span>由此可見，人最重視的並非生死，而是義。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">「有是心」和「失其本心」的人有甚麼分別？試加以說明。（4分）</div><div class="ka">「有是心」的人認為義比生命更重要，不義比死亡更令人厭惡，因此他們不會為了求生或避禍而捨棄義。<span class="pt">（2分）</span>「失其本心」的人則見利忘義，為了高官厚祿、華美居室、妻妾侍奉及別人的感激而不惜違背禮義。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">6	試根據第2段的內容，判斷以下陳述。（4分）</div><div class="ka">正確。如果呼喝着把食物給路過的人，或用腳踐踏過再把食物給乞丐，他們都會因為不合禮義，寧願餓死而不接受，可見他們的行為符合「捨生取義」的準則。 錯誤。「本心」指羞惡之心。</div></div>
+    <div class="kqa"><div class="kq">12《魚我所欲也》和《論仁、論孝、論君子》都分別提及人的「所欲」和「所惡」，孟子和孔子分別據此提出甚麼論點？（4分）兩者又有甚麼共通之處？（2分）</div><div class="ka">論點：孟子認為人人皆有捨生取義的心，人會為了追求義，而放棄「所欲」的生命，也不懼怕「所惡」的死亡。<span class="pt">（2分）</span>孔子則認為君子在任何情況下都會堅守仁德，不會因為追求「所欲」的富貴或逃避「所惡」的貧賤而違反仁德。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">11	《魚我所欲也》一文，孟子以「鄉」和「今」作對比，論述人「失其本心」。試加以說明。（3分）</div><div class="ka">孟子指出過往人們寧願犧牲自己的生命，都不接受不合禮義的事情，<span class="pt">（1分）</span>現在人們卻為了優厚的俸祿、華美的居室、妻妾的侍奉、認識的貧困者的答謝而全都接受了。<span class="pt">（1分）</span>孟子以人們從前和現在的心態作對比，論述見利忘義是喪失本心的表現。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">孟子提到人「所欲有甚於生者、所惡有甚於死者」，兩者分別指甚麼？（2分）</div><div class="ka">「所欲有甚於生者」：合義的事。<span class="pt">（1分）</span> 「所惡有甚於死者」：不義的事。<span class="pt">（1分）</span></div></div>
+    <h5>是非題密鑰</h5>
+    <table class="ktable"><tr><th>陳述</th><th>答案</th></tr>
+      <tr><td class="s">「行道之人」和「乞人」有「捨生取義」的表現。</td><td><b class="v">正確</b></td></tr>
+      <tr><td class="s">「此之謂失其本心」的「本心」是指仁愛之心。</td><td><b class="x">錯誤</b></td></tr>
+    </table>
+    <details class="ksub"><summary>作品賞析 · 全文</summary>
+      <div class="ktext">一、邏輯性強
+孟子文章向以邏輯性強見稱。以本文為例，作者立論清晰，論證有力，思路縝密，說理透闢，筆鋒恣肆，令人難以辯駁。作者為論證人人皆有捨生取義之心，一方面反覆論證義比生更為重要，人不惜捨生而取義，另一方面論證人之所以失去捨生取義之心，乃後天環境因素使然，並非出於其本性，使其論點立於不敗之地。
+
+二、氣勢磅礡
+孟子以理服人，亦善用排比句式及反問語氣加強說話的氣勢。孟子批評那些為了「萬鍾」而出賣禮義的人時，連用三個「鄉為身死而不受」的排比句式，突出他們受不了誘惑而改變立場的醜態，又以「是亦不可以已乎」一句反詰作結，既富有氣勢，又有諷刺意味，感情色彩強烈。
+
+《魚我所欲也》《孟子》</div>
+    </details>
+  </div>
+</details>
+<details class="kcard spB">
+  <summary><span class="kdot"></span><b>論仁論孝論君子</b><span class="kauth">論語</span><span class="kmeta">詞解×5 · 語譯×1 · 模範答案×7 · 是非×2 · 賞析全文</span></summary>
+  <div class="kbody">
+    <h5>詞解密鑰</h5>
+    <table class="ktable"><tr><th>出處句</th><th>字詞</th><th>解釋</th><th>分數</th></tr>
+      <tr><td class="s">知者利仁。（第1則）</td><td class="w">利</td><td>利用</td><td class="p">2分</td></tr>
+      <tr><td class="s">不以其道得之，不去也。（第2則）</td><td class="w">去</td><td>逃避／擺脫</td><td class="p">2分</td></tr>
+      <tr><td class="s">今之孝者，是謂能養。（第6則）</td><td class="w">是</td><td>只</td><td class="p">2分</td></tr>
+      <tr><td class="s">君子不重，則不威；學則不固。（第9則）</td><td class="w">威</td><td>威嚴</td><td class="p">2分</td></tr>
+      <tr><td class="s">君子義以為質。（第14則）</td><td class="w">質</td><td>原則</td><td class="p">2分</td></tr>
+    </table>
+    <h5>語譯模範答案</h5>
+    <div class="ktr">君子去仁，惡乎成名？ 君子拋棄<span class="pt">（1分）</span>了仁德，怎麼<span class="pt">（1分）</span>成就君子的名聲<span class="pt">（1分）</span>呢？ 主忠信。無友不如己者。 （行事）以忠誠和信實為主<span class="pt">（1分）</span>。不要結交<span class="pt">（1分）</span>品德不及自己的人<span class="pt">（1分）</span>／不要結交<span class="pt">（1分）</span>志向跟自己不同的人<span class="pt">（1分）</span>。</div>
+    <h5>長答・短答模範答案（按分數排列）</h5>
+    <div class="kqa"><div class="kq">9	試綜合《論孝》的內容，判斷以下陳述。（4分）</div><div class="ka">正確。孔子指出，如果只在物質上供養父母，而不尊敬他們，就跟飼養犬馬沒有分別。 錯誤。雖然孔子提到，當父母有不對之處時，要委婉勸諫，但如果父母不聽勸告，仍要恭敬地對待他們，不要違反他們的意願。</div></div>
+    <div class="kqa"><div class="kq">3	《論語》屬於甚麼體裁？試說明這種體裁的特點。（3分）</div><div class="ka">《論語》屬於語錄體，以記言為主。<span class="pt">（1分）</span>各章章節短小，內容獨立，<span class="pt">（1分）</span>語言精練簡約，含義深遠。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">4	根據《論仁》第1則，「仁者」和「知者」都會實行仁德，但動機有別。你較欣賞「仁者」還是「知者」？為甚麼？（3分）</div><div class="ka">我較欣賞「仁者」，因為「仁者」行仁是發自內心，不求回報，只要實行仁德便安心；<span class="pt">（1分）</span>「知者」卻是明白到行仁能為他帶來利益，有目的地行仁。<span class="pt">（1分）</span>雖然兩者都會實行仁德，但就動機而言，利用仁的「知者」就不如「仁者」高尚了。<span class="pt">（1分）</span>（答案僅供參考，言之成理即可）</div></div>
+    <div class="kqa"><div class="kq">根據引文，孔子認為人要具備甚麼特質，才能達到「仁」的境界？試以自己的文句說明。（3分）</div><div class="ka">孔子認為實行仁德要靠自己，可見人必須具備堅定的意志，<span class="pt">（1分）</span>才能克制自己，不做不合禮法的事，成為「仁者」。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">8	在《論孝》中，孔子認為甚麼是「孝」？試摘錄有關句子，（1分）並加以說明。（3分）</div><div class="ka">：孔子認為不要違反禮法，就是孝。<span class="pt">（1分）</span>子女要依規定的禮節侍奉父母；父母死後，也要依規定的禮節安葬和祭祀他們。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">7 根據《論仁》各則，以下哪幾項是仁者所具備的特質？（2分）</div><div class="ka">能時刻堅持仁德。 能克制自己的私欲。 能長期處身窮困或安樂的環境中。 明白實行仁德的好處，於是實行仁德。 《論仁》第2則：「君子無終食之閒違仁，造次必於是，顛沛必於是。」 《論仁》第3則：「克己復禮為仁。」 《論仁》第1則：「不仁者，不可以久處約，不可以長處樂。」 《論仁》第1則：「仁者安仁，知者利仁。」 故、、為正確答案。</div></div>
+    <div class="kqa"><div class="kq">15 綜合《論君子》的內容，孔子心中的君子形象是怎樣的？（2分）</div><div class="ka">合義 自信 忠誠 言行一致 《論君子》第14則：「君子義以為質。」 《論君子》沒有提及這一點。 《論君子》第9則：「主忠信。」 《論君子》第13則：「君子恥其言而過其行。」 故、、為正確答案。</div></div>
+    <h5>是非題密鑰</h5>
+    <table class="ktable"><tr><th>陳述</th><th>答案</th></tr>
+      <tr><td class="s">(1) 孔子以飼養犬馬作喻，說明事奉父母必須恭敬。</td><td><b class="v">正確</b></td></tr>
+      <tr><td class="s">(2) 子女必須糾正父母的過失。</td><td><b class="x">錯誤</b></td></tr>
+    </table>
+    <details class="ksub"><summary>作品賞析 · 全文</summary>
+      <div class="ktext">一、語言精練，含義深遠
+《論語》中運用對比、對偶、排比等修辭手法，使句式靈活多變，說理生動活潑，音調鏗鏘。此外，《論語》以簡潔精練的語言，表達深刻的思想和哲理，言簡意賅，篇中「非禮勿言」、「非禮勿動」、「殺身成仁」、「成人之美」等均流傳至今，成為熟語和成語。
+
+二、通過對話，展現人物
+《論語》記載了孔子的言論，以及孔子和弟子之間的對話。通過這些對話，人物的個性形象躍然紙上。例如在《論仁》第3則中，顏淵聽了孔子有關「克己復禮為仁」的教導後，便追問孔子具體的內容，當孔子解答了他的疑問後，他便說：「回雖不敏，請事斯語矣。」從這句話反映他是一個誠懇好學、謙遜受教的學生。
+
+《論仁、論孝、論君子》《論語》</div>
+    </details>
+  </div>
+</details>
+<details class="kcard spB">
+  <summary><span class="kdot"></span><b>逍遙遊</b><span class="kauth">莊子</span><span class="kmeta">詞解×5 · 語譯×1 · 模範答案×8 · 是非×2 · 賞析全文</span></summary>
+  <div class="kbody">
+    <h5>詞解密鑰</h5>
+    <table class="ktable"><tr><th>出處句</th><th>字詞</th><th>解釋</th><th>分數</th></tr>
+      <tr><td class="s">魏王貽我大瓠之種。</td><td class="w">貽</td><td>贈送</td><td class="p">2分</td></tr>
+      <tr><td class="s">吾為其無用而掊之。</td><td class="w">掊</td><td>打破／擊破</td><td class="p">2分</td></tr>
+      <tr><td class="s">其大本擁腫而不中繩墨。</td><td class="w">中</td><td>合乎／符合</td><td class="p">2分</td></tr>
+      <tr><td class="s">立之塗，匠者不顧。</td><td class="w">塗</td><td>道路</td><td class="p">2分</td></tr>
+      <tr><td class="s">卑身而伏，以候敖者。</td><td class="w">卑身</td><td>低身／彎下身軀</td><td class="p">2分</td></tr>
+    </table>
+    <h5>語譯模範答案</h5>
+    <div class="ktr">剖之以為瓢，則瓠落無所容。 剖開它（葫蘆瓜）來作為勺子<span class="pt">（1分）</span>，勺子則大而平淺<span class="pt">（1分）</span>，容納不了多少東西<span class="pt">（1分）</span>。 其小枝卷曲而不中規矩。 它（樹）的細小枝條蜷縮彎曲<span class="pt">（1分）</span>，不符合<span class="pt">（1分）</span>造圓形或方形的東西的標準<span class="pt">（1分）</span>。</div>
+    <h5>長答・短答模範答案（按分數排列）</h5>
+    <div class="kqa"><div class="kq">《逍遙遊》（節錄）一文，莊子以「不龜手之藥」的故事說明甚麼道理？（4分）</div><div class="ka">莊子藉「不龜手之藥」的故事，帶出不囿於世俗成見，才能發現事物大用的道理。<span class="pt">（1分）</span>故事中的宋人就是不懂變通，思想閉塞，結果只好世世代代從事漂洗棉絮的工作；<span class="pt">（1分）</span>而故事中的「客」，則能突破宋人的固有做法，而發掘出「不龜手之藥」的大用，讓吳軍在水戰中大敗越人，結果獲賜封地。<span class="pt">（1分）</span>莊子藉此指出，要靈活變通，擺脫「有蓬之心」的成見，才能發掘事物的大用。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">試綜合《逍遙遊》（節錄）全文，判斷以下陳述。（4分）</div><div class="ka">正確。例如惠子受世俗固有觀念的限制，認為大瓠無用；但莊子認為只要破除成見，靈活變通，便能發揮大瓠的大用。 正確。莊子指出斄牛和大樗正因為「無用」，才能安享天年，這正是「無用」之「大用」。</div></div>
+    <div class="kqa"><div class="kq">從惠子運用「大瓠」的方法，如何表現出他「猶有蓬之心」？（3分）</div><div class="ka">惠子囿於以往使用「瓠」的經驗，認為「瓠」不是用來盛水，就是剖開作勺子，<span class="pt">（1分）</span>結果發現大瓠難以盛水，又容納不了多少東西後，就斷定大瓠「無用」，卻忽略了大瓠有別於一般的「瓠」，可見他思想閉塞。<span class="pt">（1分）</span>另一方面，他未能像莊子那樣靈活變通，為「大瓠」想出合適的用法，令大瓠有用，也表現出他「猶有蓬之心」。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">惠子相當於「不龜手之藥」故事中的「宋人」還是「客」？他們之間有甚麼共通點？試以自己的文句略加說明。（3分）</div><div class="ka">惠子相當於故事中的「宋人」，因為他們都不懂變通。<span class="pt">（1分）</span>惠子受固有觀念的限制，未能配合大瓠的特性，發揮大瓠的大用；<span class="pt">（1分）</span>宋人也只懂得因循地世世代代以不龜手之藥來漂布，未能將不龜手之藥用於其他更有價值的地方，結果二者都把有用的東西浪費了。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">《逍遙遊》（節錄）中，惠子認為大樗「大而無用」，莊子如何反駁他的看法？試以自己的文句略加說明。（3分）</div><div class="ka">莊子以狸狌和斄牛作對比，先指出狸狌敏捷，能捉老鼠，跳躍不避高低，但亦因此容易墮入機關而死；<span class="pt">（1分）</span>然後指出斄牛身軀龐大又不會捉老鼠，但牠的「無用」卻可以讓牠保存性命。<span class="pt">（1分）</span>莊子藉此反駁惠子的看法，指出大樗正因為「無用」，才能安享天年，是「無用」之「大用」，並認為惠子應擺脫世俗對事物的固有標準。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">莊子和韓愈的批評對象分別有甚麼缺點？試分別加以說明。（3分）</div><div class="ka">惠子的缺點在於思想閉塞，而韓愈所批評的對象，缺點則是輕重倒置。<span class="pt">（1分）</span>惠子受固有觀念所限，不懂變通，運用大瓠時未能考慮其特點，就斷定它無用，因此受莊子批評。<span class="pt">（1分）</span>韓愈則批評當時的人只會向老師請教句讀，卻不會請求老師傳道解惑，可見他們不分輕重，捨本逐末。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">下列《逍遙遊》（節錄）的引文，作者運用了以下哪種修辭手法？（2分）</div><div class="ka">今夫斄牛，其大若垂天之雲；此能為大矣，而不能執鼠。 明喻 借喻 借代 誇飾 作者把斄牛的身體比喻為「垂天之雲」，再加上「若」這個喻詞，可見運用了明喻手法；句子形容斄牛的身體大如遮蓋天邊的雲，是誇大了斄牛的體形，可見也運用了誇飾手法。故、正確。</div></div>
+    <div class="kqa"><div class="kq">以下哪些是《逍遙遊》（節錄）的寫作特色？（2分）</div><div class="ka">運用寓言，說理生動。 手法多樣，語言豐富。 善用對話，富現場感。 多用排比，氣勢磅礡。 以「不龜手之藥」的寓言來說明道理。 文中運用了反問、比喻、對比等多種手法說明道理。 運用對答、針鋒相對的方式來引出觀點，讓讀者有如親臨現場。 文中沒有排比句，只有個別幾組對偶句。 故、、正確。 風格 整合 試根據《逍遙遊》（節錄）及《師說》，回答所附問題。</div></div>
+    <h5>是非題密鑰</h5>
+    <table class="ktable"><tr><th>陳述</th><th>答案</th></tr>
+      <tr><td class="s">莊子認為事物「有用」或「無用」，只是看事物的角度不同。</td><td><b class="v">正確</b></td></tr>
+      <tr><td class="s">世俗觀念所謂的「無用」，往往可以讓事物保全自身，以此角度來看反而是「大用」。</td><td><b class="v">正確</b></td></tr>
+    </table>
+    <details class="ksub"><summary>作品賞析 · 全文</summary>
+      <div class="ktext">說理生動，機智有趣
+莊子說理，並不平鋪直敍，而是經常通過比喻和寓言，把抽象的道理生動具體地表達出來。在《逍遙遊》（節錄）中，莊子就運用了「不龜手之藥」的寓言，以及「狸狌」、「斄牛」等比喻，把道理巧妙地寄託其中，讓讀者自行領會。
+另外，莊子所講述的比喻和寓言都極具趣味，例如在「不龜手之藥」的故事中，莊子不但詳述故事的背景、發展和結果，還加插了一段宋人的對話：「聚族而謀曰：『我世世為洴澼絖，不過數金；今一朝而鬻技百金，請與之。』」這段對話展現了人物的情態和語氣，生動有趣。
+
+二、語言優美，想像豐富
+莊子的語言豐富生動，概括力強，《逍遙遊》（節錄）中的「大而無用」、「廣莫之野」、「不夭斤斧」等流傳至今，成為常用的成語。本文亦多用對偶，例如「其大本擁腫而不中繩墨，其小枝卷曲而不中規矩」，句式工整，具有對稱美，令讀者留下深刻印象。
+此外，莊子文章向以想像馳騁，近於怪誕而聞名，《逍遙遊》一文是其中的代表作。本篇節錄部分，「呺然大也」的大瓠、「大若垂天之雲」的斄牛，極盡誇張之能事，展現了莊子天馬行空的風格，妙趣橫生。
+
+《逍遙遊》（節錄） 莊子</div>
+    </details>
+  </div>
+</details>
+<details class="kcard spC">
+  <summary><span class="kdot"></span><b>嶽陽樓記</b><span class="kauth">范仲淹</span><span class="kmeta">詞解×5 · 語譯×1 · 模範答案×7 · 是非×2 · 賞析全文</span></summary>
+  <div class="kbody">
+    <h5>詞解密鑰</h5>
+    <table class="ktable"><tr><th>出處句</th><th>字詞</th><th>解釋</th><th>分數</th></tr>
+      <tr><td class="s">遷客騷人，多會於此。</td><td class="w">會</td><td>聚集</td><td class="p">2分</td></tr>
+      <tr><td class="s">至若春和景明，波瀾不驚。</td><td class="w">至若</td><td>至於</td><td class="p">2分</td></tr>
+      <tr><td class="s">漁歌互答，此樂何極！</td><td class="w">極</td><td>窮盡</td><td class="p">2分</td></tr>
+      <tr><td class="s">把酒臨風，其喜洋洋者矣。</td><td class="w">臨</td><td>迎着</td><td class="p">2分</td></tr>
+      <tr><td class="s">是進亦憂，退亦憂。</td><td class="w">是</td><td>這／這樣</td><td class="p">2分</td></tr>
+    </table>
+    <h5>語譯模範答案</h5>
+    <div class="ktr">(1) 予嘗求古仁人之心。<span class="pt">（3分）</span> 我曾經<span class="pt">（1分）</span>探求<span class="pt">（1分）</span>古代品德高尚的人的思想感情<span class="pt">（1分）</span>。 (2) 是進亦憂，退亦憂，然則何時而樂耶？<span class="pt">（3分）</span> 這樣做官<span class="pt">（1分）</span>也擔憂，不做官也擔憂<span class="pt">（1分）</span>，那麼甚麼時候才快樂呢<span class="pt">（1分）</span>？</div>
+    <h5>長答・短答模範答案（按分數排列）</h5>
+    <div class="kqa"><div class="kq">9	為何《岳陽樓記》描寫的景象會使人產生下列的感受？試就個人體會，加以說明。（8分）</div><div class="ka">去國懷鄉，憂讒畏譏：《岳陽樓記》描寫連綿大雨時巨浪翻騰，船隻損毀，商旅不敢前行，太陽和星星都黯然無光，山岳的形態也看不見。<span class="pt">（1分）</span>這些景物使人聯想到路途艱險難行，勾起懷念遠方（京城和故鄉）的感慨；<span class="pt">（1分）</span>再加上狂風的聲音、老虎的吼叫聲和猿猴的悲啼，氣氛肅殺，<span class="pt">（1分）</span>自然會令人聯想到危險和命途坎坷，使遭貶謫流放的人產生被讒言中傷的恐懼。<span class="pt">（1分）</span> 心曠神怡，寵辱皆忘：《岳陽樓記》描寫春光明媚的日子，晴朗的天色和平靜的湖面連成大片的碧綠；沙鷗飛翔，魚兒暢泳，白芷和蘭花都長得青葱茂盛。<span class="pt">（1分）</span>晚上煙霧消散，月亮普照千里，月亮在水中的倒影時而浮動時而靜止，漁人互相唱和。<span class="pt">（1分）</span>這些景色優美而生氣勃勃，因此使人開朗愉快，心曠神怡。<span class="pt">（1分）</span>此外，這些優美和宏闊的景象使人自覺渺小，因此把個人的榮寵或屈辱都拋諸腦後。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">有人認為這句話有勉勵滕子京之意，你同意嗎？試就《岳陽樓記》一文加以說明。（4分）</div><div class="ka">我同意。滕子京被貶岳州，本身就是遷客騷人，<span class="pt">（1分）</span>而作者末段提到古仁人堅持「處江湖之遠，則憂其君」；就算「退亦憂」，遭貶謫而流落民間時，仍然心繫國家，這正是滕子京被貶後仍在地方勤政的寫照。<span class="pt">（1分）</span>所以作者是藉古仁人的高尚情操和偉大抱負來勉勵滕子京要抱持「先天下之憂而憂」的節操，<span class="pt">（1分）</span>不必為了外在環境和個人際遇而耿耿於懷。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">14	《岳陽樓記》提出古代仁者「不以物喜，不以己悲」。若根據這個原則，應怎樣評價《廉頗藺相如列傳》中，藺相如在「請秦王擊缻」、「迴避廉頗」這兩事件上的行為？試分析說明。（4分）</div><div class="ka">藺相如親身陪伴趙王犯險，參與澠池之會，不怕激怒狡詐無信的秦王，為免趙國受辱，請秦王為趙王敲擊盆缻，甚至暗示可以和秦王同歸於盡，以此威脅秦王，迫使秦王就範，可見他認為趙國福祉比自身安危更重要，合乎「不以己悲」的精神。<span class="pt">（2分）</span>藺相如因功升職，廉頗不服而有意侮辱他，相如聞訊，不恃功高位重，避免與廉頗相見相爭，處處忍辱躲避，因為他明白趙國只有他們二人合作無間才會令秦國忌憚，因此萬萬不能內鬨，於是顧全大局，以國事為先，不記私仇，這也是符合「不以物喜」的原則。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">4  在第2段，作者所描寫的「岳陽樓之大觀」，景觀特徵如何？（2分）</div><div class="ka">氣勢磅礴    山勢峻拔    視野廣闊    陰晴不定</div></div>
+    <div class="kqa"><div class="kq">10 試根據《岳陽樓記》的內容，判斷以下陳述。（2分）</div><div class="ka">錯誤。本文雖為記念岳陽樓重修一事而寫作，文中卻沒有敍述修葺岳陽樓的過程。 正確。作者指自己曾探求古代仁人的思想情感，結尾「微斯人，吾誰與歸」一句亦流露他對古仁人的敬佩之情，可見作者希望與他們一樣擁有以天下為己任的抱負。</div></div>
+    <div class="kqa"><div class="kq">13	以下哪些是《岳陽樓記》的寫作特色？（2分）</div><div class="ka">對比強烈，跌宕起伏。 完整，過渡自然。 記述詳明，情節曲折。 描寫景物，聲色俱備。</div></div>
+    <div class="kqa"><div class="kq">作者認同「斯人」的甚麼價值觀？試舉一例，摘錄有關文句作答。（1分）</div><div class="ka">不以物喜，不以己悲／先天下之憂而憂，後天下之樂而樂／居廟堂之高，則憂其民；處江湖之遠，則憂其君。<span class="pt">（1分）</span></div></div>
+    <h5>是非題密鑰</h5>
+    <table class="ktable"><tr><th>陳述</th><th>答案</th></tr>
+      <tr><td class="s">(1) 本文記述了修葺岳陽樓的經過。</td><td><b class="x">錯誤</b></td></tr>
+      <tr><td class="s">(2) 作者希望效法「古仁人」，與他們有共同的抱負。</td><td><b class="v">正確</b></td></tr>
+    </table>
+    <details class="ksub"><summary>作品賞析 · 全文</summary>
+      <div class="ktext">一、立言得體，舉重若輕
+范仲淹受滕子京囑託而撰寫本文，文章下筆得體，處處為滕子京設想。首先，第1段「政通人和，百廢具興」兩句，概括地指出滕子京的政績而沒有誇功的意味，既不會使人感到他暗示滕子京被貶是賞罰不公，又能含蓄地表明滕子京修建岳陽樓是先公後私。
+二、議論新穎，融合情景
+議論文一般都先提出論點，再羅列論據。但本文卻在結尾才提出論點：「先天下之憂而憂，後天下之樂而樂」，指出古代品德高尚的人都有以天下為己任、勇於承擔的特質。
+
+文章由景入情，再由情至理。寫景和抒情的內容，實際上是支持論點的論據。
+
+《岳陽樓記》范仲淹</div>
+    </details>
+  </div>
+</details>
+<details class="kcard spC">
+  <summary><span class="kdot"></span><b>始得西山宴遊記</b><span class="kauth">柳宗元</span><span class="kmeta">詞解×5 · 語譯×1 · 模範答案×7 · 賞析全文</span></summary>
+  <div class="kbody">
+    <h5>詞解密鑰</h5>
+    <table class="ktable"><tr><th>出處句</th><th>字詞</th><th>解釋</th><th>分數</th></tr>
+      <tr><td class="s">日與其徒上高山。</td><td class="w">徒</td><td>同伴</td><td class="p">2分</td></tr>
+      <tr><td class="s">入深林，窮迴谿。</td><td class="w">窮</td><td>走到盡頭</td><td class="p">2分</td></tr>
+      <tr><td class="s">外與天際，四望如一。</td><td class="w">一</td><td>同樣 / 一樣</td><td class="p">2分</td></tr>
+      <tr><td class="s">心凝形釋，與萬化冥合。</td><td class="w">冥</td><td>暗中</td><td class="p">2分</td></tr>
+      <tr><td class="s">然後知吾嚮之未始遊。</td><td class="w">嚮</td><td>以前</td><td class="p">2分</td></tr>
+    </table>
+    <h5>語譯模範答案</h5>
+    <div class="ktr">自余為僇人，居是州，恆惴慄。<span class="pt">（3分）</span> 自從我成為有罪的人<span class="pt">（1分）</span>，居住在這個州（永州）<span class="pt">（1分）</span>，就常常恐懼不安<span class="pt">（1分）</span>。 意有所極，夢亦同趣。<span class="pt">（3分）</span> 心中<span class="pt">（1分）</span>想到那個地方<span class="pt">（1分）</span>，做夢時也到了那個地方<span class="pt">（1分）</span>。</div>
+    <h5>長答・短答模範答案（按分數排列）</h5>
+    <div class="kqa"><div class="kq">本文題為「始得西山宴遊記」，但作者在首段卻集中寫自己在永州其他地方的遊玩經歷，這是否偏離主題？試說明你的看法。（4分）</div><div class="ka">沒有偏離主題。作者在首段描寫自己在永州的遊歷經驗，旨在襯托西山的怪特，並突顯西山之遊的可貴。<span class="pt">（1分）</span>作者先交代自己已遊覽過永州各處的「幽泉怪石」，後來才知道這些奇山異水都比不上西山，從而襯托出西山的怪特。<span class="pt">（1分）</span>另外，作者在首段寫自己遊覽其他山水時，往往興盡而歸，沒有留戀，但遊西山時，即使天色已黑亦不想離開。<span class="pt">（1分）</span>作者藉此襯托出西山之遊與別不同，並帶出下文「心凝形釋，與萬化冥合」的感悟。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">以下引文在文章結構上有甚麼作用？（2分）試略加說明。（4分）</div><div class="ka">以為凡是州之山水有異態者，皆我有也，而未始知西山之怪特。（第1段） ：「以為凡是州之山水有異態者，皆我有也」兩句，承接上文，總結了作者發現西山前遊覽山水的經驗，<span class="pt">（2分）</span>「而未始知西山之怪特」一句，指出作者當時還未發現奇異獨特的西山，就引出下文作者發現西山的經過，以及西山的「怪特」之處。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">作者在遊覽西山前，已曾遊覽永州其他山水，為甚麼他在文末說「然後知吾嚮之未始遊，遊於是乎始」？試分析說明。（4分）</div><div class="ka">作者獲罪遭貶永州，藉遊山玩水來排遣心中的憂懼不安，於是有空便與友人到處遊覽，甚至還自以為已遊歷過永州所有的奇山異水。不過他在遊玩期間常常喝醉，睡醒後便歸家，對這些景物毫無留戀。<span class="pt">（2分）</span>直至他遊覽西山後，壯闊無比的景致令他留連忘返，他更感到與天地合而為一，僇人的憂懼不安也一掃而空，才發現自己第一次領略到遊山玩水的真正樂趣，因此他才會說「然後知吾嚮之未始遊，遊於是乎始」。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">作者以「山之特立」寄寓了甚麼思想感情？試以自己的文句說明。（3分）</div><div class="ka">作者以西山象徵自己的高尚品格。<span class="pt">（1分）</span>西山山勢高聳奇特，不與小土丘相類，作者藉此寄寓自己孤高不羣、不與世俗同流合污的高尚品格。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">柳宗元在《始得西山宴遊記》以西山自比，辛棄疾在《青玉案‧元夕》則以「那人」自喻，他們所寄寓的感情有何共通之處？（3分）</div><div class="ka">柳宗元以西山自比，寄寓自己孤高傲世、不與世俗同流合污的高尚品格，<span class="pt">（1分）</span>而辛棄疾則以「那人」自喻，表達自己不慕繁華、淡泊孤高的情懷。<span class="pt">（1分）</span>由此可見，柳宗元和辛棄疾分別借「西山」和「那人」，寄寓了自己孤高脫俗的高尚情操。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">以下哪一句是文言倒裝句？（2分）</div><div class="ka">「以為凡是州之山水有異態者」為定語後置，實為「有異態之山水」的意思。所以答案是 B。</div></div>
+    <div class="kqa"><div class="kq">本文題為《始得西山宴遊記》，綜合全文內容，以下哪項是作者的所「得」？（2分）</div><div class="ka">盡得宴遊西山之樂。 豁然開朗，被貶後的不安一掃而空。 發現西山，得以欣賞西山怪特壯麗的景色。 從西山之遊中有所感悟，領略及時行樂的重要。</div></div>
+    <details class="ksub"><summary>作品賞析 · 全文</summary>
+      <div class="ktext">一、結合記敍、描寫、抒情
+本文包含記敍、描寫和抒情元素，既記述作者遊覽永州和西山的經歷，又描寫在西山所見的風景，並從中含蓄委婉地帶出個人情感，文章意藴深刻。
+
+二、意境開闊，境界高遠
+作者敍寫自己遭貶永州後「恆惴慄」，因此到達永州後經常遊山玩水，排解心中不安。本文集中記述了作者一次遊覽「怪特」的西山的經歷，通過在山頂所見的景物，作者得到一番人生體會，產生「與顥氣俱」、「與造物者遊」、「與萬化冥合」的感受，因而豁然開朗，從「惴慄」的心情中得以解脫，體悟深刻，境界高遠。
+
+《始得西山宴遊記》 柳宗元</div>
+    </details>
+  </div>
+</details>
+<details class="kcard spD">
+  <summary><span class="kdot"></span><b>唐詩三首</b><span class="kauth">王維・李白・杜甫</span><span class="kmeta">詞解×6 · 語譯×2 · 模範答案×10 · 賞析全文</span></summary>
+  <div class="kbody">
+    <h5>詞解密鑰</h5>
+    <table class="ktable"><tr><th>出處句</th><th>字詞</th><th>解釋</th><th>分數</th></tr>
+      <tr><td class="s">空山新雨後。</td><td class="w">空</td><td>廣闊／空曠</td><td class="p">2分</td></tr>
+      <tr><td class="s">隨意春芳歇。</td><td class="w">歇</td><td>凋謝／枯萎</td><td class="p">2分</td></tr>
+      <tr><td class="s">獨酌無相親。</td><td class="w">酌</td><td>飲酒</td><td class="p">2分</td></tr>
+      <tr><td class="s">行樂須及春。</td><td class="w">及</td><td>趁着</td><td class="p">2分</td></tr>
+      <tr><td class="s">萬方多難此登臨。 《登樓》</td><td class="w">難</td><td>憂患／劫難</td><td class="p">2分</td></tr>
+      <tr><td class="s">日暮聊為《梁甫吟》。 《登樓》</td><td class="w">聊</td><td>姑且</td><td class="p">2分</td></tr>
+    </table>
+    <h5>語譯模範答案</h5>
+    <div class="ktr">空山新雨後，天氣晚來秋。 空寂的山谷中剛下過雨<span class="pt">（1分）</span>，晚上的天氣<span class="pt">（1分）</span>已有秋天的涼意<span class="pt">（1分）</span>。</div>
+    <div class="ktr">永結無情遊，相期邈雲漢。 跟沒有情感的月亮和影子永遠結伴作無情之遊<span class="pt">（1分）</span>，相約<span class="pt">（1分）</span>在遙遠的天上仙境<span class="pt">（1分）</span>會面。</div>
+    <h5>長答・短答模範答案（按分數排列）</h5>
+    <div class="kqa"><div class="kq">5	假如把《山居秋暝》頸聯兩句改為「竹喧浣女歸，蓮動漁舟下」，你認為表達效果會否更佳？試略加說明。（4分）</div><div class="ka">不會。原句「竹喧歸浣女，蓮動下漁舟」為倒裝句，能突顯「歸」和「下」的動作，也令詩中的句式靈活多變。<span class="pt">（1分）</span>若改為「竹喧浣女歸，蓮動漁舟下」，句式就變得與日常語言接近，平平無奇；而頷、頸二聯全用二二一節奏的句式，也流於呆板。另外，第六句末字若改為「下」，便會與其他雙數句末字的韻母不同，失去了押韻效果，不合格律。<span class="pt">（3分）</span>（答案僅供參考，如學生另有合理見解，可酌量給分）</div></div>
+    <div class="kqa"><div class="kq">8 下列兩段引文運用了哪些相同的感官描寫手法？（2分）試略加說明。（4分）</div><div class="ka">甲　竹喧歸浣女，蓮動下漁舟。（《山居秋暝》） 乙　鳳簫聲動，玉壺光轉，一夜魚龍舞。（《青玉案．元夕》） 感官描寫手法： 視覺描寫 聽覺描寫 觸覺描寫 嗅覺描寫 ：「鳳簫聲動」寫的是簫聲，「竹喧歸浣女」寫的則是竹林裏傳來的浣女談笑聲，兩者都是從聽覺角度作出描寫。<span class="pt">（2分）</span>「玉壺光轉，一夜魚龍舞」寫的是天上移動的月亮和燈會上的燈舞；「蓮動下漁舟」則描寫水上搖動的蓮花和順流而下的漁舟，兩者都是從視覺角度作出描寫。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">25	根據《登樓》一詩，杜甫與《岳陽樓記》中「處江湖之遠，則憂其君」的「古仁人」有否相通之處？試綜合全詩，略加說明。（4分）</div><div class="ka">杜甫與「古仁人」有相通之處。杜甫當時客居成都，地位低微，遠離朝廷，正是「處江湖之遠」<span class="pt">（1分）</span>，但他仍不忘忠君愛國，既擔憂國家受外族侵擾，又憂心唐代宗會如蜀漢後主一樣因寵信小人而誤國，感歎國家沒有諸葛亮那樣的賢臣輔佐，這些都是「憂其君」的表現。<span class="pt">（3分）</span></div></div>
+    <div class="kqa"><div class="kq">4 在《山居秋暝》中，王維描寫了哪個時分的景象？試摘錄有關詩句作答，（1分）並綜合全詩，說明哪些景象體現了這個時分的特點。（3分）</div><div class="ka">體現這時分特點的景象：「明月」、「歸浣女」及「下漁舟」的景象都體現了傍晚時分的特點。<span class="pt">（1分）</span>當時已入夜，皓月當空；而婦女洗衣歸來，捕魚歸來的漁舟亦順流而下，正是山村傍晚的人事活動。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">7 《山居秋暝》一詩，王維如何運用借景抒情的手法，表達自己的情懷？試加以說明。（3分）</div><div class="ka">王維先描寫山間秋夜雨後的美景，帶出山中美景令人留戀，不願歸去，<span class="pt">（1分）</span>從而表達他嚮往安寧清靜的山居生活，抒發樂於歸隱山中的情懷，也暗示了他對官場生活的厭倦。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">14	李白的詩歌想像奇幻，富於浪漫色彩，《月下獨酌》(其一)怎樣展現這一特點？試加以說明。（3分）</div><div class="ka">李白運用擬人法，為「無情」的月和影賦予生命和感情。<span class="pt">（1分）</span>李白想像與月、影為伴，又表示願與它們訂立永遠的友誼，相約在遙遠的銀河相會。<span class="pt">（1分）</span>這種把月、影人格化的虛幻描寫，想像雄奇，富於浪漫色彩。<span class="pt">（1分）</span> 風格</div></div>
+    <div class="kqa"><div class="kq">19	在《登樓》一詩，杜甫以反襯手法抒發自己的憂傷之情，試加以說明。（3分）</div><div class="ka">杜甫以繁花盛放的美景及鋪天蓋地的錦江春色，<span class="pt">（1分）</span>反襯自己客居異地、憂國憂民的傷痛之情。<span class="pt">（1分）</span>杜甫以樂景寫哀情，更見其哀，加強了抒情效果。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">21	《登樓》一詩以甚麼事物比喻唐朝政權？（1分）又這事物與唐朝政權有甚麼相似之處？試略加說明。（3分）</div><div class="ka">(2) 兩者相似之處：兩者都具有穩定不變的特質。<span class="pt">（1分）</span>北極星的位置在天空固定不變，<span class="pt">（1分）</span>而唐朝政權也地位穩固，絕不動搖。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">3 在《山居秋暝》中，王維所描寫的「山居」，四周景色如何？（2分）</div><div class="ka">水月澄明 山勢奇險 花木茂盛 山林寂寥 從第三、四句「明月」和「清泉」，可見正確。全詩不曾描寫山勢，錯誤。從頷聯和頸聯可見，如竹林不茂密，則無須通過喧鬧聲，便知浣女歸來；如只有零星蓮花，則不待蓮動，便已可見漁舟順流而下，故知正確。全詩雖寫「空山」清幽，但有泉流、人語的聲音和漁舟的動態，不算寂寥，故錯誤。</div></div>
+    <div class="kqa"><div class="kq">12 《月下獨酌》(其一)中，李白明知月亮和影子是沒有情感之物，為何仍然表示與兩者「暫伴」？（2分）</div><div class="ka">適逢良辰美景，應該及時行樂。 既無良伴，與月、影同樂也聊勝於無。 暢飲大醉，正好在夢中與月、影同樂。 與月、影把酒賞花觀月，可以遠離喧囂。</div></div>
+    <details class="ksub"><summary>作品賞析 · 全文</summary>
+      <div class="ktext">《山居秋暝》
+意境高遠，清秀明淨
+王維有「詩佛」的美譽，詩中處處流露出超凡的意境。《山居秋暝》藉描寫秋夜山中的景物，營造空靈靜謐的清幽境界，與詩人平靜的心境契合無間。山間空氣在新雨後變得份外清新，加上皎潔無瑕的月色，以及在石上流動的清澈泉水，都予人純潔澄明的感覺。
+二、善用倒裝，突出重點
+「竹喧歸浣女，蓮動下漁舟」為「竹喧浣女歸，蓮動漁舟下」的倒裝，突顯了「歸」和「下」的動作，為初秋夜晚寧靜的山間平添了一份動感。
+三、反用典故，格調清新
+王維在詩中反用《招隱士》「王孫兮歸來，山中兮不可久留」的典故，認為山中生活比在朝廷為官更好，值得留下來，表達出樂於歸隱山林的意向。
+
+《月下獨酌》（其一）
+風格浪漫，馳騁想像
+詩人性格不羈，表現在作品中為天馬行空的想像力。詩人正是藉豐富超凡的想像，把月、影人格化，並與它們為伴作樂，以排遣內心的孤獨鬱悶。
+詩意曲折，跌宕有致
+詩人在良辰美景中倍感孤單，心情煩悶，加上醉意，所流露的感情顯得逶迤曲折，起伏跌宕，時而高昂振奮，時而低沉愁悶。
+感情真摰，不作矯飾
+李白性情率真自然，不喜造作，表現在作品中亦然。詩人對自己的孤獨之情不加掩飾，直言「獨酌無相親」，坦然剖白自己的失落心情；詩人又明白「月既不解飲，影徒隨我身」，但為了及時行樂，只好勉強幻想以月、影為伴，自我開解。詩人對自己的言行感情均毫無掩飾，展現了動人的赤子之心，極富感人力量。
+《登樓》
+一、憂國憂民，悲天憫人
+杜甫世稱「詩聖」，因為他時刻抱著悲天憫人的濟世情懷，《登樓》即為其代表作。當時國家遭受外敵侵侮，但君主昏庸，朝廷上小人弄權，詩人為此憂憤焦急，即使面對大好春色也無心欣賞，反而聯想到國家危難，激發了他憂國憂民之情。
+
+二、縱橫捭闔，氣象雄奇
+詩中「錦江春色來天地，玉壘浮雲變古今」兩句寫登樓所見的壯闊景色，前句視野遼闊，後句穿梭古今，構成一幅富立體感的祖國河山圖。
+三、用字準確，語言精練
+杜甫詩作以語言精練著稱，以《登樓》為例，「北極朝廷終不改」的「終」字，表達了詩人對唐朝國祚長存的由衷祝願；而「西山寇盜莫相侵」的「莫」字，堅決有力地表達了對外敵吐蕃的告誡，並流露了憤慨之情。
+四、寄託情思，委婉含蓄
+在《登樓》中，「可憐後主還祠廟，日暮聊為《梁甫吟》」兩句委婉地帶出詩歌的要旨。前句以蜀漢 後主 劉禪斷送國家，死後仍有祠廟供奉，暗諷當時在位的代宗，並表達了對國事的憂慮；後句用諸葛亮「好為《梁父吟》」的典故，寄託自己對諸葛亮的仰慕之情，以及懷才不遇的感慨。此外，詩中以「浮雲」象徵世事的變遷不定，寄託自己對國家前途的憂心；又以「日暮」象徵自己年華老去，自傷沒有機會像諸葛亮那樣為國效力。
+
+唐詩三首</div>
+    </details>
+  </div>
+</details>
+<details class="kcard spD">
+  <summary><span class="kdot"></span><b>宋詞三首</b><span class="kauth">蘇軾・李清照・辛棄疾</span><span class="kmeta">詞解×6 · 語譯×3 · 模範答案×10 · 是非×6 · 賞析全文</span></summary>
+  <div class="kbody">
+    <h5>詞解密鑰</h5>
+    <table class="ktable"><tr><th>出處句</th><th>字詞</th><th>解釋</th><th>分數</th></tr>
+      <tr><td class="s">檣櫓灰飛煙滅。</td><td class="w">櫓</td><td>船槳</td><td class="p">2分</td></tr>
+      <tr><td class="s">早生華髮。</td><td class="w">華</td><td>花白</td><td class="p">2分</td></tr>
+      <tr><td class="s">怎敵他晚來風急！</td><td class="w">敵</td><td>抵擋</td><td class="p">2分</td></tr>
+      <tr><td class="s">如今有誰堪摘？</td><td class="w">堪</td><td>能夠</td><td class="p">2分</td></tr>
+      <tr><td class="s">寶馬雕車香滿路。</td><td class="w">寶馬</td><td>名貴的駿馬</td><td class="p">2分</td></tr>
+      <tr><td class="s">眾裏尋他千百度。</td><td class="w">度</td><td>次 / 回</td><td class="p">2分</td></tr>
+    </table>
+    <h5>語譯模範答案</h5>
+    <div class="ktr">人間如夢，一尊還酹江月。 人間就像夢境<span class="pt">（1分）</span>，不如斟一杯酒<span class="pt">（1分）</span>，灑酒<span class="pt">（1分）</span>與江上的明月共飲。</div>
+    <div class="ktr">這次第，怎一箇愁字了得！ 這光景<span class="pt">（1分）</span>，豈是一個<span class="pt">（1分）</span>「愁」字能說得清楚<span class="pt">（1分）</span>！</div>
+    <div class="ktr">驀然回首，那人卻在、燈火闌珊處。 不經意<span class="pt">（1分）</span>回頭看<span class="pt">（1分）</span>，卻發現那個人在燈火稀疏零落的地方<span class="pt">（1分）</span>。</div>
+    <h5>長答・短答模範答案（按分數排列）</h5>
+    <div class="kqa"><div class="kq">有學者認為「滿地黃花堆積，憔悴損，如今有誰堪摘」中的「黃花」不是凋謝，而是開得正盛。你認為這個解釋是否合理？與作者所表達的感情又有沒有矛盾之處？試分析說明。（5分）</div><div class="ka">我認為這個解釋合理。菊花一般在秋天開花，而某些菊花在盛開時非常繁密，像是堆在地上一樣，因此以「滿地堆積」來形容亦屬貼切；<span class="pt">（2分）</span>「憔悴損」也可理解為作者因孤苦無依而憔悴，而不是指菊花枯萎凋謝。<span class="pt">（1分）</span>「如今有誰堪摘」一句，更能從黃花盛開，帶出如今再也沒有人和作者一起摘花賞玩，從而突顯作者的孤獨無依，因此這個解釋與作者所表達的感情沒有矛盾。<span class="pt">（2分）</span>（答案僅供參考，言之成理即可）</div></div>
+    <div class="kqa"><div class="kq">試根據《念奴嬌•赤壁懷古》一詞的內容，判斷以下陳述。（4分）</div><div class="ka">錯誤。作者在上片借「大江東去，浪淘盡」的景色，抒發時間無情、物是人非的感歎。 錯誤。作者從周瑜想到自己，指出周瑜建立了豐功偉業，而自己卻年華老去，功業未成，表達了壯志未酬的感歎。</div></div>
+    <div class="kqa"><div class="kq">承上題，引文甲和乙反映了作者的甚麼感情？試略加說明。（4分）</div><div class="ka">引文甲：天氣驟冷驟暖，難以入睡休息。作者的心情也和天氣一樣起伏不定，煩悶不已。<span class="pt">（2分）</span> 引文乙：黃昏時下着細雨，周遭一片幽暗，加上細雨打在梧桐葉上的點滴聲響，聲聲入耳，都突顯了作者的孤寂和愁苦。<span class="pt">（2分）</span></div></div>
+    <div class="kqa"><div class="kq">試根據《聲聲慢•秋情》的內容，判斷以下陳述。（4分）</div><div class="ka">正確。在「雁過也，正傷心，卻是舊時相識」中，作者看見大雁後，便憶起遠方的家鄉，可見作者當時身處異鄉，並借大雁南飛的景象，表達她對故鄉的思念之情。 錯誤。作者描寫深秋景物，旨在抒發她難以排遣的孤苦愁緒。</div></div>
+    <div class="kqa"><div class="kq">試根據《青玉案•元夕》的內容，判斷以下陳述。（4分）</div><div class="ka">正確。當時南宋偏安江左，金兵環伺，局勢危急，作者藉上片所寫的元宵熱鬧景象，諷喻南宋朝廷只顧醉生夢死，不思振作。 正確。從「眾裏尋他千百度」一句，可見作者已在眾人之中尋覓「那人」千回百次，卻遍尋不獲，焦急失望之情躍然紙上。</div></div>
+    <div class="kqa"><div class="kq">作者以「大江」和「浪」抒發了甚麼感歎？試以自己的文句說明。（3分）</div><div class="ka">作者以江水向東奔流，象徵時間流逝，<span class="pt">（1分）</span>又以「浪」象徵時間，<span class="pt">（1分）</span>感歎千古以來的英雄人物也如被江浪淘盡似的一個個消失於歷史舞台上。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">以下《念奴嬌‧赤壁懷古》引文中的粗體字，運用了甚麼修辭手法？（2分）試略加說明。（3分）</div><div class="ka">亂石穿空，驚濤拍岸，捲起千堆雪。 ：作者以「千堆雪」借喻浪濤拍打崖岸而產生的浪花，<span class="pt">（1分）</span>既切合浪花的顏色，<span class="pt">（1分）</span>又能表現出浪花四濺的震撼場面。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">蘇軾《念奴嬌•赤壁懷古》和杜甫《登樓》均借歷史人物來寄託自己的情懷，兩者有何相同之處？試以自己的文句加以說明。（3分）</div><div class="ka">蘇軾和杜甫均借歷史人物來表達自己懷才不遇、壯志未酬的感歎。<span class="pt">（1分）</span>蘇軾以周瑜在赤壁建功立業，留名青史，反襯自己年華老去，功業未成，表達了壯志未酬的感歎。<span class="pt">（1分）</span>杜甫則以諸葛亮獲劉備賞識，表達自己已屆垂暮之年，卻苦無報國之路的遺憾。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">作者以引文總寫自己的心情，包含着豐富的情感層次，試以自己的文句說明。（3分）</div><div class="ka">作者先寫自己「尋尋覓覓」，若有所失，突顯了她的空虛落寞；<span class="pt">（1分）</span>接着寫她遍尋不獲，眼前只有「冷冷清清」的環境，就表現了她尋覓無着的孤冷寂寞之情；<span class="pt">（1分）</span>最終寂寞失落之情轉化為悽慘和悲痛，以「悽悽慘慘戚戚」直接抒發她無法排解的愁緒。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">21 以下引文運用了甚麼修辭手法？（2分）試略加說明。（3分）</div><div class="ka">東風夜放花千樹。 (1) 修辭手法： 擬人 借代 誇飾 借喻 (2) 說明：作者以「花」借喻花燈，<span class="pt">（1分）</span>又運用誇飾手法，把滿城花燈寫成被春風吹開的千樹繁花，<span class="pt">（1分）</span>營造出燈火燦爛的熱鬧景象。<span class="pt">（1分）</span></div></div>
+    <h5>是非題密鑰</h5>
+    <table class="ktable"><tr><th>陳述</th><th>答案</th></tr>
+      <tr><td class="s">作者借赤壁的景色，抒發了人生無常的感歎。</td><td><b class="x">錯誤</b></td></tr>
+      <tr><td class="s">作者以周瑜的豐功偉業自勉，強調自己有志報效國家。</td><td><b class="x">錯誤</b></td></tr>
+      <tr><td class="s">作者在詞中表達了對故鄉的思念之情。</td><td><b class="v">正確</b></td></tr>
+      <tr><td class="s">作者通過描寫深秋景物，抒發自甘淡泊的情懷。</td><td><b class="x">錯誤</b></td></tr>
+      <tr><td class="s">作者借上片所寫的元宵熱鬧景象，暗諷南宋朝廷不思進取。</td><td><b class="v">正確</b></td></tr>
+      <tr><td class="s">作者起初尋覓「那人」不獲，感到焦急失望。</td><td><b class="v">正確</b></td></tr>
+    </table>
+    <details class="ksub"><summary>作品賞析 · 全文</summary>
+      <div class="ktext">《念奴嬌‧赤壁懷古》
+一、佈局奇巧，聯想自然
+本篇題為「懷古」之作，全篇不離「古」：古代戰場、古代戰爭、古代人物，並以合理的聯想來貫串。上片由眼前的滔滔江水聯想到古代的風流人物，再由古代戰場之景，聯想到赤壁之戰，再聯想到古代的「多少豪傑」；下片刻劃「豪傑」中的周瑜，聯想周瑜如何大敗曹軍，最後呼應開首「浪淘盡、千古風流人物」，聯想到「人間如夢」的感悟，層層遞進，結構完整。
+二、詞風豪放，工於選材
+蘇軾是豪放派詞人，作品有別於李清照詞的婉約風格，他的豪放詞風可從詞的內容選材方面略知一二。
+蘇軾在寫景時，往往選取氣象恢宏、壯麗磅礡的景物，例如《念奴嬌‧赤壁懷古》中的古戰場之景：陡峭崢嶸的崖壁，加上滔天的白浪，既寫得充滿動感，又懾人心魄。婉約派詞人都藉詞來抒情寄意，他卻往往在作品中說理，例如《念奴嬌‧赤壁懷古》中，他由歷史上的英雄豪傑，體悟到「人間如夢」的道理，並藉此自我開解。
+
+《聲聲慢‧秋情》
+一、情真意切，感人肺腑
+李清照的作品感情真摯深沉，從不造作矯飾。《聲聲慢‧秋情》通篇無論是直接抒情，還是觸景生情、緣情寫景，都處處緊扣一個「愁」字，以淺白的語言把她喪夫亡國後的寂寞生活和孤單悲苦之情，淋漓盡致地傾吐出來，一字一淚，充滿感人力量。
+二、起筆奇特，感情強烈
+《聲聲慢‧秋情》的開首連用七組疊字，為全首詞的悲愴「秋情」奠下基調。七個疊字，分為三句，句與句之間的關係並沒有清楚交代，但讀者不難揣摩。首句「尋尋覓覓」寫作者反覆尋找，卻並沒有指出她在尋找甚麼，耐人尋味，最後遍尋不獲，只落得「冷冷清清」的結果，而面對這個結果，詞人悲從中來，感到「悽悽慘慘戚戚」，既層次井然，又不落俗套，讀來沉痛無比。
+
+《青玉案‧元夕》
+對比反襯，效果強烈
+詞的上片，寫的都是元夕晚上燈會的熱鬧繁華，而下片開首承接上片，寫婦女們打扮高貴華麗，心情歡快地穿梭其中。直到下片收結，才突然出現「那人」，而「那人」才是詞人的尋找對象。前面着力鋪寫的景與人之中，「那人」偏偏不在其中，而是在「燈火闌珊處」。一個「卻」字，把「那人」與眾不同的特質以強烈對比的反差襯托出來，令「那人」不隨俗、不攀附的形象更為突出，也深刻地流露了詞人「驀然回首」發現「那人」的驚喜。
+二、暗藏機鋒，寄託深遠
+《青玉案‧元夕》着力描繪元宵夜的熱鬧繁華，以及婦女們的歡愉美態，洋溢着佳節歌舞昇平的氛圍；但將這個場面放進辛棄疾的生平和他身處的時代背景中，就不難聽出弦外之音，正是對南宋朝廷偏安江左，不思進取，醉生夢死的強烈控訴。此外，作者又以尋找「那人」，寄託他對不慕繁華、自甘寂寞這種理想人格的追尋，表達委婉，富有深意。
+
+宋詞三首</div>
+    </details>
+  </div>
+</details>
+<details class="kcard spE">
+  <summary><span class="kdot"></span><b>廉頗藺相如列傳</b><span class="kauth">司馬遷</span><span class="kmeta">詞解×3 · 語譯×1 · 模範答案×10 · 是非×2 · 賞析全文</span></summary>
+  <div class="kbody">
+    <h5>詞解密鑰</h5>
+    <table class="ktable"><tr><th>出處句</th><th>字詞</th><th>解釋</th><th>分數</th></tr>
+      <tr><td class="s">寧許以負秦曲。( 第4段 )</td><td class="w">寧</td><td>寧可</td><td class="p">2分</td></tr>
+      <tr><td class="s">唯大王與羣臣孰計議之。(第9段)</td><td class="w">孰</td><td>仔細地</td><td class="p">2分</td></tr>
+      <tr><td class="s">且相如素賤人，吾羞，不忍為之下！(第18段)</td><td class="w">忍</td><td>忍受</td><td class="p">2分</td></tr>
+    </table>
+    <h5>語譯模範答案</h5>
+    <div class="ktr">臣誠恐見欺於王而負趙。(第9段) 臣確實(1分)害怕被大王欺騙(1分)而辜負(1分)趙國。                                              語譯</div>
+    <h5>長答・短答模範答案（按分數排列）</h5>
+    <div class="kqa"><div class="kq">19	作者在文中運用了不同的描寫手法來突顯藺相如的形象和感受。下列引文運用了甚麼描寫手法？試根據文意選擇一個最為合適的答案。（8分）</div><div class="ka">相如因持璧，卻立，倚柱。 (第5段) 相如度秦王特以詐，詳為予趙城，實不可得。(第7段) 臣誠恐見欺於王而負趙，故令人持璧歸，閒至趙矣。(第9段) 藺相如前曰：「趙王竊聞秦王善為秦聲，請奏盆缻秦王，以相娛樂。」(第15段) 描寫藺相如的行動，故屬行動描寫。 「度」字表明這句是描寫藺相如心裏的想法，屬心理描寫； 雖提及想法和行為，但整體仍是藺相如話語的一部分，所以仍屬語言描寫； 是藺相如話語的一部分，屬語言描寫。</div></div>
+    <div class="kqa"><div class="kq">9 藺相如怎樣通過討論歷史和目前形勢，為自己把和氏璧送返趙國的舉動開脫？（4分）</div><div class="ka">歷史：力言秦國過往的背信棄義，指出秦國歷代君主皆不遵守諾言，<span class="pt">（1分）</span>因而擔憂這次秦王也會欺騙他，故把和氏璧送回趙國也合情合理，令秦王理絕辭窮，無言以對。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">10 在記述完璧歸趙的事件時，作者通過哪些情節製造了緊張的氣氛？試加以說明。（4分）</div><div class="ka">藺相如認為秦王沒誠意以城邑交換和氏璧，於是騙回和氏璧，並以自己的生命為賭注，迫使秦王讓步。<span class="pt">（1分）</span>若秦王寸步不讓，則藺相如不免犧牲，他的生死視乎秦王的瞬間反應，作者藉此營造出緊張的氣氛。<span class="pt">（1分）</span>待秦王齋戒五天後，藺相如直斥秦國素來無信，又承認已把璧送返趙國，<span class="pt">（1分）</span>更表明自己慷慨就義的勇氣，請求受刑，而秦王的左右已經想把他拉去處死了，藺相如命懸一線，氣氛緊張。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">11 在記述完璧歸趙與澠池之會兩大事件之間，作者簡述了下列史事。假若把這些史事刪去，你認為表達效果會否更佳？試加以說明。（4分）</div><div class="ka">一：秦亦不以城予趙，趙亦終不予秦璧。（第12段） 二：其後秦伐趙，拔石城。明年，復攻趙，殺二萬人。（第13段） 效果不會更佳，這些史事記述趙、秦的矛盾，是廉頗、藺相如為趙國效命的背景，<span class="pt">（1分）</span>作者記述了秦國最終沒有把城邑割讓給趙國，可見秦王最初以城換璧的承諾果然是空言，證實了藺相如的先見之明。<span class="pt">（1分）</span>而秦軍兩度攻趙得手，也證實了藺相如說的秦強趙弱，<span class="pt">（1分）</span>而且秦國步步進逼，帶出下文趙王必須赴澠池之會，開展之後的故事。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">18	廉頗身為重臣，卻以「肉袒負荊」的方式謝罪。你同意這種做法嗎？試說明你的看法。（4分）</div><div class="ka">我同意這做法。廉頗「肉袒負荊」是出於他感到深切內疚的舉措，是真誠悔過的自然表現；<span class="pt">（1分）</span>而廉頗身為趙國重臣，卻願意放下面子「肉袒負荊」謝罪，加倍地顯示出他謝罪的誠意。<span class="pt">（1分）</span>此外，身為趙國重臣，高調地向另一重臣藺相如謝罪，讓國人知悉二人冰釋前嫌，<span class="pt">（1分）</span>可以穩定人心，團結臣民，也能成為其他人勇於改過的好榜樣。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">4 文章首段介紹廉頗和藺相如的出身和地位，在結構方面起了甚麼作用？（3分）</div><div class="ka">文章首段介紹廉頗和藺相如的出身和地位，先讓讀者對本文主角有初步認識，<span class="pt">（1分）</span>此外二人懸殊的地位為下文埋下伏筆：藺相如出身地位低微，但經歷完璧歸趙和澠池之會後，地位比廉頗還要高，<span class="pt">（1分）</span>引起廉頗的忌恨，帶出負荊請罪的故事。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">16	藺相如回應門客的批評時，以甚麼情況比喻自己跟廉頗的衝突？（1分）這情況與他跟廉頗之間的衝突有甚麼相似之處？試略加說明。（3分）</div><div class="ka">兩者相似之處：兩個強者相爭，衝突必甚激烈，後果嚴重，勢難共存。<span class="pt">（1分）</span>老虎是猛獸，爪牙銳利，體力強勁，兩虎相爭，必成惡鬥，恐兩敗俱傷。<span class="pt">（1分）</span>廉頗是大將軍，藺相如是外交家，兩者都位居上卿，是趙國的重臣，彼此若爆發權力鬥爭，兩者的力量都會受損。<span class="pt">（1分）</span></div></div>
+    <div class="kqa"><div class="kq">6 文章記述了繆賢推薦藺相如的事件，在結構上有何作用？（2分）</div><div class="ka">繆賢稱讚藺相如智勇雙全，而下文完璧歸趙和澠池之會中藺相如都充分表現出他這兩方面的特徵，故此繆賢的評論起着提綱挈領的作用。</div></div>
+    <div class="kqa"><div class="kq">14 試根據第19段的內容，判斷以下陳述。（2分）</div><div class="ka">錯誤。藺相如想避免與廉頗正面衝突，不肯與廉頗見面，更聲稱患病，不想在朝會上與廉頗爭列，因此陳述錯誤。 正確。門客對藺相如感到失望，是因為只看到表象 —藺相如躲避廉頗是因為怯懦，他們並不明白藺相如顧全大局的苦心。</div></div>
+    <div class="kqa"><div class="kq">15 藺相如面對門客的批評，用哪些表達方法替自己辯解？（2分）</div><div class="ka">運用比較 因果論證 直抒胸臆 引述語例 以秦王與廉頗比較，證明自己既然不畏秦王，也不會畏懼廉頗； 指出秦國不敢強攻趙國，只因廉、藺二人為趙國效命； 直接道出自己以國家大局為先而不在乎私怨的襟懷； 沒有引用名人雋語作為語例，只提出自己曾在朝廷上呼喝秦王的事例。 故只有、、為正確選項。</div></div>
+    <h5>是非題密鑰</h5>
+    <table class="ktable"><tr><th>陳述</th><th>答案</th></tr>
+      <tr><td class="s">藺相如打算在朝會爭辯，以令廉頗懾服。</td><td><b class="x">錯誤</b></td></tr>
+      <tr><td class="s">門客對藺相如感到失望，是因為只看到表象。</td><td><b class="v">正確</b></td></tr>
+    </table>
+    <details class="ksub"><summary>作品賞析 · 全文</summary>
+      <div class="ktext">一、藉矛盾衝突營造戲劇效果
+本文有兩個尖銳的矛盾，分別是秦、趙兩國之間和廉頗、藺相如兩人之間的矛盾。作者藉這兩大矛盾營造了戲劇效果，突顯人物性格，例如「完璧歸趙」一事中，秦 趙兩國的尖銳矛盾，有助刻畫藺相如智勇兼備的形象。
+
+二、張弛有度
+藉「張」(危機和衝突的出現)、「弛」(危機和衝突的化解)相間的佈局營造戲劇效果：
+
+三、借言記事
+作者善於借歷史人物的言辭來記事，例如在「完璧歸趙」的故事中，藺相如在秦廷之上所說的話，將秦王的陰謀和藺相如的對策都一一交代；又例如在「澠池之會」中，藺相如寥寥數語，便順利推進故事情節發展，生動自然，簡潔俐落。
+
+《廉頗藺相如列傳》(節錄) 司馬遷</div>
+    </details>
+  </div>
+</details>
+</section>
 
 <section id="traps">
   <h2><span class="bar" style="background:var(--red)"></span>陷阱總表 — 拉分位</h2>
