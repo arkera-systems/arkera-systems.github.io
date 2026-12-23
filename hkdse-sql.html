@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Complete HKDSE ICT SQL Reference — Elective A: Databases</title>
+<meta name="description" content="Every SQL command family, keyword and past-paper pattern examinable in HKDSE ICT, mapped to Paper 1 Section B and Paper 2A, with worked HKEAA sample-paper questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS  —  ElevenLabs design-analysis (version alpha)
+   Token names mirror the design system 1:1. No raw hex in rules.
+   ============================================================ */
+:root{
+  /* colors — brand & accent */
+  --color-primary:#292524;
+  --color-primary-active:#0c0a09;
+  --color-ink:#0c0a09;
+  --color-body:#4e4e4e;
+  --color-body-strong:#292524;
+  --color-muted:#777169;
+  --color-muted-soft:#a8a29e;
+  /* colors — hairlines */
+  --color-hairline:#e7e5e4;
+  --color-hairline-soft:#f0efed;
+  --color-hairline-strong:#d6d3d1;
+  /* colors — surfaces */
+  --color-canvas:#f5f5f5;
+  --color-canvas-soft:#fafafa;
+  --color-canvas-deep:#0c0a09;
+  --color-surface-card:#ffffff;
+  --color-surface-strong:#f0efed;
+  --color-surface-dark:#0c0a09;
+  --color-surface-dark-elevated:#1c1917;
+  --color-on-primary:#ffffff;
+  --color-on-dark:#ffffff;
+  --color-on-dark-soft:#a8a29e;
+  /* colors — atmospheric gradient stops (signature) */
+  --color-gradient-mint:#a7e5d3;
+  --color-gradient-peach:#f4c5a8;
+  --color-gradient-lavender:#c8b8e0;
+  --color-gradient-sky:#a8c8e8;
+  --color-gradient-rose:#e8b8c4;
+  /* colors — semantic */
+  --color-semantic-error:#dc2626;
+  --color-semantic-success:#16a34a;
+  /* code surface — warm-neutral extension of the palette (see notes) */
+  --color-code-bg:#fafafa;
+  --color-code-key:#0c0a09;
+  --color-code-str:#8a6a52;
+  --color-code-fn:#777169;
+  /* rounded */
+  --radius-none:0px; --radius-xs:4px; --radius-sm:6px; --radius-md:8px;
+  --radius-lg:12px; --radius-xl:16px; --radius-xxl:24px; --radius-pill:9999px; --radius-full:9999px;
+  /* spacing */
+  --space-xxs:4px; --space-xs:8px; --space-sm:12px; --space-base:16px;
+  --space-md:20px; --space-lg:24px; --space-xl:32px; --space-xxl:48px; --space-section:96px;
+  /* typography — display (EB Garamond 300 substitutes Waldenburg Light) */
+  --font-display:'EB Garamond','Times New Roman',serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --display-mega:300 64px/1.05 var(--font-display); letter-spacing-mega:-1.92px;
+  --display-xl:300 48px/1.08 var(--font-display);
+  --display-lg:300 36px/1.17 var(--font-display);
+  --display-md:300 32px/1.13 var(--font-display);
+  --display-sm:300 24px/1.2 var(--font-display);
+  --title-md:500 20px/1.35 var(--font-body);
+  --title-sm:500 18px/1.44 var(--font-body);
+  --body-md:400 16px/1.5 var(--font-body);
+  --body-sm:400 15px/1.47 var(--font-body);
+  --caption:400 14px/1.5 var(--font-body);
+  --caption-uppercase:600 12px/1.4 var(--font-body);
+  --button:500 15px/1.0 var(--font-body);
+  --nav-link:500 15px/1.4 var(--font-body);
+  /* elevation — single shadow tier */
+  --shadow-soft:0 4px 16px rgba(0,0,0,0.04);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;background:var(--color-canvas);color:var(--color-body);
+  font:var(--body-md);letter-spacing:.16px;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;color:var(--color-ink);font-weight:300;font-family:var(--font-display)}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+
+/* ---------- layout primitives ---------- */
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--space-lg)}
+.band{padding:var(--space-section) 0;position:relative}
+.band--soft{background:var(--color-canvas-soft)}
+.band--tight{padding:var(--space-xxl) 0}
+.grid{display:grid;gap:var(--space-base)}
+.grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* ---------- type utilities ---------- */
+.eyebrow{font:var(--caption-uppercase);letter-spacing:.96px;text-transform:uppercase;color:var(--color-muted);margin-bottom:var(--space-base)}
+.display-mega{font:var(--display-mega);letter-spacing:-1.92px}
+.display-xl{font:var(--display-xl);letter-spacing:-.96px}
+.display-lg{font:var(--display-lg);letter-spacing:-.36px}
+.display-md{font:var(--display-md);letter-spacing:-.32px}
+.display-sm{font:var(--display-sm);letter-spacing:0}
+.title-md{font:var(--title-md);color:var(--color-ink)}
+.title-sm{font:var(--title-sm);letter-spacing:.18px;color:var(--color-ink)}
+.lede{font-size:19px;line-height:1.55;letter-spacing:.16px;color:var(--color-body);max-width:62ch}
+.muted{color:var(--color-muted)}
+.strong{color:var(--color-body-strong);font-weight:500}
+.measure{max-width:66ch}
+
+/* ---------- top navigation ---------- */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--color-canvas) 88%,transparent);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--color-hairline)}
+.nav__inner{height:64px;display:flex;align-items:center;gap:var(--space-xl)}
+.wordmark{font:var(--display-sm);color:var(--color-ink);letter-spacing:0;display:flex;align-items:center;gap:var(--space-sm)}
+.wordmark__dot{width:10px;height:10px;border-radius:var(--radius-full);background:radial-gradient(circle at 30% 30%,var(--color-gradient-mint),var(--color-gradient-lavender))}
+.nav__links{display:flex;gap:var(--space-lg);margin-left:auto;font:var(--nav-link)}
+.nav__links a{color:var(--color-ink);opacity:.72;transition:opacity .18s}
+.nav__links a:hover{opacity:1}
+.nav__actions{display:flex;align-items:center;gap:var(--space-sm)}
+.nav__toggle{display:none}
+
+/* ---------- buttons (pill geometry) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-xs);height:40px;border-radius:var(--radius-pill);font:var(--button);border:1px solid transparent;cursor:pointer;transition:background .18s,color .18s,border-color .18s;white-space:nowrap}
+.btn--primary{background:var(--color-primary);color:var(--color-on-primary);padding:10px 20px}
+.btn--primary:hover{background:var(--color-primary-active)}
+.btn--outline{background:transparent;color:var(--color-ink);padding:9px 19px;border-color:var(--color-hairline-strong)}
+.btn--outline:hover{border-color:var(--color-ink)}
+.btn--text{background:transparent;color:var(--color-ink);padding:0;height:auto}
+.btn--sm{height:32px;padding:0 14px;font-size:13px}
+
+/* ---------- badges ---------- */
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--color-surface-strong);color:var(--color-ink);font:var(--caption-uppercase);letter-spacing:.96px;text-transform:uppercase;border-radius:var(--radius-pill);padding:4px 10px}
+.badge--dark{background:var(--color-surface-dark-elevated);color:var(--color-on-dark)}
+.badge--error{background:color-mix(in srgb,var(--color-semantic-error) 10%,var(--color-surface-card));color:var(--color-semantic-error)}
+.badge--success{background:color-mix(in srgb,var(--color-semantic-success) 12%,var(--color-surface-card));color:var(--color-semantic-success)}
+.badge--ghost{background:transparent;border:1px solid var(--color-hairline-strong);color:var(--color-muted)}
+
+/* ---------- gradient orbs (atmosphere only) ---------- */
+.orb{position:absolute;border-radius:var(--radius-full);filter:blur(70px);opacity:.55;pointer-events:none;z-index:0}
+.orb--mint{background:radial-gradient(circle,var(--color-gradient-mint) 0%,transparent 68%)}
+.orb--peach{background:radial-gradient(circle,var(--color-gradient-peach) 0%,transparent 68%)}
+.orb--lavender{background:radial-gradient(circle,var(--color-gradient-lavender) 0%,transparent 68%)}
+.orb--sky{background:radial-gradient(circle,var(--color-gradient-sky) 0%,transparent 68%)}
+.orb--rose{background:radial-gradient(circle,var(--color-gradient-rose) 0%,transparent 68%)}
+.stack{position:relative;z-index:1}
+
+/* ---------- hero ---------- */
+.hero{padding:112px 0 var(--space-section);text-align:center;overflow:hidden}
+.hero h1{max-width:16ch;margin:0 auto var(--space-lg)}
+.hero__sub{margin:0 auto var(--space-xl);max-width:58ch}
+.hero__cta{display:flex;gap:var(--space-sm);justify-content:center;flex-wrap:wrap}
+.hero__meta{margin-top:var(--space-xxl);display:flex;gap:var(--space-xs);justify-content:center;flex-wrap:wrap}
+
+/* ---------- cards ---------- */
+.card{background:var(--color-surface-card);border:1px solid var(--color-hairline);border-radius:var(--radius-xl);padding:var(--space-lg);transition:box-shadow .22s,transform .22s}
+.card:hover{box-shadow:var(--shadow-soft)}
+.card--pad{padding:var(--space-xl)}
+.card--dark{background:var(--color-surface-dark);border-color:var(--color-surface-dark);color:var(--color-on-dark)}
+.card--dark .title-md,.card--dark .title-sm,.card--dark h3,.card--dark .strong{color:var(--color-on-dark)}
+.card--dark .muted{color:var(--color-on-dark-soft)}
+.card--dark .badge{background:var(--color-surface-dark-elevated);color:var(--color-on-dark)}
+.card--dark code,.card--dark .code{background:var(--color-surface-dark-elevated);border-color:#2a2724;color:var(--color-on-dark)}
+.card--dark .code .k{color:var(--color-on-dark)}
+.card--dark .code .s{color:var(--color-gradient-peach)}
+.card--dark .code .fn{color:var(--color-on-dark-soft)}
+.card--dark .code .c{color:#78716c}
+.orbcard{background:var(--color-canvas-soft);border:1px solid var(--color-hairline-soft);border-radius:var(--radius-xxl);padding:var(--space-xl);position:relative;overflow:hidden}
+
+/* ---------- code ---------- */
+.code{display:block;background:var(--color-code-bg);border:1px solid var(--color-hairline);border-radius:var(--radius-lg);padding:var(--space-md) var(--space-lg);font-family:var(--font-mono);font-size:13.5px;line-height:1.75;color:var(--color-ink);overflow-x:auto;white-space:pre;tab-size:2}
+.code .k{color:var(--color-code-key);font-weight:500}
+.code .s{color:var(--color-code-str)}
+.code .fn{color:var(--color-code-fn)}
+.code .c{color:var(--color-muted-soft);font-style:italic}
+.code .num{color:var(--color-code-str)}
+code:not(.code){font-family:var(--font-mono);font-size:.92em;background:var(--color-surface-strong);border-radius:var(--radius-xs);padding:1px 6px;color:var(--color-ink)}
+.codeblock{position:relative}
+.codeblock__label{position:absolute;top:10px;right:12px;font:var(--caption-uppercase);letter-spacing:.96px;text-transform:uppercase;color:var(--color-muted-soft);background:var(--color-code-bg);padding:2px 6px;border-radius:var(--radius-xs)}
+
+/* ---------- tables ---------- */
+.table{width:100%;border-collapse:collapse;font-size:14.5px;letter-spacing:.15px}
+.table caption{text-align:left;font:var(--caption-uppercase);letter-spacing:.96px;text-transform:uppercase;color:var(--color-muted);padding-bottom:var(--space-sm)}
+.table th{text-align:left;font-weight:500;color:var(--color-ink);border-bottom:1px solid var(--color-hairline-strong);padding:10px var(--space-sm);vertical-align:top}
+.table td{border-bottom:1px solid var(--color-hairline);padding:10px var(--space-sm);vertical-align:top;color:var(--color-body)}
+.table td:first-child{color:var(--color-ink)}
+.table--tight td,.table--tight th{padding:8px 10px}
+
+/* ---------- data sample tables (exam style) ---------- */
+.schema{display:grid;gap:var(--space-base);margin:var(--space-lg) 0}
+.schema__table{background:var(--color-surface-card);border:1px solid var(--color-hairline);border-radius:var(--radius-lg);overflow:hidden}
+.schema__name{font:var(--caption-uppercase);letter-spacing:.96px;text-transform:uppercase;padding:10px var(--space-md);border-bottom:1px solid var(--color-hairline);color:var(--color-ink);display:flex;justify-content:space-between;gap:var(--space-sm);flex-wrap:wrap}
+.schema__keys{font:var(--caption);letter-spacing:0;text-transform:none;color:var(--color-muted);padding:8px var(--space-md);border-top:1px solid var(--color-hairline-soft);background:var(--color-canvas-soft)}
+.schema .table td,.schema .table th{padding:7px var(--space-md);font-family:var(--font-mono);font-size:12.5px}
+.schema .table td:nth-child(2){font-family:var(--font-body);color:var(--color-muted)}
+
+/* ---------- clause flow ---------- */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs);margin:var(--space-lg) 0}
+.flow__step{background:var(--color-surface-card);border:1px solid var(--color-hairline);border-radius:var(--radius-pill);padding:8px 16px;font-family:var(--font-mono);font-size:13px;color:var(--color-ink)}
+.flow__step span{display:block;font-family:var(--font-body);font-size:11.5px;letter-spacing:.4px;color:var(--color-muted);margin-top:2px}
+.flow__arrow{color:var(--color-muted-soft);font-size:14px}
+
+/* ---------- question cards ---------- */
+.qtools{display:flex;gap:var(--space-xs);flex-wrap:wrap;align-items:center;margin-bottom:var(--space-xl)}
+.qtools__label{font:var(--caption-uppercase);letter-spacing:.96px;text-transform:uppercase;color:var(--color-muted);margin-right:var(--space-xs)}
+.chip{border:1px solid var(--color-hairline-strong);background:transparent;color:var(--color-ink);border-radius:var(--radius-pill);padding:7px 15px;font:var(--button);font-size:13.5px;cursor:pointer;transition:background .18s,border-color .18s}
+.chip:hover{border-color:var(--color-ink)}
+.chip[aria-pressed=true]{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
+.qcard{background:var(--color-surface-card);border:1px solid var(--color-hairline);border-radius:var(--radius-xl);overflow:hidden}
+.qcard__head{display:flex;gap:var(--space-sm);align-items:center;flex-wrap:wrap;padding:var(--space-md) var(--space-lg);border-bottom:1px solid var(--color-hairline);background:var(--color-canvas-soft)}
+.qcard__no{font-family:var(--font-mono);font-size:12px;color:var(--color-muted);letter-spacing:.4px}
+.qcard__marks{margin-left:auto;font:var(--caption-uppercase);letter-spacing:.96px;color:var(--color-muted);text-transform:uppercase}
+.qcard__body{padding:var(--space-lg)}
+.qcard__stem{color:var(--color-body-strong);font-weight:500;margin-bottom:var(--space-base)}
+.qcard__scen{font-size:14.5px;color:var(--color-muted);margin-bottom:var(--space-base)}
+details{border-top:1px solid var(--color-hairline-soft);margin-top:var(--space-base)}
+summary{cursor:pointer;padding:var(--space-sm) 0;font:var(--button);font-size:14px;color:var(--color-ink);list-style:none;display:flex;align-items:center;gap:var(--space-xs)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'+';font-family:var(--font-mono);color:var(--color-muted);width:14px}
+details[open] summary::before{content:'\2013'}
+details[open] summary{color:var(--color-muted)}
+.reveal{padding:0 0 var(--space-base)}
+.note{font-size:14px;color:var(--color-muted);border-left:2px solid var(--color-hairline-strong);padding-left:var(--space-base);margin-top:var(--space-sm)}
+.tag{font-family:var(--font-mono);font-size:11.5px;color:var(--color-muted);border:1px solid var(--color-hairline);border-radius:var(--radius-xs);padding:2px 6px}
+[hidden]{display:none !important}
+
+/* ---------- list variants ---------- */
+.ticks li,.crosses li{position:relative;padding-left:26px;margin-bottom:10px;font-size:15px;letter-spacing:.15px}
+.ticks li::before{content:'\2713';position:absolute;left:0;top:0;color:var(--color-semantic-success);font-size:14px}
+.crosses li::before{content:'\2715';position:absolute;left:0;top:0;color:var(--color-semantic-error);font-size:13px}
+.divider{height:1px;background:var(--color-hairline);border:0;margin:var(--space-xxl) 0}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:var(--space-xs) var(--space-lg);font-size:15px}
+.kv dt{color:var(--color-ink);font-weight:500}
+.kv dd{margin:0;color:var(--color-body)}
+
+/* ---------- cta + footer ---------- */
+.cta{text-align:center;padding:var(--space-section) 0}
+.cta h2{margin:0 auto var(--space-lg);max-width:22ch}
+.footer{background:var(--color-canvas);border-top:1px solid var(--color-hairline);padding:var(--space-xxl) var(--space-xl);font:var(--body-sm);letter-spacing:.15px}
+.footer__grid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:var(--space-xl);max-width:1200px;margin:0 auto}
+.footer h4{font:var(--caption-uppercase);letter-spacing:.96px;text-transform:uppercase;color:var(--color-muted);margin-bottom:var(--space-base);font-family:var(--font-body);font-weight:600}
+.footer a{display:block;color:var(--color-body);margin-bottom:9px;transition:color .18s}
+.footer a:hover{color:var(--color-ink)}
+.footer__fine{max-width:1200px;margin:var(--space-xxl) auto 0;padding-top:var(--space-lg);border-top:1px solid var(--color-hairline);color:var(--color-muted);font-size:13px;display:flex;justify-content:space-between;gap:var(--space-base);flex-wrap:wrap}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .display-mega{font:300 48px/1.08 var(--font-display);letter-spacing:-.96px}
+  .footer__grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:768px){
+  .nav__links{display:none}
+  .band{padding:var(--space-xxl) 0}
+  .hero{padding:72px 0 var(--space-xxl)}
+  .display-mega{font:300 32px/1.1 var(--font-display);letter-spacing:-.64px}
+  .display-xl{font:300 34px/1.12 var(--font-display)}
+  .display-lg{font:300 28px/1.2 var(--font-display)}
+  .grid--2,.grid--3,.grid--4{grid-template-columns:minmax(0,1fr)}
+  .footer__grid{grid-template-columns:repeat(2,1fr)}
+  .kv{grid-template-columns:1fr}
+  .orb{filter:blur(48px);opacity:.4}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============================ TOP NAV ============================ -->
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="wordmark" href="#top"><span class="wordmark__dot"></span> HKDSE&nbsp;ICT &middot; SQL</a>
+    <nav class="nav__links">
+      <a href="#scope">Scope</a>
+      <a href="#syntax">Syntax</a>
+      <a href="#where">Operators</a>
+      <a href="#traps">Traps</a>
+      <a href="#papers">Past papers</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--outline btn--sm" href="#reference-sheet">Reference sheet</a>
+      <a class="btn btn--primary btn--sm" href="#papers">Practise</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero band" id="top">
+  <div class="orb orb--mint" style="width:520px;height:520px;top:-140px;left:-120px"></div>
+  <div class="orb orb--peach" style="width:460px;height:460px;top:-60px;right:-100px"></div>
+  <div class="orb orb--lavender" style="width:400px;height:400px;top:180px;left:38%"></div>
+  <div class="wrap stack">
+    <p class="eyebrow">Elective A &middot; Databases &middot; Papers 1B &amp; 2A</p>
+    <h1 class="display-mega">SQL is bigger than<br>the SELECT statement.</h1>
+    <p class="lede hero__sub">Most students memorise one query skeleton and call it complete. The HKEAA reference sheet lists four command families and roughly sixty keywords. This is the whole map &mdash; scope, syntax, the traps that cost full marks, and past-paper questions at every difficulty tier.</p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="#syntax">Open the reference</a>
+      <a class="btn btn--outline" href="#papers">Go to past papers</a>
+    </div>
+    <div class="hero__meta">
+      <span class="badge badge--ghost">SQL-92 basis</span>
+      <span class="badge badge--ghost">Paper 1B scope</span>
+      <span class="badge badge--ghost">Paper 2A scope</span>
+      <span class="badge badge--ghost">Answers verified by execution</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== THE MISCONCEPTION ==================== -->
+<section class="band band--soft">
+  <div class="wrap stack">
+    <div class="grid grid--2" style="align-items:start;gap:var(--space-xl)">
+      <div>
+        <p class="eyebrow">The starting point</p>
+        <h2 class="display-lg" style="margin-bottom:var(--space-lg)">One skeleton,<br>presented as the whole language.</h2>
+        <p class="measure" style="margin-bottom:var(--space-base)">This is the query structure taught everywhere, and it is <span class="strong">correct as far as it goes</span>:</p>
+        <div class="codeblock"><pre class="code"><span class="k">SELECT</span> [DISTINCT] column_list
+<span class="k">FROM</span> table1
+    [INNER <span class="k">JOIN</span> | LEFT [OUTER] <span class="k">JOIN</span> |
+     RIGHT [OUTER] <span class="k">JOIN</span> | FULL [OUTER] <span class="k">JOIN</span>]
+    table2 <span class="k">ON</span> join_condition
+<span class="k">WHERE</span> row_condition
+<span class="k">GROUP BY</span> column_list
+<span class="k">HAVING</span> group_condition
+<span class="k">ORDER BY</span> column_list [ASC | DESC];</pre></div>
+        <p class="note">The join wording above matches the HKEAA keyword list exactly &mdash; <code>LEFT [OUTER] JOIN</code>, optional <code>OUTER</code> included. Nothing here is wrong.</p>
+      </div>
+      <div style="display:grid;gap:var(--space-base)">
+        <div class="orbcard">
+          <div class="orb orb--sky" style="width:340px;height:340px;top:-120px;right:-90px"></div>
+          <div class="stack">
+            <p class="eyebrow" style="margin-bottom:var(--space-sm)">What the skeleton omits</p>
+            <ul class="crosses" style="margin-bottom:0">
+              <li>Aliases &mdash; <code>AS</code> for columns and tables</li>
+              <li>Aggregate, string and date functions in the select list</li>
+              <li>The full operator set inside <code>WHERE</code></li>
+              <li>Set operations &mdash; <code>UNION</code>, <code>INTERSECT</code>, <code>MINUS</code></li>
+              <li>All of DDL &mdash; <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>VIEW</code>, <code>INDEX</code></li>
+              <li>All of DML &mdash; <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <p class="eyebrow" style="margin-bottom:var(--space-xs)">Verdict</p>
+          <p class="title-md" style="margin-bottom:var(--space-xs)">Roughly one of four command families.</p>
+          <p class="muted">A SELECT query is one family. There are three more on the reference sheet, and even inside SELECT the skeleton is abbreviated.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SCOPE: PAPER 1 vs 2A ==================== -->
+<section class="band" id="scope">
+  <div class="wrap stack">
+    <p class="eyebrow">Scope</p>
+    <h2 class="display-lg" style="margin-bottom:var(--space-base)">Two papers, two different syllabi.</h2>
+    <p class="lede measure" style="margin-bottom:var(--space-xl)">HKEAA publishes a different keyword list for each paper. Knowing which list you are sitting in tells you how much you must actually know.</p>
+
+    <div class="grid grid--2" style="align-items:stretch">
+      <div class="card card--pad" id="reference-sheet">
+        <span class="badge" style="margin-bottom:var(--space-base)">Paper 1 &middot; Section B</span>
+        <h3 class="display-sm" style="margin-bottom:var(--space-sm)">Narrow, single-table SQL</h3>
+        <p style="font-size:15px;margin-bottom:var(--space-lg)">The reference sheet here lists <span class="strong">no join keywords and no DDL or DML</span>. For Paper 1, the skeleton &mdash; minus the join line &mdash; essentially is the entire SQL requirement.</p>
+        <table class="table table--tight">
+          <caption>Keywords provided</caption>
+          <tbody>
+            <tr><td>Constants</td><td><code>TRUE</code>, <code>FALSE</code></td></tr>
+            <tr><td>Operators</td><td><code>+ &minus; * / &gt; &lt; = &gt;= &lt;= &lt;&gt; % _ ' AND NOT OR</code></td></tr>
+            <tr><td>SQL</td><td><code>AVG MAX MIN SUM AS BETWEEN BY ASC DESC DISTINCT FROM GROUP HAVING LIKE NULL ORDER SELECT WHERE</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card card--dark card--pad" id="paper2a">
+        <span class="badge badge--dark" style="margin-bottom:var(--space-base)">Paper 2A</span>
+        <h3 class="display-sm" style="margin-bottom:var(--space-sm)">The full SQL-92 surface</h3>
+        <p style="font-size:15px;margin-bottom:var(--space-lg)" class="muted">Joins, set operations, views, indexes, uniqueness constraints and the whole of DDL and DML appear here. This is the list that defines the real subject boundary.</p>
+        <table class="table table--tight">
+          <caption>Keywords provided &mdash; SQL-92 standard</caption>
+          <tbody>
+            <tr><td style="color:var(--color-on-dark)">Aggregates</td><td class="muted"><code>AVG MAX MIN SUM COUNT ABS INT</code></td></tr>
+            <tr><td style="color:var(--color-on-dark)">String</td><td class="muted"><code>CHAR CHR CHAR_LENGTH LEN LOWER UPPER TRIM SPACE SUBSTRING SUBSTR MID VALUE VAL</code></td></tr>
+            <tr><td style="color:var(--color-on-dark)">Date</td><td class="muted"><code>DATE DAY MONTH YEAR</code></td></tr>
+            <tr><td style="color:var(--color-on-dark)">Query</td><td class="muted"><code>SELECT FROM WHERE GROUP HAVING ORDER BY DISTINCT AS ON INNER JOIN LEFT [OUTER] JOIN RIGHT [OUTER] JOIN FULL [OUTER] JOIN IN EXISTS ANY ALL BETWEEN LIKE NULL ASC DESC</code></td></tr>
+            <tr><td style="color:var(--color-on-dark)">Set ops</td><td class="muted"><code>UNION INTERSECT MINUS</code></td></tr>
+            <tr><td style="color:var(--color-on-dark)">DDL</td><td class="muted"><code>CREATE ALTER DROP TABLE VIEW INDEX UNIQUE ADD TO</code></td></tr>
+            <tr><td style="color:var(--color-on-dark)">DML</td><td class="muted"><code>INSERT INTO VALUES UPDATE SET DELETE</code></td></tr>
+            <tr><td style="color:var(--color-on-dark)">Types</td><td class="muted"><code>INTEGER CHARACTER</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note" style="margin-top:var(--space-lg)">Source: HKEAA &ldquo;SQL commands &hellip; provided in Paper 1 (Section B) / Paper 2A for candidates&rsquo; reference&rdquo;, from the 2025 examination onwards.</p>
+  </div>
+</section>
+
+<!-- ==================== FOUR COMMAND FAMILIES ==================== -->
+<section class="band band--soft" id="syntax">
+  <div class="wrap stack">
+    <p class="eyebrow">The complete reference</p>
+    <h2 class="display-lg" style="margin-bottom:var(--space-base)">Four command families.</h2>
+    <p class="lede measure" style="margin-bottom:var(--space-xl)">Every keyword on the Paper 2A list belongs to one of these. Learn the families first, then the clauses inside each.</p>
+
+    <div class="grid grid--2">
+      <!-- 1 -->
+      <div class="card card--pad">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-sm);margin-bottom:var(--space-sm)">
+          <h3 class="display-sm">1 &middot; Query</h3>
+          <span class="badge badge--ghost">Papers 1B &amp; 2A</span>
+        </div>
+        <p style="font-size:15px;margin-bottom:var(--space-base)">Read data out of the database. The skeleton most students already know &mdash; extended with aliases, functions and the full operator set.</p>
+        <div class="codeblock"><span class="codeblock__label">query</span><pre class="code"><span class="k">SELECT</span> [DISTINCT] { * | expr | <span class="fn">func</span>(col) [AS alias] }, ...
+<span class="k">FROM</span> table1 [alias]
+    [INNER <span class="k">JOIN</span> | LEFT [OUTER] <span class="k">JOIN</span> |
+     RIGHT [OUTER] <span class="k">JOIN</span> | FULL [OUTER] <span class="k">JOIN</span>]
+    table2 [alias] <span class="k">ON</span> condition
+    [<span class="c">... repeat for further joins ...</span>]
+<span class="k">WHERE</span> condition
+<span class="k">GROUP BY</span> col, ...
+<span class="k">HAVING</span> group_condition
+<span class="k">ORDER BY</span> col [ASC | DESC], ...;</pre></div>
+      </div>
+
+      <!-- 2 -->
+      <div class="card card--pad">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-sm);margin-bottom:var(--space-sm)">
+          <h3 class="display-sm">2 &middot; Set operations</h3>
+          <span class="badge badge--ghost">Paper 2A</span>
+        </div>
+        <p style="font-size:15px;margin-bottom:var(--space-base)">Combine the results of two <code>SELECT</code> statements. Note that HKEAA uses Oracle-style <code>MINUS</code>, not the standard <code>EXCEPT</code>.</p>
+        <div class="codeblock"><span class="codeblock__label">set ops</span><pre class="code"><span class="c">-- rows in A, duplicates removed</span>
+<span class="k">SELECT</span> ... <span class="k">UNION</span> <span class="k">SELECT</span> ...;
+
+<span class="c">-- rows present in BOTH</span>
+<span class="k">SELECT</span> ... <span class="k">INTERSECT</span> <span class="k">SELECT</span> ...;
+
+<span class="c">-- rows in A but NOT in B</span>
+<span class="k">SELECT</span> ... <span class="k">MINUS</span> <span class="k">SELECT</span> ...;</pre></div>
+        <p class="note">Both sides must return the same number of columns, with comparable data types.</p>
+      </div>
+
+      <!-- 3 -->
+      <div class="card card--pad">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-sm);margin-bottom:var(--space-sm)">
+          <h3 class="display-sm">3 &middot; DDL</h3>
+          <span class="badge badge--ghost">Paper 2A</span>
+        </div>
+        <p style="font-size:15px;margin-bottom:var(--space-base)">Data <em>Definition</em> Language &mdash; shapes the database structure. It does not touch the rows inside a table.</p>
+        <div class="codeblock"><span class="codeblock__label">ddl</span><pre class="code"><span class="k">CREATE TABLE</span> name (col TYPE, ...);
+<span class="k">ALTER TABLE</span> name <span class="k">ADD</span> | <span class="k">DROP</span> ...;
+<span class="k">DROP TABLE</span> name;
+
+<span class="k">CREATE VIEW</span> v <span class="k">AS SELECT</span> ...;
+<span class="k">CREATE</span> [UNIQUE] <span class="k">INDEX</span> idx
+    <span class="k">ON</span> table (column);</pre></div>
+      </div>
+
+      <!-- 4 -->
+      <div class="card card--pad">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-sm);margin-bottom:var(--space-sm)">
+          <h3 class="display-sm">4 &middot; DML</h3>
+          <span class="badge badge--ghost">Paper 2A</span>
+        </div>
+        <p style="font-size:15px;margin-bottom:var(--space-base)">Data Manipulation Language &mdash; changes the rows inside an existing table.</p>
+        <div class="codeblock"><span class="codeblock__label">dml</span><pre class="code"><span class="k">INSERT INTO</span> table (c1, c2)
+    <span class="k">VALUES</span> (v1, v2);
+
+<span class="k">UPDATE</span> table
+    <span class="k">SET</span> col = value
+    [<span class="k">WHERE</span> condition];
+
+<span class="k">DELETE FROM</span> table
+    [<span class="k">WHERE</span> condition];</pre></div>
+        <p class="note">Omitting <code>WHERE</code> on <code>UPDATE</code> or <code>DELETE</code> affects <em>every</em> row &mdash; a favourite exam discriminator.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CLAUSE ORDER ==================== -->
+<section class="band">
+  <div class="wrap stack">
+    <div class="grid grid--2" style="gap:var(--space-xl);align-items:start">
+      <div>
+        <p class="eyebrow">Execution order</p>
+        <h2 class="display-md" style="margin-bottom:var(--space-base)">Six clauses, one fixed order.</h2>
+        <p style="margin-bottom:var(--space-lg)">SQL clauses must appear in a strict sequence. Writing a correct query with clauses in the wrong order scores nothing &mdash; the mark is binary on SQL questions.</p>
+        <div class="flow">
+          <span class="flow__step">SELECT<span>what to output</span></span>
+          <span class="flow__arrow">&rarr;</span>
+          <span class="flow__step">FROM<span>which table</span></span>
+          <span class="flow__arrow">&rarr;</span>
+          <span class="flow__step">WHERE<span>rows, before grouping</span></span>
+          <span class="flow__arrow">&rarr;</span>
+          <span class="flow__step">GROUP BY<span>form the groups</span></span>
+          <span class="flow__arrow">&rarr;</span>
+          <span class="flow__step">HAVING<span>groups, after grouping</span></span>
+          <span class="flow__arrow">&rarr;</span>
+          <span class="flow__step">ORDER BY<span>sort the result</span></span>
+        </div>
+      </div>
+      <div class="card card--pad">
+        <p class="eyebrow" style="margin-bottom:var(--space-sm)">The dividing line</p>
+        <h3 class="title-md" style="margin-bottom:var(--space-base)"><code>WHERE</code> filters rows.<br><code>HAVING</code> filters groups.</h3>
+        <div class="codeblock"><pre class="code"><span class="c">-- counts only papers scored &gt;= 50</span>
+<span class="k">SELECT</span> SNO, <span class="fn">COUNT</span>(*)
+<span class="k">FROM</span> CHOICE <span class="k">WHERE</span> PREF1 &gt;= <span class="num">2</span>
+<span class="k">GROUP BY</span> SNO;
+
+<span class="c">-- averages first, then keeps</span>
+<span class="c">-- groups whose average &gt;= 50</span>
+<span class="k">SELECT</span> SNO, <span class="fn">AVG</span>(PREF1)
+<span class="k">FROM</span> CHOICE <span class="k">GROUP BY</span> SNO
+<span class="k">HAVING</span> <span class="fn">AVG</span>(PREF1) &gt;= <span class="num">50</span>;</pre></div>
+        <p class="note">Rule of thumb: if the condition names an aggregate &mdash; <code>COUNT</code>, <code>AVG</code>, <code>SUM</code>, <code>MAX</code>, <code>MIN</code> &mdash; it belongs in <code>HAVING</code>, never in <code>WHERE</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INSIDE THE CLAUSES ==================== -->
+<section class="band band--soft" id="where">
+  <div class="wrap stack">
+    <p class="eyebrow">The parts the skeleton leaves blank</p>
+    <h2 class="display-lg" style="margin-bottom:var(--space-base)">Inside <code style="font-size:.8em">row_condition</code> and the select list.</h2>
+    <p class="lede measure" style="margin-bottom:var(--space-xl)">These are the examinable details that turn the skeleton into a working answer.</p>
+
+    <div class="grid grid--2" style="margin-bottom:var(--space-xl)">
+      <div class="card card--pad">
+        <h3 class="title-sm" style="margin-bottom:var(--space-base)">Inside <code>WHERE</code></h3>
+        <table class="table table--tight">
+          <tbody>
+            <tr><td>Arithmetic</td><td><code>+ &minus; * / %</code> &mdash; modulo, and single-quote string literals</td></tr>
+            <tr><td>Comparison</td><td><code>&gt; &lt; = &gt;= &lt;= &lt;&gt;</code></td></tr>
+            <tr><td>Logic</td><td><code>AND</code>, <code>OR</code>, <code>NOT</code> &mdash; combine and nest with brackets</td></tr>
+            <tr><td>Pattern</td><td><code>LIKE</code> with <code>%</code> (any run) and <code>_</code> (one character)</td></tr>
+            <tr><td>Range</td><td><code>BETWEEN x AND y</code> &mdash; inclusive at both ends</td></tr>
+            <tr><td>Membership</td><td><code>IN (v1, v2, ...)</code>, <code>IN (SELECT ...)</code></td></tr>
+            <tr><td>Null testing</td><td><code>IS NULL</code> / <code>IS NOT NULL</code> &mdash; never <code>= NULL</code></td></tr>
+            <tr><td>Existence</td><td><code>EXISTS</code>, <code>ANY</code>, <code>ALL</code> with a subquery</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card card--pad">
+        <h3 class="title-sm" style="margin-bottom:var(--space-base)">In the select list</h3>
+        <table class="table table--tight">
+          <tbody>
+            <tr><td>All columns</td><td><code>*</code> &mdash; shorthand for every field</td></tr>
+            <tr><td>Column alias</td><td><code>AS</code> &mdash; <code>AVG(MARK) AS AVG_MARK</code></td></tr>
+            <tr><td>Table alias</td><td>Space, no <code>AS</code> &mdash; <code>FROM MEMBER M1</code></td></tr>
+            <tr><td>Aggregates</td><td><code>SUM AVG COUNT MAX MIN</code>, plus <code>COUNT(*)</code></td></tr>
+            <tr><td>Numeric</td><td><code>ABS</code>, <code>INT</code></td></tr>
+            <tr><td>String</td><td><code>LOWER UPPER TRIM CHAR_LENGTH SUBSTRING SPACE VALUE</code></td></tr>
+            <tr><td>Date parts</td><td><code>YEAR MONTH DAY</code> &mdash; used to filter a text-stored date</td></tr>
+            <tr><td>Multiple columns</td><td>Comma-separated in <code>SELECT</code>, <code>GROUP BY</code> and <code>ORDER BY</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card card--pad">
+      <h3 class="title-sm" style="margin-bottom:var(--space-base)">Joins at a glance</h3>
+      <div class="grid grid--4">
+        <div>
+          <p class="strong" style="margin-bottom:4px">INNER JOIN</p>
+          <p class="muted" style="font-size:14px">Only rows that match on both sides. Unmatched rows disappear entirely.</p>
+        </div>
+        <div>
+          <p class="strong" style="margin-bottom:4px">LEFT [OUTER] JOIN</p>
+          <p class="muted" style="font-size:14px">Every row of the left table, plus matches. Unmatched right-side columns come back <code>NULL</code>.</p>
+        </div>
+        <div>
+          <p class="strong" style="margin-bottom:4px">RIGHT [OUTER] JOIN</p>
+          <p class="muted" style="font-size:14px">Mirror image &mdash; every row of the right table is kept.</p>
+        </div>
+        <div>
+          <p class="strong" style="margin-bottom:4px">FULL [OUTER] JOIN</p>
+          <p class="muted" style="font-size:14px">Everything from both tables; unmatched sides padded with <code>NULL</code>.</p>
+        </div>
+      </div>
+      <p class="note">Self-joins count the same table twice by giving it two aliases &mdash; the pattern behind &ldquo;who referred whom&rdquo; questions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TRAPS ==================== -->
+<section class="band" id="traps">
+  <div class="wrap stack">
+    <div class="orb orb--rose" style="width:420px;height:420px;top:-100px;right:-140px"></div>
+    <p class="eyebrow">Where marks go to die</p>
+    <h2 class="display-lg" style="margin-bottom:var(--space-base)">Six traps, each verified by running the code.</h2>
+    <p class="lede measure" style="margin-bottom:var(--space-xl)">SQL marks are binary &mdash; a query either works or scores zero. These are the failures that show up most, and every claim below was checked against a live database rather than from memory.</p>
+
+    <div class="grid grid--2">
+      <div class="card card--pad">
+        <span class="badge badge--error" style="margin-bottom:var(--space-base)">Trap 01</span>
+        <h3 class="title-md" style="margin-bottom:var(--space-xs)">An aggregate inside <code>WHERE</code></h3>
+        <p style="font-size:15px;margin-bottom:var(--space-base)">The database rejects it before it can look at a single row.</p>
+        <div class="codeblock"><pre class="code"><span class="c">-- rejected</span>
+<span class="k">SELECT</span> MID <span class="k">FROM</span> BOOKING
+<span class="k">WHERE</span> <span class="fn">COUNT</span>(*) &gt; <span class="num">500</span> <span class="k">GROUP BY</span> CID;
+<span class="c">-- misuse of aggregate: COUNT()</span>
+
+<span class="c">-- move the test to HAVING</span>
+<span class="k">SELECT</span> CID <span class="k">FROM</span> BOOKING
+<span class="k">GROUP BY</span> CID <span class="k">HAVING</span> <span class="fn">COUNT</span>(*) &gt; <span class="num">500</span>;</pre></div>
+      </div>
+
+      <div class="card card--pad">
+        <span class="badge badge--error" style="margin-bottom:var(--space-base)">Trap 02</span>
+        <h3 class="title-md" style="margin-bottom:var(--space-xs)"><code>= NULL</code> matches nothing</h3>
+        <p style="font-size:15px;margin-bottom:var(--space-base)">A NULL is unknown, so comparing to it is unknown &mdash; not true. The query runs and quietly returns an empty result.</p>
+        <div class="codeblock"><pre class="code"><span class="c">-- runs, returns 0 rows</span>
+<span class="k">SELECT</span> MID <span class="k">FROM</span> MEMBER
+<span class="k">WHERE</span> REFER = <span class="k">NULL</span>;
+
+<span class="k">SELECT</span> MID <span class="k">FROM</span> MEMBER
+<span class="k">WHERE</span> REFER <span class="k">IS NULL</span>;</pre></div>
+        <p class="note">Tested: the <code>= NULL</code> form returned an empty set; the <code>IS NULL</code> form returned the expected rows.</p>
+      </div>
+
+      <div class="card card--pad">
+        <span class="badge badge--error" style="margin-bottom:var(--space-base)">Trap 03</span>
+        <h3 class="title-md" style="margin-bottom:var(--space-xs)"><code>BETWEEN</code> on a text-stored date</h3>
+        <p style="font-size:15px;margin-bottom:var(--space-base)">When dates are stored as <code>CHARACTER</code> in <code>DD/MM/YYYY</code>, comparison becomes alphabetical &mdash; and <code>05/10/2022</code> sorts <em>before</em> <code>30/09/2022</code> because <code>0</code> &lt; <code>3</code>.</p>
+        <div class="codeblock"><pre class="code"><span class="c">-- text dates: WRONG, catches October</span>
+<span class="k">WHERE</span> BDATE <span class="k">BETWEEN</span> <span class="s">'01/09/2022'</span>
+                 <span class="k">AND</span> <span class="s">'30/09/2022'</span>
+
+<span class="c">-- pattern on the month: correct</span>
+<span class="k">WHERE</span> BDATE <span class="k">LIKE</span> <span class="s">'__/09/2022'</span>
+
+<span class="c">-- or pull the parts out</span>
+<span class="k">WHERE</span> <span class="fn">SUBSTRING</span>(BDATE,<span class="num">4</span>,<span class="num">2</span>) = <span class="s">'09'</span></pre></div>
+        <p class="note">Verified output &mdash; the <code>BETWEEN</code> form returned <code>05/10/2022</code>; the <code>LIKE</code> form did not. On a true <code>DATE</code> column <code>BETWEEN</code> is fine; on text it is not.</p>
+      </div>
+
+      <div class="card card--pad">
+        <span class="badge badge--error" style="margin-bottom:var(--space-base)">Trap 04</span>
+        <h3 class="title-md" style="margin-bottom:var(--space-xs)">Wrong join for the question</h3>
+        <p style="font-size:15px;margin-bottom:var(--space-base)">&ldquo;All members, <em>including</em> those with no booking&rdquo; is a LEFT JOIN. &ldquo;Members <em>who have</em> bookings&rdquo; is an INNER JOIN.</p>
+        <div class="codeblock"><pre class="code"><span class="c">-- members with no booking</span>
+<span class="k">SELECT</span> M.MID, M.JDATE
+<span class="k">FROM</span> MEMBER M <span class="k">LEFT JOIN</span> BOOKING B
+  <span class="k">ON</span> M.MID = B.MID
+<span class="k">WHERE</span> B.BID <span class="k">IS NULL</span>;
+
+<span class="c">-- same thing via subquery</span>
+<span class="k">SELECT</span> MID, JDATE <span class="k">FROM</span> MEMBER
+<span class="k">WHERE</span> MID <span class="k">NOT IN</span>
+  (<span class="k">SELECT</span> MID <span class="k">FROM</span> BOOKING);</pre></div>
+      </div>
+
+      <div class="card card--pad">
+        <span class="badge badge--error" style="margin-bottom:var(--space-base)">Trap 05</span>
+        <h3 class="title-md" style="margin-bottom:var(--space-xs)">Confusing DDL with DML</h3>
+        <table class="table table--tight">
+          <tbody>
+            <tr><td><code>DROP TABLE t</code></td><td>Removes structure <em>and</em> data. DDL. Not undoable by a rollback.</td></tr>
+            <tr><td><code>DELETE FROM t</code></td><td>Removes rows only; table survives. DML.</td></tr>
+            <tr><td><code>DELETE FROM t WHERE c</code></td><td>Removes specific rows. DML.</td></tr>
+          </tbody>
+        </table>
+        <p class="note">&ldquo;Remove the whole table&rdquo; &rarr; <code>DROP</code>. &ldquo;Remove the records&rdquo; &rarr; <code>DELETE</code>.</p>
+      </div>
+
+      <div class="card card--pad">
+        <span class="badge badge--error" style="margin-bottom:var(--space-base)">Trap 06</span>
+        <h3 class="title-md" style="margin-bottom:var(--space-xs)">Syntax outside the reference sheet</h3>
+        <p style="font-size:15px;margin-bottom:var(--space-base)">Write only what HKEAA provides. These are all perfectly valid SQL and all unavailable in the examination:</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--space-base)">
+          <span class="tag">LIMIT</span><span class="tag">TOP n</span><span class="tag">ROWNUM</span>
+          <span class="tag">TRUNCATE</span><span class="tag">EXCEPT</span><span class="tag">window functions</span>
+          <span class="tag">JOIN ... USING</span><span class="tag">CASE WHEN</span>
+        </div>
+        <p class="note">Use <code>MINUS</code>, not <code>EXCEPT</code>. To limit output, sort with <code>ORDER BY</code> and accept the full result.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MASTER REFERENCE ==================== -->
+<section class="band band--soft" id="master">
+  <div class="wrap stack">
+    <p class="eyebrow">One page to memorise</p>
+    <h2 class="display-md" style="margin-bottom:var(--space-xl)">The whole thing, in one block.</h2>
+    <div class="card card--pad">
+      <div class="codeblock"><span class="codeblock__label">sql-92 &middot; hkdse</span><pre class="code"><span class="c">/* ---------- 1. QUERY ---------- */</span>
+<span class="k">SELECT</span> [DISTINCT] { * | expr | <span class="fn">func</span>(col) [AS alias] }, ...
+<span class="k">FROM</span> table1 [alias]
+    [INNER <span class="k">JOIN</span> | LEFT [OUTER] <span class="k">JOIN</span> |
+     RIGHT [OUTER] <span class="k">JOIN</span> | FULL [OUTER] <span class="k">JOIN</span>]
+    table2 [alias] <span class="k">ON</span> condition
+    [<span class="c">... further joins ...</span>]
+<span class="k">WHERE</span> condition
+<span class="k">GROUP BY</span> col, ...
+<span class="k">HAVING</span> group_condition
+<span class="k">ORDER BY</span> col [ASC | DESC], ...;
+
+<span class="c">/* ---------- 2. SET OPERATIONS ---------- */</span>
+<span class="k">SELECT</span> ... <span class="k">UNION</span>       <span class="k">SELECT</span> ...;
+<span class="k">SELECT</span> ... <span class="k">INTERSECT</span>   <span class="k">SELECT</span> ...;
+<span class="k">SELECT</span> ... <span class="k">MINUS</span>       <span class="k">SELECT</span> ...;
+
+<span class="c">/* ---------- 3. DDL ---------- */</span>
+<span class="k">CREATE TABLE</span> t (col TYPE, ...);
+<span class="k">ALTER TABLE</span> t <span class="k">ADD</span> | <span class="k">DROP</span> ...;
+<span class="k">DROP TABLE</span> t;
+<span class="k">CREATE VIEW</span> v <span class="k">AS SELECT</span> ...;
+<span class="k">CREATE</span> [UNIQUE] <span class="k">INDEX</span> idx <span class="k">ON</span> t (col);
+
+<span class="c">/* ---------- 4. DML ---------- */</span>
+<span class="k">INSERT INTO</span> t (c1, c2) <span class="k">VALUES</span> (v1, v2);
+<span class="k">UPDATE</span> t <span class="k">SET</span> col = value [<span class="k">WHERE</span> condition];
+<span class="k">DELETE FROM</span> t [<span class="k">WHERE</span> condition];</pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SCENARIOS ==================== -->
+<section class="band" id="papers">
+  <div class="wrap stack">
+    <div class="orb orb--sky" style="width:460px;height:460px;top:-120px;left:-140px"></div>
+    <p class="eyebrow">Past papers</p>
+    <h2 class="display-lg" style="margin-bottom:var(--space-base)">Fourteen questions, seven tiers.</h2>
+    <p class="lede measure" style="margin-bottom:var(--space-xl)">Questions marked <span class="badge badge--success" style="vertical-align:2px">HKEAA sample</span> are taken from the official 2023 DSE ICT sample paper, Paper 2A. The rest follow the same scenario style and command set. Every model answer below was executed against a live database before being written here.</p>
+
+    <!-- scenario A -->
+    <div class="grid grid--2" style="align-items:start;gap:var(--space-xl)">
+      <div>
+        <span class="badge" style="margin-bottom:var(--space-base)">Scenario A &middot; Fitness centre</span>
+        <p style="font-size:15px;margin-bottom:var(--space-base)">A company operates several fitness centres for members to book services. Three tables store the information.</p>
+        <div class="schema">
+          <div class="schema__table">
+            <div class="schema__name"><span>MEMBER</span><span class="tag">primary key: MID</span></div>
+            <table class="table table--tight"><tbody>
+              <tr><td>M0001</td><td>Mary Lam &middot; S &middot; 20/01/2010 &middot; 25 pts &middot; referred by M0002</td></tr>
+              <tr><td>M0002</td><td>Chan Tai &middot; G &middot; 12/03/2011 &middot; 40 pts &middot; no referrer</td></tr>
+              <tr><td>M0003</td><td>Wong Kit &middot; B &middot; 05/07/2012 &middot; 18 pts &middot; referred by M0001</td></tr>
+              <tr><td>M0004</td><td>Lee Yiu &middot; S &middot; 30/09/2015 &middot; 3 pts &middot; referred by M0002</td></tr>
+              <tr><td>M0005</td><td>Ho Mei &middot; S &middot; 21/11/2016 &middot; 60 pts &middot; no referrer</td></tr>
+            </tbody></table>
+            <div class="schema__keys">MTYPE &mdash; G Gold, S Silver, B Bronze. REFER holds the identity code of the referring member, or NULL.</div>
+          </div>
+          <div class="schema__table">
+            <div class="schema__name"><span>BOOKING</span><span class="tag">pk: BID &middot; fk: MID, CID</span></div>
+            <table class="table table--tight"><tbody>
+              <tr><td>R0001</td><td>M0001 &middot; C01 &middot; 30/09/2022</td></tr>
+              <tr><td>R0002</td><td>M0002 &middot; C01 &middot; 30/09/2022</td></tr>
+              <tr><td>R0003</td><td>M0001 &middot; C02 &middot; 30/09/2022</td></tr>
+              <tr><td>R0004</td><td>M0003 &middot; C01 &middot; 05/10/2022</td></tr>
+              <tr><td>R0005</td><td>M0002 &middot; C02 &middot; 14/09/2022</td></tr>
+              <tr><td>R0006</td><td>M0004 &middot; C01 &middot; 02/09/2022</td></tr>
+            </tbody></table>
+            <div class="schema__keys">CENTRE holds C01 &ldquo;Tuen Mun shop&rdquo; and C02 &ldquo;Yuen Long shop&rdquo;.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- scenario B -->
+      <div>
+        <span class="badge" style="margin-bottom:var(--space-base)">Scenario B &middot; Elective subject selection</span>
+        <p style="font-size:15px;margin-bottom:var(--space-base)">A school lets students choose three elective subjects; only two are finally assigned. Three tables record the process.</p>
+        <div class="schema">
+          <div class="schema__table">
+            <div class="schema__name"><span>STUDENT</span><span class="tag">primary key: SNO</span></div>
+            <table class="table table--tight"><tbody>
+              <tr><td>SNO</td><td>Identity code of student &mdash; Integer</td></tr>
+              <tr><td>CLASS</td><td>Class &mdash; Character</td></tr>
+              <tr><td>CLASSNO</td><td>Class number &mdash; Integer</td></tr>
+            </tbody></table>
+          </div>
+          <div class="schema__table">
+            <div class="schema__name"><span>CHOICE</span><span class="tag">students&rsquo; preferences</span></div>
+            <table class="table table--tight"><tbody>
+              <tr><td>SNO</td><td>Identity code of student &mdash; Character</td></tr>
+              <tr><td>SUBJECT1 &ndash; SUBJECT3</td><td>Chosen subject 1 to 3 &mdash; Character</td></tr>
+              <tr><td>PREF1 &ndash; PREF3</td><td>Priority of that choice, 1, 2 or 3 &mdash; Integer</td></tr>
+            </tbody></table>
+          </div>
+          <div class="schema__table">
+            <div class="schema__name"><span>ELECTIVE</span><span class="tag">assigned subjects</span></div>
+            <table class="table table--tight"><tbody>
+              <tr><td>SNO</td><td>Identity code of student &mdash; Integer</td></tr>
+              <tr><td>YR</td><td>Year of enrolling in the subject &mdash; Integer</td></tr>
+              <tr><td>SUBJECT1, SUBJECT2</td><td>Assigned subject 1 and 2 &mdash; Character</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <p class="note">Scenario B is the database design behind the 2023 sample-paper question on views, working tables and access rights.</p>
+      </div>
+    </div>
+
+    <!-- filters -->
+    <div class="divider"></div>
+    <div class="qtools" id="qfilters">
+      <span class="qtools__label">Filter</span>
+      <button class="chip" data-tier="all" aria-pressed="true">All tiers</button>
+      <button class="chip" data-tier="foundation" aria-pressed="false">Foundation</button>
+      <button class="chip" data-tier="filtering" aria-pressed="false">Filtering</button>
+      <button class="chip" data-tier="joins" aria-pressed="false">Joins &amp; NULL</button>
+      <button class="chip" data-tier="grouping" aria-pressed="false">Grouping</button>
+      <button class="chip" data-tier="structure" aria-pressed="false">Structure</button>
+      <button class="chip" data-tier="advanced" aria-pressed="false">Advanced</button>
+      <button class="chip" data-tier="trace" aria-pressed="false">Trace output</button>
+      <span class="qtools__label" style="margin-left:auto" id="qcount">13 questions</span>
+    </div>
+
+    <div class="grid grid--2" id="qlist" style="align-items:start">
+      <article class="qcard" data-tier="foundation">
+        <div class="qcard__head">
+          <span class="qcard__no">Q01</span>
+          <span class="badge badge--ghost">Practice</span>
+          <span class="badge badge--ghost">Foundation</span>
+          <span class="qcard__marks">2 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">List the names and email addresses of all Gold members.</p>
+          <p class="qcard__scen">Scenario A &middot; MEMBER table &middot; single table, single condition</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">SELECT</span> MNAME, MEMAIL
+<span class="k">FROM</span> MEMBER
+<span class="k">WHERE</span> MTYPE = <span class="s">&#x27;G&#x27;</span>;</pre></div>              <p class="note">One table, one test. This is the whole of what Paper 1 Section B demands &mdash; no join, no DDL, no <code>UNION</code>.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="foundation">
+        <div class="qcard__head">
+          <span class="qcard__no">Q02</span>
+          <span class="badge badge--ghost">Practice</span>
+          <span class="badge badge--ghost">Foundation</span>
+          <span class="qcard__marks">2 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">Add a field <code>POINT_BONUS</code> to the <code>MEMBER</code> table, then list every member&rsquo;s name and that new field.</p>
+          <p class="qcard__scen">Scenario A &middot; tests whether you can keep DDL and a query apart in one answer</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">ALTER</span> <span class="k">TABLE</span> MEMBER
+    <span class="k">ADD</span> POINT_BONUS <span class="k">INTEGER</span>;</pre></div>              <div class="codeblock"><pre class="code"><span class="k">SELECT</span> MNAME, POINT_BONUS
+<span class="k">FROM</span> MEMBER;</pre></div>              <p class="note"><code>ALTER ... ADD</code> changes structure; the <code>SELECT</code> then reads it. Two separate statements &mdash; do not fuse them into one line.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="filtering">
+        <div class="qcard__head">
+          <span class="qcard__no">Q03</span>
+          <span class="badge badge--success">HKEAA sample</span>
+          <span class="badge badge--ghost">Filtering</span>
+          <span class="qcard__marks">2 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">List the identity codes of Silver members who have reward points greater than 20 in descending order of <code>JDATE</code>.</p>
+          <p class="qcard__scen">HKEAA 2023 DSE ICT Sample Paper &middot; Paper 2A &middot; Q1(a) &middot; Scenario A</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">SELECT</span> MID
+<span class="k">FROM</span> MEMBER
+<span class="k">WHERE</span> MTYPE = <span class="s">&#x27;S&#x27;</span> <span class="k">AND</span> POINT &gt; <span class="num">20</span>
+<span class="k">ORDER</span> <span class="k">BY</span> JDATE <span class="k">DESC</span>;</pre></div>              <p class="note">Two conditions joined by <code>AND</code> &mdash; both must hold; <code>OR</code> loses the mark. <code>POINT &gt; 20</code> tests individual rows, so it stays in <code>WHERE</code> and never migrates to <code>HAVING</code>.</p>              <p class="note" style="color:var(--color-body-strong)"><span class="strong">Verified output on the sample data: M0005 then M0001. M0004 is excluded despite being Silver &mdash; 3 points is not greater than 20.</span></p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="filtering">
+        <div class="qcard__head">
+          <span class="qcard__no">Q04</span>
+          <span class="badge badge--success">HKEAA sample</span>
+          <span class="badge badge--ghost">Filtering + dates</span>
+          <span class="qcard__marks">2 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">List the identity code of members, without duplication, who booked services of fitness centres in September 2022.</p>
+          <p class="qcard__scen">HKEAA 2023 DSE ICT Sample Paper &middot; Paper 2A &middot; Q1(b) &middot; Scenario A</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">SELECT</span> <span class="k">DISTINCT</span> MID
+<span class="k">FROM</span> BOOKING
+<span class="k">WHERE</span> BDATE <span class="k">LIKE</span> <span class="s">&#x27;__/09/2022&#x27;</span>;</pre></div>              <p class="note"><code>DISTINCT</code> earns the &ldquo;without duplication&rdquo; mark &mdash; <code>M0001</code> booked twice and must appear once. The <code>_</code> wildcard matches exactly one character, so <code>__</code> covers the two-digit day.</p>              <p class="note"><span class="strong">Read Trap 03 first.</span> <code>BETWEEN '01/09/2022' AND '30/09/2022'</code> looks equivalent but, with the date stored as text, silently also catches <code>05/10/2022</code>. Pattern-matching the month is the safe form.</p>              <p class="note" style="color:var(--color-body-strong)"><span class="strong">Verified output: M0001, M0002, M0004.</span></p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="filtering">
+        <div class="qcard__head">
+          <span class="qcard__no">Q05</span>
+          <span class="badge badge--ghost">Practice</span>
+          <span class="badge badge--ghost">Pattern matching</span>
+          <span class="qcard__marks">3 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">List the identity codes of members whose name begins with &ldquo;L&rdquo; and whose email address contains the text &ldquo;abc&rdquo;.</p>
+          <p class="qcard__scen">Scenario A &middot; the two <code>LIKE</code> wildcards used together</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">SELECT</span> MID
+<span class="k">FROM</span> MEMBER
+<span class="k">WHERE</span> MNAME <span class="k">LIKE</span> <span class="s">&#x27;L%&#x27;</span>
+  <span class="k">AND</span> MEMAIL <span class="k">LIKE</span> <span class="s">&#x27;%abc%&#x27;</span>;</pre></div>              <p class="note"><code>%</code> stands for any run of characters &mdash; including none. Leading and trailing <code>%</code> on the email test is what makes it a &ldquo;contains&rdquo; rather than a &ldquo;begins with&rdquo; test.</p>              <p class="note" style="color:var(--color-body-strong)"><span class="strong">Verified output: M0004 &mdash; the only member whose name starts with L.</span></p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="joins">
+        <div class="qcard__head">
+          <span class="qcard__no">Q06</span>
+          <span class="badge badge--success">HKEAA sample</span>
+          <span class="badge badge--ghost">Joins &amp; NULL</span>
+          <span class="qcard__marks">2 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">List the identity codes and joining dates of members who have no booking records.</p>
+          <p class="qcard__scen">HKEAA 2023 DSE ICT Sample Paper &middot; Paper 2A &middot; Q1(c) &middot; Scenario A</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">SELECT</span> M.MID, M.JDATE
+<span class="k">FROM</span> MEMBER M <span class="k">LEFT</span> <span class="k">JOIN</span> BOOKING B
+    <span class="k">ON</span> M.MID = B.MID
+<span class="k">WHERE</span> B.BID <span class="k">IS</span> <span class="k">NULL</span>;</pre></div>              <p class="note">Equivalent subquery form, also accepted:</p>              <div class="codeblock"><pre class="code"><span class="k">SELECT</span> MID, JDATE
+<span class="k">FROM</span> MEMBER
+<span class="k">WHERE</span> MID <span class="k">NOT</span> <span class="k">IN</span> (<span class="k">SELECT</span> MID <span class="k">FROM</span> BOOKING);</pre></div>              <p class="note">The LEFT JOIN keeps every member and pads the unmatched right side with <code>NULL</code>; the <code>IS NULL</code> test then isolates exactly those who never booked.</p>              <p class="note" style="color:var(--color-body-strong)"><span class="strong">Verified output: M0005, joined 21/11/2016. Swap LEFT for INNER and the answer becomes an empty result &mdash; the unmatched row is the answer, so an inner join discards it.</span></p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="joins">
+        <div class="qcard__head">
+          <span class="qcard__no">Q07</span>
+          <span class="badge badge--ghost">Practice</span>
+          <span class="badge badge--ghost">Join + aggregate</span>
+          <span class="qcard__marks">4 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">For every member, list the identity code and the number of bookings made, including members with no booking. Order by identity code.</p>
+          <p class="qcard__scen">Scenario A &middot; the classic &ldquo;including those without&rdquo; signal, plus a count that must show zero</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">SELECT</span> M.MID, <span class="fn">COUNT</span>(B.BID) <span class="k">AS</span> BOOKINGS
+<span class="k">FROM</span> MEMBER M <span class="k">LEFT</span> <span class="k">JOIN</span> BOOKING B
+    <span class="k">ON</span> M.MID = B.MID
+<span class="k">GROUP</span> <span class="k">BY</span> M.MID
+<span class="k">ORDER</span> <span class="k">BY</span> M.MID;</pre></div>              <p class="note">Four clauses, all load-bearing. <code>COUNT(B.BID)</code> counts non-NULL values, so a member with no booking correctly yields <code>0</code> &mdash; <code>COUNT(*)</code> would wrongly report 1 for them.</p>              <p class="note" style="color:var(--color-body-strong)"><span class="strong">Verified output: M0001&nbsp;2, M0002&nbsp;2, M0003&nbsp;1, M0004&nbsp;1, M0005&nbsp;0.</span></p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="grouping">
+        <div class="qcard__head">
+          <span class="qcard__no">Q08</span>
+          <span class="badge badge--success">HKEAA sample</span>
+          <span class="badge badge--ghost">Grouping</span>
+          <span class="qcard__marks">3 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">List the identity codes of the fitness centres that have more than 500 booking records on 30/09/2022.</p>
+          <p class="qcard__scen">HKEAA 2023 DSE ICT Sample Paper &middot; Paper 2A &middot; Q1(d) &middot; Scenario A</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">SELECT</span> CID
+<span class="k">FROM</span> BOOKING
+<span class="k">WHERE</span> BDATE = <span class="s">&#x27;30/09/2022&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> CID
+<span class="k">HAVING</span> <span class="fn">COUNT</span>(*) &gt; <span class="num">500</span>;</pre></div>              <p class="note">Three marks, three decisions: restrict to one date with <code>WHERE</code>, form one group per centre with <code>GROUP BY</code>, test the count with <code>HAVING</code>. Writing <code>COUNT(*) &gt; 500</code> in <code>WHERE</code> scores nothing.</p>              <p class="note">The sample data holds only three bookings that day, so the query returns no rows &mdash; the marks are for the statement, not the result set.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="trace">
+        <div class="qcard__head">
+          <span class="qcard__no">Q09</span>
+          <span class="badge badge--ghost">Practice</span>
+          <span class="badge badge--ghost">Trace the output</span>
+          <span class="qcard__marks">3 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">Trace the output of the following statement on the Scenario A data.</p>
+          <p class="qcard__scen">Scenario A &middot; the &ldquo;output of a given query&rdquo; question type</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">SELECT</span> CID, <span class="fn">COUNT</span>(*) <span class="k">AS</span> TOTAL
+<span class="k">FROM</span> BOOKING
+<span class="k">WHERE</span> BDATE = <span class="s">&#x27;30/09/2022&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> CID
+<span class="k">HAVING</span> <span class="fn">COUNT</span>(*) &gt;= <span class="num">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> TOTAL <span class="k">DESC</span>, CID;</pre></div>              <p class="note" style="color:var(--color-body-strong)"><span class="strong">Verified output: C01 with TOTAL 2, then C02 with TOTAL 1.</span></p>              <p class="note">Trace it in three steps &mdash; filter to the three bookings dated 30/09/2022, split them into C01 (two rows) and C02 (one row), then sort descending on the count, breaking the tie on <code>CID</code>. The <code>HAVING</code> here changes nothing, which is exactly the sort of thing examiners use to see whether you understand it.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="structure">
+        <div class="qcard__head">
+          <span class="qcard__no">Q10</span>
+          <span class="badge badge--success">HKEAA sample</span>
+          <span class="badge badge--ghost">DDL</span>
+          <span class="qcard__marks">4 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">Write a <code>CREATE TABLE</code> statement for <code>ELECTIVE</code> with fields <code>SNO</code> (Integer), <code>YR</code> (Integer), <code>SUBJECT1</code> and <code>SUBJECT2</code> (Character). <code>SNO</code> is the primary key and must not repeat.</p>
+          <p class="qcard__scen">Scenario B &middot; the elective-subject design from the 2023 sample paper</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">CREATE</span> <span class="k">TABLE</span> ELECTIVE (
+    SNO       <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+    YR        <span class="k">INTEGER</span>,
+    SUBJECT1  <span class="k">CHARACTER</span>,
+    SUBJECT2  <span class="k">CHARACTER</span>
+);</pre></div>              <p class="note">Equivalent, with the constraint on its own line:</p>              <div class="codeblock"><pre class="code"><span class="k">CREATE</span> <span class="k">TABLE</span> ELECTIVE (
+    SNO <span class="k">INTEGER</span>, YR <span class="k">INTEGER</span>,
+    SUBJECT1 <span class="k">CHARACTER</span>, SUBJECT2 <span class="k">CHARACTER</span>,
+    <span class="k">PRIMARY</span> <span class="k">KEY</span> (SNO)
+);</pre></div>              <p class="note">To forbid a repeated subject code instead, add <code>CREATE UNIQUE INDEX idx ON ELECTIVE (SNO);</code> &mdash; a <code>UNIQUE</code> index is on the Paper 2A keyword list, so both routes are examinable.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="structure">
+        <div class="qcard__head">
+          <span class="qcard__no">Q11</span>
+          <span class="badge badge--ghost">Practice</span>
+          <span class="badge badge--ghost">DML</span>
+          <span class="qcard__marks">4 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">A student with identity code <code>101</code> is assigned <code>ICT</code> and <code>ELL</code> in 2022. Record the assignment, then delete every assignment made before 2023.</p>
+          <p class="qcard__scen">Scenario B &middot; INSERT, then DELETE with a condition</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">INSERT</span> <span class="k">INTO</span> ELECTIVE (SNO, YR, SUBJECT1, SUBJECT2)
+<span class="k">VALUES</span> (<span class="num">101</span>, <span class="num">2022</span>, <span class="s">&#x27;ICT&#x27;</span>, <span class="s">&#x27;ELL&#x27;</span>);</pre></div>              <div class="codeblock"><pre class="code"><span class="k">DELETE</span> <span class="k">FROM</span> ELECTIVE
+<span class="k">WHERE</span> YR &lt; <span class="num">2023</span>;</pre></div>              <p class="note">Column list and value list must line up in order and in count. Dropping the <code>WHERE</code> on the <code>DELETE</code> would empty the table &mdash; a distinction examiners test directly.</p>              <p class="note" style="color:var(--color-body-strong)"><span class="strong">Verified by execution: the INSERT stored the row, and the DELETE removed it once YR &lt; 2023 held.</span></p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="advanced">
+        <div class="qcard__head">
+          <span class="qcard__no">Q12</span>
+          <span class="badge badge--success">HKEAA sample</span>
+          <span class="badge badge--ghost">Views</span>
+          <span class="qcard__marks">2 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">What is the purpose of the following SQL statement?</p>
+          <p class="qcard__scen">HKEAA 2023 DSE ICT Sample Paper &middot; Paper 2A &middot; Q1(e)(i) &middot; Scenario A</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">CREATE</span> <span class="k">VIEW</span> V1 <span class="k">AS</span>
+<span class="k">SELECT</span> M1.MID, <span class="fn">COUNT</span>(M1.MID) <span class="k">AS</span> REFERRAL
+<span class="k">FROM</span> MEMBER M1, MEMBER M2
+<span class="k">WHERE</span> M1.MID = M2.REFER
+<span class="k">GROUP</span> <span class="k">BY</span> M1.MID;</pre></div>              <p class="note"><span class="strong">Model answer:</span> it creates a view <code>V1</code> giving, for each member, the number of other members that member has referred. <code>MEMBER</code> is joined to itself under two aliases &mdash; <code>M1</code> as the referee and <code>M2</code> as the referred &mdash; and the count is taken per member. Later statements can reuse the total without repeating the join, and users who only need the figure never see the join logic.</p>              <div class="codeblock"><pre class="code">                MID      REFERRAL
+                M0001   <span class="num">1</span>
+                M0002   <span class="num">2</span></pre></div>              <p class="note" style="color:var(--color-body-strong)"><span class="strong">Verified by execution: V1 returns exactly those two rows &mdash; M0003 referred M0001, while M0001 and M0004 both referred M0002.</span></p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="advanced">
+        <div class="qcard__head">
+          <span class="qcard__no">Q13</span>
+          <span class="badge badge--success">HKEAA sample</span>
+          <span class="badge badge--ghost">UPDATE + subquery</span>
+          <span class="qcard__marks">2 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">The company decides to give 10 reward points to those members who have referred more than 5 persons to become a member. Complete the following SQL statement.</p>
+          <p class="qcard__scen">HKEAA 2023 DSE ICT Sample Paper &middot; Paper 2A &middot; Q1(e)(ii) &middot; Scenario A</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">UPDATE</span> ____________
+<span class="k">SET</span> _____________ = __________________________________
+<span class="k">WHERE</span> MID <span class="k">IN</span> (<span class="k">SELECT</span> MID <span class="k">FROM</span> V1 <span class="k">WHERE</span> REFERRAL &gt; <span class="num">5</span>)</pre></div>              <p class="note"><span class="strong">Model answer:</span> the three blanks are <code>MEMBER</code>, then <code>POINT</code> and <code>POINT + 10</code>.</p>              <div class="codeblock"><pre class="code"><span class="k">UPDATE</span> MEMBER
+<span class="k">SET</span> POINT = POINT + <span class="num">10</span>
+<span class="k">WHERE</span> MID <span class="k">IN</span> (<span class="k">SELECT</span> MID <span class="k">FROM</span> V1 <span class="k">WHERE</span> REFERRAL &gt; <span class="num">5</span>);</pre></div>              <p class="note">The subtlety is the self-reference: <code>POINT + 10</code> reads the current value and writes back the sum. Writing <code>POINT = 10</code> overwrites the balance instead of adding to it.</p>              <p class="note" style="color:var(--color-body-strong)"><span class="strong">Verified by execution: with the threshold relaxed so rows qualify, M0001 went 25&nbsp;&rarr;&nbsp;35 and M0002 went 40&nbsp;&rarr;&nbsp;50, while non-matching members were untouched.</span></p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="qcard" data-tier="advanced">
+        <div class="qcard__head">
+          <span class="qcard__no">Q14</span>
+          <span class="badge badge--success">HKEAA sample</span>
+          <span class="badge badge--ghost">Set operation</span>
+          <span class="qcard__marks">2 marks</span>
+        </div>
+        <div class="qcard__body">
+          <p class="qcard__stem">Complete the following SQL statement that lists the identity codes of members who have not referred any person to become a member.</p>
+          <p class="qcard__scen">HKEAA 2023 DSE ICT Sample Paper &middot; Paper 2A &middot; Q1(e)(iii) &middot; Scenario A</p>
+          <details>
+            <summary>Model answer &amp; marking notes</summary>
+            <div class="reveal">
+              <div class="codeblock"><pre class="code"><span class="k">SELECT</span> MID <span class="k">FROM</span> _____ _______
+<span class="k">MINUS</span>
+<span class="k">SELECT</span> MID <span class="k">FROM</span> _____ _______</pre></div>              <p class="note"><span class="strong">Model answer:</span> the examinable idea is <code>MINUS</code> &mdash; every member, less every member who appears as a referrer.</p>              <div class="codeblock"><pre class="code"><span class="k">SELECT</span> MID <span class="k">FROM</span> MEMBER
+<span class="k">MINUS</span>
+<span class="k">SELECT</span> REFER <span class="k">FROM</span> MEMBER
+<span class="k">WHERE</span> REFER <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>;</pre></div>              <p class="note">Note the column subtlety: the set of referrers lives in <code>REFER</code>, not in <code>MID</code>, and NULL referrers must be excluded first &mdash; <code>MINUS</code> against a NULL set returns nothing. HKEAA&rsquo;s marking scheme accepts equivalent forms; the concept being tested is the set difference.</p>              <p class="note" style="color:var(--color-body-strong)"><span class="strong">Verified output: M0003, M0004, M0005 &mdash; the members who never referred anybody. The equivalent LEFT JOIN form returns the same three rows.</span></p>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="cta band">
+  <div class="wrap stack">
+    <div class="orb orb--lavender" style="width:520px;height:520px;top:-160px;left:50%;transform:translateX(-50%)"></div>
+    <p class="eyebrow">Before the examination</p>
+    <h2 class="display-lg">Memorise the families.<br>Drill the clauses.</h2>
+    <p class="lede" style="margin:0 auto var(--space-xl);max-width:52ch">Write the clause-order skeleton first, fill in the blanks, then check every aggregate for a home in <code>HAVING</code>. Fourteen questions, one sitting.</p>
+    <a class="btn btn--primary" href="#papers">Back to the questions</a>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <a class="wordmark" href="#top" style="margin-bottom:var(--space-base)"><span class="wordmark__dot"></span> HKDSE&nbsp;ICT &middot; SQL</a>
+      <p style="color:var(--color-muted);max-width:34ch">A complete reference for Elective A: Databases, scoped to what HKEAA actually provides in the examination.</p>
+    </div>
+    <div>
+      <h4>Reference</h4>
+      <a href="#scope">Paper 1B scope</a>
+      <a href="#paper2a">Paper 2A scope</a>
+      <a href="#syntax">Four families</a>
+      <a href="#master">Master block</a>
+    </div>
+    <div>
+      <h4>Detail</h4>
+      <a href="#where">Operators</a>
+      <a href="#where">Functions</a>
+      <a href="#traps">Six traps</a>
+    </div>
+    <div>
+      <h4>Practice</h4>
+      <a href="#papers">Foundation</a>
+      <a href="#papers">Joins &amp; NULL</a>
+      <a href="#papers">Grouping</a>
+      <a href="#papers">Advanced</a>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <a href="https://www.hkeaa.edu.hk/DocLibrary/HKDSE/Subject_Information/ict/2025-ICT-ref-E.pdf" target="_blank" rel="noopener">HKEAA reference sheet</a>
+      <a href="https://www.hkeaa.edu.hk/DocLibrary/HKDSE/Subject_Information/ict/2023-Sample-ict-Level1-E-1025.pdf" target="_blank" rel="noopener">2023 sample paper</a>
+      <a href="#traps">Verification method</a>
+    </div>
+  </div>
+  <div class="footer__fine">
+    <span>Questions marked &ldquo;HKEAA sample&rdquo; are drawn from the official 2023 DSE ICT sample paper. Remaining questions follow the same command set and scenario style.</span>
+    <span>Every model answer was executed against a live database before publication.</span>
+  </div>
+</footer>
+
+<script>
+/* ---- tier filter ---- */
+(function () {
+  var chips = document.querySelectorAll('#qfilters .chip');
+  var cards = document.querySelectorAll('#qlist .qcard');
+  var count = document.getElementById('qcount');
+
+  function apply(tier) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = (tier === 'all') || (card.dataset.tier === tier);
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    count.textContent = shown + (shown === 1 ? ' question' : ' questions');
+    chips.forEach(function (chip) {
+      chip.setAttribute('aria-pressed', String(chip.dataset.tier === tier));
+    });
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () { apply(chip.dataset.tier); });
+  });
+  apply('all');
+})();
+</script>
+</body>
+</html>
