@@ -78,7 +78,7 @@
       <p class="muted">Follow the arrows in order. Annotated boxes explain each move.</p></div>
 
     <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:8px 0 4px" id="fc-max">A. Find the largest value</h3>
-    <pre class="mermaid" role="img" aria-label="Flowchart: find maximum in array">
+    <div class="fc-row"><pre class="mermaid" role="img" aria-label="Flowchart: find maximum in array">
 flowchart TD
   S([START]) --> R[/"read A[1..N]"/]
   R --> I["i ← 1, m ← 1"]
@@ -98,10 +98,10 @@ flowchart TD
         <li>Diamond: is there an unchecked element left? When <code>i</code> passes <code>N</code> (i.e. <code>i &gt; N</code>), answer “no” → leave the loop.</li>
         <li>Inside: compare <code>A[i]</code> with the current best <code>A[m]</code>; if bigger, update <code>m</code>.</li>
         <li>Loop back to the diamond. Only after the loop: output <code>m</code> (an index, not a value!).</li>
-      </ol></div></details>
+      </ol></div></details></div>
 
     <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:28px 0 4px" id="fc-search">B. Linear search</h3>
-    <pre class="mermaid" role="img" aria-label="Flowchart: linear search">
+    <div class="fc-row"><pre class="mermaid" role="img" aria-label="Flowchart: linear search">
 flowchart TD
   S([START]) --> I["i ← 1, found ← FALSE"]
   I --> C{"i &gt; N ?"}
@@ -119,7 +119,7 @@ flowchart TD
       and once with no hit; both paths must end at the same output box.</div>
 
     <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:28px 0 4px" id="fc-swap">C. Swap with a temporary</h3>
-    <pre class="mermaid" role="img" aria-label="Flowchart: three-step swap">
+    <div class="fc-row"><pre class="mermaid" role="img" aria-label="Flowchart: three-step swap">
 flowchart LR
   T1["temp ← A[i]"] --> T2["A[i] ← A[j]"] --> T3["A[j] ← temp"]
 </pre>
@@ -127,7 +127,7 @@ flowchart LR
     In Python you can write <code>A[i], A[j] = A[j], A[i]</code> — but the exam still asks you to <em>explain</em> why a temp is needed in pseudocode. <a href="python.html#swap">Python swap →</a></p>
 
     <div class="quiz"><h5>Practice (syllabus-style)</h5><p>PR-FLOW-01 on the practice set: the same “sum 1..N” flowchart. Output for N = 4? What formula does it compute in general?</p>
-      <details><summary>Answer</summary><div class="inner"><p>10; in general N(N+1)/2. Full card: <a href="papers-pseudocode.html#pr-flow-01">papers-pseudocode.html#pr-flow-01</a>.</p></div></details></div>
+      <details><summary>Answer</summary><div class="inner"><p>10; in general N(N+1)/2. Full card: <a href="papers-pseudocode.html#pr-flow-01">papers-pseudocode.html#pr-flow-01</a>.</p></div></details></div></div></div>
   </div>
 </section>
 

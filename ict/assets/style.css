@@ -106,14 +106,15 @@ em{color:var(--ink)}
 .card p + p{margin-top:10px}
 
 /* ---------- callouts ---------- */
-.callout{border-radius:var(--r-lg);padding:16px 18px;margin:16px 0;border:1px solid var(--hairline);
-  background:var(--canvas-soft);font-size:15px}
-.callout .cap{margin-bottom:6px;display:block}
-.callout.idea{background:rgba(167,229,211,.18);border-color:rgba(167,229,211,.6)}
-.callout.trap{background:rgba(220,38,38,.05);border-color:rgba(220,38,38,.35)}
+/* callouts read as emphasised prose (accent bar), not boxed panes */
+.callout{border-radius:0;padding:2px 0 2px 16px;margin:18px 0;border:0;
+  border-left:4px solid var(--hairline);background:transparent;font-size:15px}
+.callout .cap{margin-bottom:4px;display:block}
+.callout.idea{border-left-color:#2fb38a}
+.callout.trap{border-left-color:var(--error)}
 .callout.trap .cap{color:var(--error)}
-.callout.tip{background:rgba(168,200,232,.18);border-color:rgba(168,200,232,.6)}
-.callout.hard{background:rgba(200,184,224,.16);border-color:rgba(200,184,224,.6)}
+.callout.tip{border-left-color:#4a7ab5}
+.callout.hard{border-left-color:#7a5fa8}
 
 /* ---------- code / compare ---------- */
 pre.code{background:var(--surface-dark-elev);color:#e7e5e4;border-radius:var(--r-lg);
@@ -297,3 +298,20 @@ table.tbl pre{background:var(--surface-strong);color:var(--ink);padding:8px 10px
 pre.mermaid{background:var(--surface-card);color:var(--ink);border:1px solid var(--line,#e7e5e4);
   text-align:center;padding:14px 8px;overflow-x:auto;white-space:normal}
 pre.mermaid svg{max-width:100%;height:auto}
+
+/* ---------- multi-column layouts (avoid vertical-only pages) ---------- */
+.qcols{columns:2;column-gap:20px}
+.qcols .qcard{margin:0 0 20px;break-inside:avoid}
+.ansbody{display:grid;grid-template-columns:1fr;gap:2px 28px}
+.fc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;
+  align-items:start;margin:12px 0 28px}
+@media (min-width:960px){
+  .ansbody{grid-template-columns:1.15fr .85fr}
+  .ansbody .qtext.ans{grid-column:1;grid-row:1}
+  .ansbody .tnote{grid-column:2;grid-row:1;margin-top:0}
+  .ansbody .qlinks{grid-column:1 / -1}
+}
+@media (max-width:900px){
+  .qcols{columns:1}
+  .fc-row{grid-template-columns:1fr}
+}
