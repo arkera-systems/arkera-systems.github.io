@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pseudocode notation — HKDSE ICT Programming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@300;400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topnav"><div class="bar">
+<a class="brand" href="index.html"><span class="dot"></span>ICT · Programming</a>
+<nav class="navlinks">
+<a href="concepts.html">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html" class="on">Pseudocode</a><a href="python.html">Python</a><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past papers</a>
+</nav>
+<div class="nav-cta"><a class="pill" href="papers-python.html">Practise</a></div>
+<button class="burger" aria-label="Menu">Menu</button>
+</div></header>
+<div class="wrap crumbs"><a href="index.html">Home</a> › <span>Pseudocode</span></div>
+
+<section class="hero" style="padding:44px 0 36px">
+  <div class="orb orb-lavender" style="width:340px;height:340px;top:-120px;left:-80px"></div>
+  <div class="wrap">
+    <span class="cap">Notation reference</span>
+    <h1>Pseudocode: the exam's universal language.</h1>
+    <p class="lede sub">Pseudocode is code with no syntax police: it exists so you can think in algorithms.
+    This page is your cheat-sheet for every keyword the DSE papers use — with the Python twin next to it.</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+<section class="band" id="two-notations" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§1</span><h2>Two notations you will meet</h2></div>
+    <div class="grid">
+      <div class="card"><span class="badge">legacy papers 2012–2024</span>
+        <h3 style="margin-top:10px">Neutral pseudocode</h3>
+        <p class="small">Papers 1 and 2D used a language-neutral style: <code>&lt;-</code> assignment,
+        <code>IF…THEN/ELSE</code>, <code>WHILE…DO</code>, <code>FOR…FROM…TO…DO</code>, <code>OUTPUT</code>,
+        <code>RETURN</code>. Arrays were usually <b>1-based</b> (A[1..N]). Legacy 2D also asked for code
+        in Pascal/C/VB/Java (e.g. DSE 2016 P2D Q4c).</p></div>
+      <div class="card"><span class="badge">new syllabus 2025 onward</span>
+        <h3 style="margin-top:10px">Neutral pseudocode + 3 languages</h3>
+        <p class="small">P1B still shows neutral pseudocode for “dry run” questions, but writing tasks show
+        <b>[Python] / [C++] / [Pascal] versions side by side</b> and ask you to answer in one.
+        Array indexing varies per question (0-based in 2025 Q6, 1-based in 2025 skateboard question) —
+        <b>always read the index range given in the question.</b></p></div>
+    </div>
+    <div class="callout tip"><span class="cap">Exam tip</span>
+      You may answer in whichever language you tick. Python is the safest choice for most students:
+      shortest syntax, and this whole site translates pseudocode into it. <a href="python.html">Go to Python page →</a></div>
+  </div>
+</section>
+
+<section class="band soft" id="keywords" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§2</span><h2>Keyword cheat-sheet</h2>
+      <p class="muted">Hover a row to see the two notations align. Every keyword links to its Python twin.</p></div>
+    <table class="kwtable">
+      <tr><th>Meaning</th><th>Pseudocode (exam)</th><th>Python</th></tr>
+      <tr id="assignment"><td>Assignment</td><td><code>X &lt;- 5</code> &nbsp;(also <code>X := 5</code> in Pascal versions)</td><td><a href="python.html#assign"><code>X = 5</code></a></td></tr>
+      <tr><td>Input / Output</td><td><code>INPUT X</code> / <code>OUTPUT X</code> &nbsp;(also <code>READ X</code>, <code>PRINT X</code>)</td><td><a href="python.html#io"><code>X = input()</code> / <code>print(X)</code></a></td></tr>
+      <tr id="if"><td>Selection</td><td><pre>IF cond THEN
+    stmt
+ELSE
+    stmt
+ENDIF</pre></td><td><a href="python.html#if"><pre>if cond:
+    stmt
+else:
+    stmt</pre></a></td></tr>
+      <tr><td>Chained selection</td><td><code>ELSE IF cond THEN</code></td><td><a href="python.html#if"><code>elif cond:</code></a></td></tr>
+      <tr id="while"><td>Pre-test loop</td><td><pre>WHILE cond DO
+    stmt
+ENDWHILE</pre></td><td><a href="python.html#while"><pre>while cond:
+    stmt</pre></a></td></tr>
+      <tr id="for"><td>Counted loop</td><td><pre>FOR i FROM a TO b DO
+    stmt
+ENDFOR</pre></td><td><a href="python.html#range"><pre>for i in range(a, b+1):
+    stmt</pre></a></td></tr>
+      <tr><td>Boolean values</td><td><code>TRUE</code> / <code>FALSE</code>; also <code>AND OR NOT</code>, <code>&lt;&gt;</code> or <code>≠</code> for not-equal</td><td><a href="python.html#booleans"><code>True / False</code>, <code>and or not</code>, <code>!=</code></a></td></tr>
+      <tr id="arrays"><td>Array element</td><td><code>A[i]</code> — 1-based in legacy papers; index range given per question</td><td><a href="python.html#lists"><code>A[i]</code> — 0-based lists</a></td></tr>
+      <tr><td>Array declaration</td><td><code>DECLARE A AS ARRAY OF INTEGER</code> (often just described in words)</td><td><a href="python.html#lists"><code>A = [0] * N</code></a></td></tr>
+      <tr id="functions"><td>Subprogram</td><td><pre>FUNCTION name(p1, p2)
+    ...
+    RETURN value
+ENDFUNCTION</pre></td><td><a href="python.html#functions"><pre>def name(p1, p2):
+    ...
+    return value</pre></a></td></tr>
+      <tr><td>Calling a subprogram</td><td><code>name(a, b)</code> — result used as <code>X &lt;- name(a,b)</code></td><td><a href="python.html#functions"><code>X = name(a, b)</code></a></td></tr>
+      <tr><td>Integer division / remainder</td><td><code>integral part of (a/b)</code>; <code>remainder of (a/b)</code></td><td><a href="python.html#ops"><code>a // b</code>; <code>a % b</code></a></td></tr>
+      <tr><td>String concatenation</td><td><code>S + T</code> when both strings</td><td><a href="python.html#strings"><code>S + T</code> (same!)</a></td></tr>
+    </table>
+    <div class="callout trap"><span class="cap">Common trap</span>
+      <code>FOR i FROM 1 TO 5</code> runs <b>5</b> times (1,2,3,4,5). Python <code>range(1,5)</code> runs <b>4</b> times.
+      When translating, add 1 to the stop value — or switch to <code>range(1, 6)</code>. Miss this and every loop answer is off by one.</div>
+  </div>
+</section>
+
+<section class="band" id="structures" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§3</span><h2>Control structures, side by side</h2></div>
+
+    <h3 style="font-family:var(--f-display);font-weight:300;font-size:24px;margin:8px 0 6px">Selection</h3>
+    <div class="compare">
+      <div class="col"><span class="lang">Pseudocode</span><pre>IF m &gt;= 80 THEN
+    grade &lt;- 'A'
+ELSE IF m &gt;= 60 THEN
+    grade &lt;- 'B'
+ELSE
+    grade &lt;- 'F'
+ENDIF</pre></div>
+      <div class="col py"><span class="lang">Python</span><pre>if m &gt;= 80:
+    grade = 'A'
+elif m &gt;= 60:
+    grade = 'B'
+else:
+    grade = 'F'</pre></div>
+    </div>
+
+    <h3 style="font-family:var(--f-display);font-weight:300;font-size:24px;margin:24px 0 6px" id="for-while">Iteration</h3>
+    <div class="compare">
+      <div class="col"><span class="lang">Pseudocode</span><pre>total &lt;- 0
+FOR i FROM 1 TO N DO
+    total &lt;- total + A[i]
+ENDFOR</pre></div>
+      <div class="col py"><span class="lang">Python</span><pre>total = 0
+for i in range(1, N+1):
+    total += A[i-1]   # 0-based list!
+# or with enumerate(A): for v in A: total += v</pre></div>
+    </div>
+    <div class="callout idea"><span class="cap">Same idea, two skins</span>
+      FOR/WHILE/IF are control <em>structures</em> (from <a href="concepts.html#control">concepts: control structures</a>): the notation changes,
+      the machine behaviour does not. Once you can trace one notation, you can trace the other.</div>
+
+    <h3 style="font-family:var(--f-display);font-weight:300;font-size:24px;margin:24px 0 6px" id="fn-example">A subprogram, both ways</h3>
+    <div class="compare">
+      <div class="col"><span class="lang">Pseudocode (legacy style)</span><pre>FUNCTION findMax(A, N)
+    m &lt;- 1
+    FOR i FROM 2 TO N DO
+        IF A[i] &gt; A[m] THEN
+            m &lt;- i
+    ENDFOR
+    RETURN m
+ENDFUNCTION</pre></div>
+      <div class="col py"><span class="lang">Python</span><pre>def find_max(A, N):
+    m = 0
+    for i in range(1, N):
+        if A[i] &gt; A[m]:
+            m = i
+    return m</pre></div>
+    </div>
+    <p class="small">Same algorithm as <a href="flowcharts.html#fc-max">flowchart A</a> and
+    <a href="papers-python.html#ns-2026-04b">NS-2026-04b</a>. Note the pseudocode starts at index 1;
+    Python lists start at 0 — the loop bounds move with the indexing.</p>
+  </div>
+</section>
+
+<section class="band soft" id="writing" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§4</span><h2>Writing pseudocode in the exam</h2></div>
+    <div class="grid">
+      <div class="card"><h3>Be consistent</h3><p class="small">Pick one assignment arrow (<code>&lt;-</code> or <code>=</code>) and keep it. Markers accept either, but mixed styles read as confusion.</p></div>
+      <div class="card"><h3>Indent the body</h3><p class="small">Even in pseudocode, indentation shows block structure — examiners can follow it; ambiguous blocks lose marks.</p></div>
+      <div class="card"><h3>Close your blocks</h3><p class="small"><code>ENDIF / ENDFOR / ENDWHILE</code> where your paper's style uses them; in Python the colon + indentation does this job.</p></div>
+      <div class="card"><h3>Name things well</h3><p class="small"><code>count, total, bestIndex</code> beats <code>x, y, z</code> — and the mark scheme often rewards clear variable use implicitly.</p></div>
+    </div>
+    <div class="callout tip"><span class="cap">From the marking schemes we studied</span>
+      Completing a subprogram (fill the blanks) is worth more than writing one from scratch.
+      Practise <em>completions</em> first: <a href="papers-pseudocode.html#pd-2023-02">PD-2023-02</a>,
+      <a href="papers-pseudocode.html#pd-2022-02">PD-2022-02</a>, then whole-function writes like
+      <a href="papers-python.html#ns-2025-06d">NS-2025-06d</a>.</div>
+  </div>
+</section>
+
+</div>
+<div class="wrap pathnav">
+  <a class="pill ghost" href="trace-tables.html">← Trace tables</a>
+  <div class="dots"><a href="index.html" title="Home"></a><a href="concepts.html" title="Concepts"></a><a href="flowcharts.html" title="Flowcharts"></a><a href="trace-tables.html" title="Trace tables"></a><a href="pseudocode.html" class="on" title="Pseudocode"></a><a href="python.html" title="Python"></a><a href="data-structures.html" title="Data structures"></a><a href="algorithms.html" title="Algorithms"></a><a href="past-papers.html" title="Past papers"></a></div>
+  <a class="pill" href="python.html">Next: Python notation →</a>
+</div>
+<footer class="site"><div class="cols">
+<div><h5>About</h5><p>HKDSE ICT programming revision for 2027 candidates (Python chosen as the exam language). Covers compulsory Module D and elective Paper 2C.</p></div>
+<div><h5>Learn</h5><a href="concepts.html">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html">Python</a></div>
+<div><h5>Go deeper</h5><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past-paper hub</a></div>
+<div><h5>Sources</h5><p class="small">2021 ICT C&amp;A Guide (EDB); HKEAA Assessment Frameworks 2026–2029; dse247.com past papers 2012–2023; HKEAA Samples of Candidates' Performance 2025 &amp; 2026.</p></div>
+<div><h5>Note</h5><p class="small">DSE questions © HKEAA, reproduced for classroom study. Model answers and teaching notes are our own.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

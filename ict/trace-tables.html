@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace tables — HKDSE ICT Programming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@300;400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topnav"><div class="bar">
+<a class="brand" href="index.html"><span class="dot"></span>ICT · Programming</a>
+<nav class="navlinks">
+<a href="concepts.html">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html" class="on">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html">Python</a><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past papers</a>
+</nav>
+<div class="nav-cta"><a class="pill" href="papers-python.html">Practise</a></div>
+<button class="burger" aria-label="Menu">Menu</button>
+</div></header>
+<div class="wrap crumbs"><a href="index.html">Home</a> › <span>Trace tables</span></div>
+
+<section class="hero" style="padding:44px 0 36px">
+  <div class="orb orb-sky" style="width:340px;height:340px;top:-120px;right:-80px"></div>
+  <div class="wrap">
+    <span class="cap">The technique that never fails</span>
+    <h1>Trace tables: be the computer.</h1>
+    <p class="lede sub">Every loop question in every paper can be answered with one habit: write a row for each pass
+    and update the variables honestly, one line at a time.</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+<section class="band" id="method" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§1</span><h2>The method</h2></div>
+    <ol class="steps">
+      <li><b>Draw columns</b> for every variable that changes, plus a column for “line executed” or output.</li>
+      <li><b>Initialise:</b> write the starting values in row 0 before the loop starts.</li>
+      <li><b>One pass = one row.</b> Update variables <em>in the order the code writes them</em>.</li>
+      <li><b>Check the loop condition</b> at the top of each pass (FOR) or before each pass (WHILE).</li>
+      <li><b>Stop at the first failing condition</b> and record the final values.</li>
+    </ol>
+    <div class="callout trap"><span class="cap">Common trap</span>
+      Update order! In <code>A &lt;- 5; B &lt;- A + B</code>, the new A is used by the same line.
+      Students who use the OLD A in both places get the wrong answer. Always update top-down.</div>
+    <div class="callout idea"><span class="cap">Why tables beat head-simulating</span>
+      Your working memory holds ~4 items; a loop has 3 variables × N passes. The table offloads memory onto paper —
+      that is the entire trick. Examiners reward the table even when the final answer is right.</div>
+  </div>
+</section>
+
+<section class="band soft" id="worked" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§2</span><h2>Worked example 1 — WHILE loop</h2></div>
+    <div class="compare">
+      <div class="col"><span class="lang">Code</span><pre>N &lt;- 2
+WHILE N &lt; 8 DO
+    OUTPUT '*'
+    N &lt;- N + 3
+ENDWHILE</pre></div>
+      <div class="col"><span class="lang">Trace</span><table class="tt">
+        <tr><th>pass</th><th>N at check</th><th>body?</th><th>N after</th></tr>
+        <tr><td>1</td><td>2 &lt; 8 ✓</td><td>print *</td><td>5</td></tr>
+        <tr><td>2</td><td>5 &lt; 8 ✓</td><td>print *</td><td>8</td></tr>
+        <tr><td>3</td><td>8 &lt; 8 ✗</td><td>stop</td><td>—</td></tr>
+      </table></div>
+    </div>
+    <p><b>Output: two stars.</b> This exact trace is <a href="papers-pseudocode.html#mc-2023-27">MC-2023-27</a> — the “3 stars” distractor comes from forgetting the pre-check.</p>
+
+    <div class="sec-head" style="margin-top:40px"><span class="cap">§3</span><h2>Worked example 2 — FOR loop with swap</h2></div>
+    <div class="compare">
+      <div class="col"><span class="lang">Code</span><pre>A &lt;- [19, 28, 11, 43, 9, 16, 23]   (i = 1..7)
+findmax(s, e):
+    tmp &lt;- s
+    FOR k FROM s+1 TO e DO
+        IF A[k] &gt; A[tmp] THEN
+            tmp &lt;- k
+    RETURN tmp</pre></div>
+      <div class="col"><span class="lang">Trace findmax(5,7)</span><table class="tt">
+        <tr><th>k</th><th>A[k]</th><th>A[tmp]</th><th>tmp</th></tr>
+        <tr><td>—</td><td>—</td><td>—</td><td>5</td></tr>
+        <tr><td>6</td><td>16</td><td>9</td><td>6</td></tr>
+        <tr><td>7</td><td>23</td><td>16</td><td>7</td></tr>
+      </table></div>
+    </div>
+    <p><b>Returns 7</b> (an index, not the value 23). Note <code>tmp</code> stores the <em>position</em> of the best so far —
+    the same idea as <code>m</code> in <a href="flowcharts.html#fc-max">the max flowchart</a> and in <a href="papers-python.html#ns-2026-04b">NS-2026-04b</a>.</p>
+
+    <div class="quiz"><h5>Check your understanding</h5>
+      <p>Trace <code>S &lt;- 0; FOR i FROM 1 TO 5: INPUT CH; IF CH='Y' THEN S &lt;- S+1 ELSE OUTPUT '#'; OUTPUT S</code> for input Y N Y N Y.</p>
+      <details><summary>Answer</summary><div class="inner"><p>Rows: (Y,S=1)(N,#)(Y,S=2)(N,#)(Y,S=3) → output <code>###3</code>. Full card: <a href="papers-pseudocode.html#mc-2023-31">MC-2023-31</a>.</p></div></details></div>
+  </div>
+</section>
+
+<section class="band" id="where" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§4</span><h2>Where trace tables appear</h2></div>
+    <div class="grid">
+      <div class="card"><h3>Paper 1 Section A</h3><p class="small">“Dry run… how many times / what output?” MCs — usually 3–6 lines of code. <a href="papers-pseudocode.html">Pseudocode MCs →</a></p></div>
+      <div class="card"><h3>Paper 1 Section B</h3><p class="small">“Give the content of B after executing…” with array segments in Python/C++/Pascal. <a href="papers-python.html">Python questions →</a></p></div>
+      <div class="card"><h3>Paper 2C / legacy 2D</h3><p class="small">Longer simulations: stack/queue contents, sort passes, spiral fills. <a href="papers-pseudocode.html">Legacy questions →</a></p></div>
+      <div class="card"><h3>Practice set</h3><p class="small">PR-TRACE-01 and friends, all with step tables. <a href="papers-pseudocode.html#pr-trace-01">Open practice →</a></p></div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="wrap pathnav">
+  <a class="pill ghost" href="flowcharts.html">← Flowcharts</a>
+  <div class="dots"><a href="index.html" title="Home"></a><a href="concepts.html" title="Concepts"></a><a href="flowcharts.html" title="Flowcharts"></a><a href="trace-tables.html" class="on" title="Trace tables"></a><a href="pseudocode.html" title="Pseudocode"></a><a href="python.html" title="Python"></a><a href="data-structures.html" title="Data structures"></a><a href="algorithms.html" title="Algorithms"></a><a href="past-papers.html" title="Past papers"></a></div>
+  <a class="pill" href="pseudocode.html">Next: Pseudocode notation →</a>
+</div>
+<footer class="site"><div class="cols">
+<div><h5>About</h5><p>HKDSE ICT programming revision for 2027 candidates (Python chosen as the exam language). Covers compulsory Module D and elective Paper 2C.</p></div>
+<div><h5>Learn</h5><a href="concepts.html">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html">Python</a></div>
+<div><h5>Go deeper</h5><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past-paper hub</a></div>
+<div><h5>Sources</h5><p class="small">2021 ICT C&amp;A Guide (EDB); HKEAA Assessment Frameworks 2026–2029; dse247.com past papers 2012–2023; HKEAA Samples of Candidates' Performance 2025 &amp; 2026.</p></div>
+<div><h5>Note</h5><p class="small">DSE questions © HKEAA, reproduced for classroom study. Model answers and teaching notes are our own.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

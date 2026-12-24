@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python notation — HKDSE ICT Programming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@300;400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topnav"><div class="bar">
+<a class="brand" href="index.html"><span class="dot"></span>ICT · Programming</a>
+<nav class="navlinks">
+<a href="concepts.html">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html" class="on">Python</a><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past papers</a>
+</nav>
+<div class="nav-cta"><a class="pill" href="papers-python.html">Practise</a></div>
+<button class="burger" aria-label="Menu">Menu</button>
+</div></header>
+<div class="wrap crumbs"><a href="index.html">Home</a> › <span>Python</span></div>
+
+<section class="hero" style="padding:44px 0 36px">
+  <div class="orb orb-mint" style="width:340px;height:340px;top:-120px;left:-80px"></div>
+  <div class="wrap">
+    <span class="cap">Notation reference</span>
+    <h1>Python: the language you can choose.</h1>
+    <p class="lede sub">From 2028 Python and C++ are the only exam languages; today Python is one of three.
+    Every question below shows you exactly how pseudocode becomes Python — and the traps that cost marks.</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+<section class="band" id="basics" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§1</span><h2>Variables, types, input &amp; output</h2></div>
+    <div class="grid">
+      <div class="card"><h3 id="assign">Assignment</h3>
+        <p class="small">One equals sign = assignment (put a value in a box); two = comparison.</p>
+        <pre><code>count = count + 1   # += works too
+best  = 0
+name  = "Ana"       # strings use quotes</code></pre>
+        <p class="small muted">Python does not need type declarations — the value sets the type.</p></div>
+      <div class="card"><h3 id="io">Input &amp; output</h3>
+        <pre><code>x = input()        # ALWAYS a string!
+n = int(input())   # numbers: wrap in int()
+f = float(input())
+print(n, "votes:", f)</code></pre>
+        <p class="small muted">Exam code often shows <code>vote = int(input())</code> — the int() is where
+        "12" becomes 12. See <a href="papers-python.html#ns-2026-04a">NS-2026-04a</a>.</p></div>
+      <div class="card"><h3 id="ops">Operators &amp; types</h3>
+        <pre><code>7 // 2   # 3   integer division
+7 %  2   # 1   remainder
+7 /  2   # 3.5 real division
+-7 // 2  # -4  (floors toward -inf)
+5 == 5   # True</code></pre>
+        <p class="small muted">Pseudocode says "integral part of" / "remainder of" → <code>//</code> and <code>%</code>.</p></div>
+      <div class="card"><h3 id="booleans">Booleans</h3>
+        <pre><code>True / False       # capital first letter!
+a and b / a or b / not a
+x != y             # not equal (pseudocode: &lt;&gt;)</code></pre>
+        <p class="small muted">Mixed and/or needs brackets: <code>(a &gt; 0) and (a &lt; 100)</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="control" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§2</span><h2>Control structures in Python</h2>
+      <p class="muted">Colon opens a block; indentation (4 spaces) closes it. Indentation is syntax, not style.</p></div>
+
+    <h3 style="font-family:var(--f-display);font-weight:300;font-size:24px;margin:8px 0 6px" id="if">Selection</h3>
+    <div class="compare">
+      <div class="col"><span class="lang">Pseudocode</span><pre>IF m &gt;= 80 THEN
+    grade &lt;- 'A'
+ELSE IF m &gt;= 60 THEN
+    grade &lt;- 'B'
+ELSE
+    grade &lt;- 'F'
+ENDIF</pre></div>
+      <div class="col py"><span class="lang">Python</span><pre>if m &gt;= 80:
+    grade = 'A'
+elif m &gt;= 60:
+    grade = 'B'
+else:
+    grade = 'F'</pre></div>
+    </div>
+
+    <h3 style="font-family:var(--f-display);font-weight:300;font-size:24px;margin:24px 0 6px" id="while">While loop</h3>
+    <div class="compare">
+      <div class="col"><span class="lang">Pseudocode</span><pre>WHILE sc &lt;= 0 OR sc &gt;= 100 DO
+    sc &lt;- INPUT
+ENDWHILE</pre></div>
+      <div class="col py"><span class="lang">Python</span><pre>sc = int(input())
+while sc &lt;= 0 or sc &gt;= 100:
+    sc = int(input())</pre></div>
+    </div>
+    <div class="callout trap"><span class="cap">Common trap</span>
+      The validation condition must be the <b>bad</b> case: <code>sc &lt;= 0 or sc &gt;= 100</code> (NOT <code>and</code>).
+      <code>0 &lt; sc &lt; 100</code> is the <em>good</em> range; negating it gives OR. See
+      <a href="papers-python.html#ns-2025-06e">NS-2025-06e</a>.</div>
+
+    <h3 style="font-family:var(--f-display);font-weight:300;font-size:24px;margin:24px 0 6px" id="range">For loop &amp; range</h3>
+    <div class="compare">
+      <div class="col"><span class="lang">Pseudocode</span><pre>FOR i FROM a TO b DO
+    ...
+ENDFOR
+# runs (b - a + 1) times, INCLUSIVE</pre></div>
+      <div class="col py"><span class="lang">Python</span><pre>for i in range(a, b+1):
+    ...
+# range(a, b) runs (b - a) times,
+# STOP EXCLUSIVE: 0,1,...,b-1</pre></div>
+    </div>
+    <div class="callout idea"><span class="cap">The +1 rule</span>
+      Pseudocode <code>FOR i FROM 0 TO 4</code> = Python <code>range(0, 5)</code> = 5 passes.
+      The new-syllabus papers print <code>for i in range(0, 5):</code> for exactly this loop — memorise the pairing.</div>
+  </div>
+</section>
+
+<section class="band" id="data" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§3</span><h2>Lists &amp; strings</h2></div>
+    <div class="grid">
+      <div class="card"><h3 id="lists">Lists (arrays)</h3>
+        <pre><code>A = [2, 0, 2, 6, 0, 1, 2, 4]
+A[0]      # 2   - first element
+A[3]      # 6
+A[-1]     # 4   - last element
+len(A)    # 8
+A.append(9)
+N = len(A)</code></pre>
+        <p class="small muted"><b>0-based!</b> Legacy pseudocode arrays start at 1.
+        Deep-dive: <a href="data-structures.html#arrays">data structures</a>.</p></div>
+      <div class="card"><h3 id="strings">Strings</h3>
+        <pre><code>s = "banana"
+len(s)          # 6
+s[0]            # 'b'
+s[1:4]          # 'ana'  (slice: start:stop)
+"ban" + "ana"   # 'banana'
+s.count("a")    # 3</code></pre>
+        <p class="small muted">Slicing is a bonus tool, not required; know len() and indexing.
+        Practice: <a href="papers-pseudocode.html#pd-2016-01">PD-2016-01</a>.</p></div>
+      <div class="card"><h3 id="swap">Swapping two values</h3>
+        <pre><code>A[j], A[j+1] = A[j+1], A[j]
+# one line, no temp variable
+x, y = y, x</code></pre>
+        <p class="small muted">Pseudocode writes it as three steps with tmp; Python's tuple swap is
+        equivalent. Used in every sort: <a href="algorithms.html#sort">sorting</a>.</p></div>
+      <div class="card"><h3 id="counting">Counting &amp; accumulating</h3>
+        <pre><code>total = 0
+for v in A:
+    total += v
+# frequency counting:
+freq = [0] * 10
+for vote in votes:
+    freq[vote] += 1</code></pre>
+        <p class="small muted">The two workhorse patterns: <a href="concepts.html#loop">concepts: loops</a>.
+        Exam version: <a href="papers-python.html#ns-2026-04a">NS-2026-04a</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="functions" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§4</span><h2>Functions (subprograms)</h2></div>
+    <div class="compare">
+      <div class="col"><span class="lang">Pseudocode</span><pre>FUNCTION findMax(A, N)
+    m &lt;- 1
+    FOR i FROM 2 TO N DO
+        IF A[i] &gt; A[m] THEN
+            m &lt;- i
+    ENDFOR
+    RETURN m
+ENDFUNCTION</pre></div>
+      <div class="col py"><span class="lang">Python</span><pre>def find_max(A, N):
+    m = 0
+    for i in range(1, N):
+        if A[i] &gt; A[m]:
+            m = i
+    return m</pre></div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><h3>def / return</h3><p class="small"><code>def name(params):</code> opens; <code>return</code> sends back a value and ends the call. A function without return gives <code>None</code>.</p></div>
+      <div class="card"><h3>Parameters vs results</h3><p class="small">Inputs travel in as parameters; only <code>return</code> carries a result out. Pseudocode's <code>RETURN</code> = Python's <code>return</code>.</p></div>
+      <div class="card"><h3>Scope, lightly</h3><p class="small">Variables made inside a function live inside it. Global variables (legacy 2D style) exist in exam pseudocode too — just track them in your trace table.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pitfalls" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§5</span><h2>The five marks-losing traps</h2></div>
+    <div class="grid">
+      <div class="card"><span class="badge t-trap">trap 1</span><p class="small" style="margin-top:10px"><b>range() stop is exclusive.</b> <code>range(0,5)</code> = 0..4. Pseudocode <code>TO 4</code> = same. Translating <code>TO 5</code> needs <code>range(0,6)</code>.</p></div>
+      <div class="card"><span class="badge t-trap">trap 2</span><p class="small" style="margin-top:10px"><b>input() returns text.</b> <code>input() + 1</code> crashes. Always <code>int(input())</code> for numbers.</p></div>
+      <div class="card"><span class="badge t-trap">trap 3</span><p class="small" style="margin-top:10px"><b>/ vs //</b>. Average of ints: <code>(a+b)/2</code> gives float; <code>(a+b)//2</code> gives int. Know which the question wants.</p></div>
+      <div class="card"><span class="badge t-trap">trap 4</span><p class="small" style="margin-top:10px"><b>Indentation decides the loop.</b> One space less and the statement leaves the loop (or the block) — the trace changes completely.</p></div>
+      <div class="card"><span class="badge t-trap">trap 5</span><p class="small" style="margin-top:10px"><b>= vs ==.</b> <code>if x = 5:</code> is a syntax error in Python; <code>if x == 5:</code> compares. Pseudocode mixes them freely — Python does not.</p></div>
+    </div>
+    <div class="callout tip"><span class="cap">Translate to learn</span>
+      Drill the bridge both ways with <a href="papers-python.html#pr-trans-01">PR-TRANS-01</a> and the
+      <a href="papers-pseudocode.html">pseudocode paper bank</a>; every question page links its twin.</div>
+  </div>
+</section>
+
+</div>
+<div class="wrap pathnav">
+  <a class="pill ghost" href="pseudocode.html">← Pseudocode</a>
+  <div class="dots"><a href="index.html" title="Home"></a><a href="concepts.html" title="Concepts"></a><a href="flowcharts.html" title="Flowcharts"></a><a href="trace-tables.html" title="Trace tables"></a><a href="pseudocode.html" title="Pseudocode"></a><a href="python.html" class="on" title="Python"></a><a href="data-structures.html" title="Data structures"></a><a href="algorithms.html" title="Algorithms"></a><a href="past-papers.html" title="Past papers"></a></div>
+  <a class="pill" href="data-structures.html">Next: Data structures →</a>
+</div>
+<footer class="site"><div class="cols">
+<div><h5>About</h5><p>HKDSE ICT programming revision for 2027 candidates (Python chosen as the exam language). Covers compulsory Module D and elective Paper 2C.</p></div>
+<div><h5>Learn</h5><a href="concepts.html">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html">Python</a></div>
+<div><h5>Go deeper</h5><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past-paper hub</a></div>
+<div><h5>Sources</h5><p class="small">2021 ICT C&amp;A Guide (EDB); HKEAA Assessment Frameworks 2026–2029; dse247.com past papers 2012–2023; HKEAA Samples of Candidates' Performance 2025 &amp; 2026.</p></div>
+<div><h5>Note</h5><p class="small">DSE questions © HKEAA, reproduced for classroom study. Model answers and teaching notes are our own.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

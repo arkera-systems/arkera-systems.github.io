@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>General programming concepts — HKDSE ICT Programming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@300;400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topnav"><div class="bar">
+<a class="brand" href="index.html"><span class="dot"></span>ICT · Programming</a>
+<nav class="navlinks">
+<a href="concepts.html" class="on">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html">Python</a><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past papers</a>
+</nav>
+<div class="nav-cta"><a class="pill" href="papers-python.html">Practise</a></div>
+<button class="burger" aria-label="Menu">Menu</button>
+</div></header>
+
+<div class="wrap crumbs"><a href="index.html">Home</a> › <span>Step 1 · General concepts</span></div>
+
+<section class="hero" style="padding:44px 0 36px">
+  <div class="orb orb-sky" style="width:340px;height:340px;top:-120px;right:-60px"></div>
+  <div class="wrap">
+    <span class="cap">Computational Thinking &amp; Programming · Module D</span>
+    <h1>The ideas behind every program.</h1>
+    <p class="lede sub">Seven short sections. Read one, do its check question, move on.
+    Everything here reappears later in <a href="pseudocode.html">pseudocode</a> and <a href="python.html">Python</a> form.</p>
+  </div>
+</section>
+
+<div class="wrap" style="display:grid;grid-template-columns:1fr;gap:24px">
+
+<!-- ============ S1 ============ -->
+<section class="band" id="pipeline" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§1</span><h2>From problem to program</h2></div>
+    <p>A program is just a recorded recipe. The exam asks you to move along this pipeline in both directions:
+    given a problem, design an algorithm; given code, describe what problem it solves.</p>
+    <svg viewBox="0 0 720 120" style="width:100%;max-width:720px;margin:18px 0" role="img" aria-label="Pipeline: problem, algorithm, program, testing">
+      <g font-family="Inter,sans-serif" font-size="15" fill="#0c0a09">
+        <rect x="8" y="34" width="150" height="52" rx="10" fill="#fff" stroke="#d6d3d1"/>
+        <text x="83" y="57" text-anchor="middle" font-weight="600">Problem</text><text x="83" y="75" text-anchor="middle" fill="#777169" font-size="12">inputs / outputs</text>
+        <rect x="196" y="34" width="150" height="52" rx="10" fill="#fff" stroke="#d6d3d1"/>
+        <text x="271" y="57" text-anchor="middle" font-weight="600">Algorithm</text><text x="271" y="75" text-anchor="middle" fill="#777169" font-size="12">flowchart / pseudocode</text>
+        <rect x="384" y="34" width="150" height="52" rx="10" fill="#fff" stroke="#d6d3d1"/>
+        <text x="459" y="57" text-anchor="middle" font-weight="600">Program</text><text x="459" y="75" text-anchor="middle" fill="#777169" font-size="12">Python / C++ / Pascal</text>
+        <rect x="572" y="34" width="140" height="52" rx="10" fill="#fff" stroke="#d6d3d1"/>
+        <text x="642" y="57" text-anchor="middle" font-weight="600">Test &amp; debug</text><text x="642" y="75" text-anchor="middle" fill="#777169" font-size="12">fix, re-test</text>
+        <path d="M158 60 h34 m-8 -5 8 5 -8 5" stroke="#0c0a09" fill="none" stroke-width="1.5"/>
+        <path d="M346 60 h34 m-8 -5 8 5 -8 5" stroke="#0c0a09" fill="none" stroke-width="1.5"/>
+        <path d="M534 60 h34 m-8 -5 8 5 -8 5" stroke="#0c0a09" fill="none" stroke-width="1.5"/>
+      </g>
+    </svg>
+    <div class="callout idea"><span class="cap">Idea in one sentence</span>
+      An <strong>algorithm</strong> is a finite, ordered set of unambiguous steps that turns input into output —
+      a program is just an algorithm written in a language a computer can execute.</div>
+    <div class="callout trap"><span class="cap">Common trap</span>
+      “Finite” is part of the definition: a recipe that never stops is <em>not</em> an algorithm.
+      Expect MC questions that show an infinite loop and ask which definition it breaks.</div>
+    <details class="reveal"><summary>Show a worked example: describing a program</summary>
+      <div class="inner"><p>The segment <code>for i in range(0, N): total = total + A[i]</code> solves:
+      “add up all numbers in a list.” Input = list + its length; output = one number (the total).
+      When a question says <em>“state the purpose of the algorithm”</em>, name the input, the output and the operation — that is the mark scheme’s shape.</p></div></details>
+    <div class="quiz"><h5>Check</h5><p>Why must an algorithm be <em>unambiguous</em>? Give one example of an ambiguous instruction.</p>
+      <details><summary>Answer</summary><div class="inner"><p>A computer cannot guess intent: “add some of the values” could mean any subset.
+      Unambiguous = exactly one action per step, e.g. “add A[1] to total, then add A[2], …”.</p></div></details></div>
+  </div>
+</section>
+
+<!-- ============ S2 ============ -->
+<section class="band soft" id="variables" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§2</span><h2>Variables, types and assignment</h2></div>
+    <p>A variable is a named box holding one value. <strong>Assignment overwrites</strong>: the old value is gone,
+    not “remembered”. This is the root of most trace-table mistakes.</p>
+    <svg viewBox="0 0 720 150" style="width:100%;max-width:720px;margin:18px 0" role="img" aria-label="Variable boxes showing assignment overwriting">
+      <g font-family="Inter,sans-serif" font-size="14">
+        <rect x="10" y="20" width="90" height="46" rx="8" fill="#fff" stroke="#d6d3d1"/><text x="55" y="48" text-anchor="middle">x = 3</text>
+        <rect x="140" y="20" width="90" height="46" rx="8" fill="#fff" stroke="#d6d3d1"/><text x="185" y="48" text-anchor="middle">x = 5</text>
+        <rect x="270" y="20" width="120" height="46" rx="8" fill="#fff" stroke="#d6d3d1"/><text x="330" y="48" text-anchor="middle">x = x + 2 → 7</text>
+        <path d="M100 43 h34 m-8 -5 8 5 -8 5" stroke="#dc2626" fill="none" stroke-width="1.5"/>
+        <path d="M230 43 h34 m-8 -5 8 5 -8 5" stroke="#0c0a09" fill="none" stroke-width="1.5"/>
+        <text x="10" y="100" fill="#777169" font-size="13">x = 3 is overwritten by x = 5 (the 3 is lost forever).</text>
+        <text x="10" y="122" fill="#777169" font-size="13">x = x + 2 reads the CURRENT x (5), adds 2, stores 7 back into the same box.</text>
+      </g>
+    </svg>
+    <div class="tbl-scroll"><table class="tbl">
+      <tr><th>Type</th><th>Holds</th><th>Python example</th><th>Exam note</th></tr>
+      <tr><td>Integer</td><td>whole numbers</td><td><code>votes = 500</code></td><td>index, counter, loop variable</td></tr>
+      <tr><td>Real / float</td><td>decimals</td><td><code>avg = 76.5</code></td><td>“What data type should X be?” — averages are real</td></tr>
+      <tr><td>Character / String</td><td>letters, digits, text</td><td><code>ch = 'Y'</code></td><td>single char vs string matters in comparisons</td></tr>
+      <tr><td>Boolean</td><td>TRUE / FALSE</td><td><code>found = False</code></td><td>flags, search-found indicators</td></tr>
+    </table></div>
+    <div class="callout trap"><span class="cap">Common trap</span>
+      In Python, <code>5 / 2</code> is <code>2.5</code> (float) but <code>5 // 2</code> is <code>2</code> (floor division).
+      Legacy pseudocode says “integral part of” — that is <code>//</code>. Mark schemes check this.</div>
+    <div class="quiz"><h5>Check</h5><p>After <code>A &lt;- 4</code>, <code>B &lt;- A + 1</code>, <code>A &lt;- B + 1</code>: what are A and B? (Pseudocode notation.)</p>
+      <details><summary>Answer</summary><div class="inner"><p>B = 5; then A = 6. B never changes again. Trace boxes: A=4→6, B=5.</p></div></details></div>
+  </div>
+</section>
+
+<!-- ============ S3 ============ -->
+<section class="band" id="control" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§3</span><h2>Sequence, selection, iteration</h2>
+      <p class="muted">The three control structures. Every algorithm is built from only these.</p></div>
+    <div class="grid3">
+      <div class="card"><span class="cap">Sequence</span><h4 style="margin-top:8px">Do, then do, then do</h4>
+        <svg viewBox="0 0 200 120" style="width:100%" role="img" aria-label="Sequence flowchart">
+          <g stroke="#0c0a09" fill="#fff" stroke-width="1.5">
+            <rect x="50" y="8" width="100" height="26" rx="4"/><rect x="50" y="47" width="100" height="26" rx="4"/><rect x="50" y="86" width="100" height="26" rx="4"/>
+          </g><g stroke="#0c0a09" stroke-width="1.5" fill="none">
+            <path d="M100 34 v13 m-4 -6 4 6 4 -6"/><path d="M100 73 v13 m-4 -6 4 6 4 -6"/></g>
+        </svg>
+        <p class="small">Order matters. Swapping two steps can change the answer — say <em>which</em> step depends on which.</p></div>
+      <div class="card" id="if"><span class="cap">Selection</span><h4 style="margin-top:8px">The decision diamond</h4>
+        <svg viewBox="0 0 220 150" style="width:100%" role="img" aria-label="Selection flowchart">
+          <g stroke="#0c0a09" fill="#fff" stroke-width="1.5">
+            <path d="M110 10 L180 45 L110 80 L40 45 Z"/>
+            <rect x="10" y="112" width="70" height="26" rx="4"/><rect x="140" y="112" width="70" height="26" rx="4"/></g>
+          <g stroke="#0c0a09" stroke-width="1.5" fill="none">
+            <path d="M75 52 L45 112 m-4 -6 4 6 4 -6"/><path d="M145 52 L175 112 m-4 -6 4 6 4 -6"/></g>
+          <text x="30" y="86" font-family="Inter" font-size="12" fill="#0c0a09">yes</text>
+          <text x="176" y="86" font-family="Inter" font-size="12" fill="#0c0a09">no</text>
+          <text x="110" y="49" text-anchor="middle" font-family="Inter" font-size="12">condition?</text>
+        </svg>
+        <div class="compare" style="grid-template-columns:1fr 1fr">
+          <div class="col"><span class="lang">Pseudocode</span><pre>if score &gt;= 50 then
+  output 'Pass'
+else
+  output 'Fail'</pre></div>
+          <div class="col py"><span class="lang">Python</span><pre>if score &gt;= 50:
+    print('Pass')
+else:
+    print('Fail')</pre></div>
+        </div>
+        <p class="small"><a href="pseudocode.html#if">Full pseudocode rules →</a> · <a href="python.html#if">Python rules →</a></p></div>
+      <div class="card" id="loop"><span class="cap">Iteration</span><h4 style="margin-top:8px">The loop-back arrow</h4>
+        <svg viewBox="0 0 220 150" style="width:100%" role="img" aria-label="Iteration flowchart">
+          <g stroke="#0c0a09" fill="#fff" stroke-width="1.5">
+            <path d="M110 10 L180 45 L110 80 L40 45 Z"/><rect x="60" y="112" width="100" height="26" rx="4"/></g>
+          <g stroke="#0c0a09" stroke-width="1.5" fill="none">
+            <path d="M110 80 L110 112 m-4 -6 4 6 4 -6"/>
+            <path d="M60 125 H20 V45 H36 m-6 -4 6 4 -6 4"/></g>
+          <text x="110" y="49" text-anchor="middle" font-family="Inter" font-size="12">keep going?</text>
+          <text x="6" y="88" font-family="Inter" font-size="12" fill="#0c0a09">yes</text>
+        </svg>
+        <p class="small">Two flavours: <strong>COUNT-controlled</strong> (FOR: a known number of passes) and
+        <strong>CONDITION-controlled</strong> (WHILE / REPEAT: until something changes).
+        <a href="python.html#while">while vs for →</a></p></div>
+    </div>
+    <div class="callout idea"><span class="cap">Idea in one sentence</span>
+      FOR asks “how many times?”; WHILE asks “for how long?”. Same loop, different question.</div>
+    <div class="callout trap"><span class="cap">Common trap</span>
+      In a WHILE the condition is tested <strong>before</strong> each pass — a WHILE that is false at the start
+      runs <strong>zero</strong> times. REPEAT-until runs the body <strong>at least once</strong>. Python has
+      <code>while</code> but no REPEAT: we model REPEAT with <code>while True … break</code>.</div>
+    <details class="reveal"><summary>Show worked example: converting FOR to WHILE (and back)</summary>
+      <div class="inner"><p>Pseudocode <code>for i from 1 to 5 do S &lt;- S + i</code> ≡ Python
+      <code>for i in range(1, 6): S += i</code> ≡ WHILE version:
+      <code>i &lt;- 1; while i &lt;= 5 do { S &lt;- S + i; i &lt;- i + 1 }</code>.
+      Three parts must appear: <em>init</em>, <em>condition</em>, <em>increment</em>. Miss the increment → infinite loop;
+      wrong bound → off-by-one. This exact trio is MC-2023-29 on the <a href="papers-pseudocode.html">pseudocode papers page</a>.</p></div></details>
+    <div class="quiz"><h5>Check</h5><p>How many stars? <code>N &lt;- 2; WHILE N &lt; 8 DO { OUTPUT '*'; N &lt;- N + 3 }</code></p>
+      <details><summary>Answer</summary><div class="inner"><p>2 (N = 2, 5 then 8 fails the test). This is MC-2023-27 — see <a href="trace-tables.html">trace tables</a>.</p></div></details></div>
+  </div>
+</section>
+
+<!-- ============ S4 ============ -->
+<section class="band soft" id="modularity" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§4</span><h2>Modularity: subprograms</h2></div>
+    <p>Split a big job into named <strong>subprograms</strong> (functions / procedures). Each has a name,
+    optional <strong>parameters</strong> (inputs it receives) and a <strong>return value</strong> (what it hands back).</p>
+    <svg viewBox="0 0 720 170" style="width:100%;max-width:720px;margin:18px 0" role="img" aria-label="Main program calling three subprograms">
+      <g font-family="Inter,sans-serif" font-size="14" stroke="#0c0a09" fill="#fff" stroke-width="1.5">
+        <rect x="290" y="10" width="140" height="40" rx="8"/><text x="360" y="35" text-anchor="middle" stroke="none" fill="#0c0a09">main()</text>
+        <rect x="60" y="110" width="150" height="40" rx="8"/><text x="135" y="135" text-anchor="middle" stroke="none">findmax(s,e)</text>
+        <rect x="285" y="110" width="150" height="40" rx="8"/><text x="360" y="135" text-anchor="middle" stroke="none">swap(x,y)</text>
+        <rect x="510" y="110" width="150" height="40" rx="8"/><text x="585" y="135" text-anchor="middle" stroke="none">isVeg(num)</text>
+      </g>
+      <g stroke="#0c0a09" stroke-width="1.5" fill="none">
+        <path d="M330 50 L160 108 m-2 -8 2 8 6 -4"/><path d="M360 50 V108 m-4 -6 4 6 4 -6"/><path d="M390 50 L560 108 m-6 -4 6 4 2 -8"/></g>
+    </svg>
+    <div class="compare">
+      <div class="col"><span class="lang">Pseudocode</span><pre>FUNCTION findmax(s, e)
+  tmp &lt;- s
+  for k from s+1 to e do
+    if A[k] &gt; A[tmp] then
+      tmp &lt;- k
+  return tmp</pre></div>
+      <div class="col py"><span class="lang">Python</span><pre>def findmax(s, e):
+    tmp = s
+    for k in range(s + 1, e + 1):
+        if A[k] &gt; A[tmp]:
+            tmp = k
+    return tmp</pre></div>
+    </div>
+    <p class="small muted">Same shape in both languages: a header line, a body, and a value that comes back.
+    Note the Python <code>range(s+1, e+1)</code> — the <code>+1</code> is the exam’s favourite off-by-one. <a href="python.html#functions">Python functions →</a></p>
+    <div class="callout idea"><span class="cap">Why modularity scores marks</span>
+      Reuse, easier testing, easier debugging — MC-2023-33 asks exactly this. It does <em>not</em> make programs faster; that option is always wrong.</div>
+    <div class="quiz"><h5>Check</h5><p>In <code>swap(x, y)</code>, what is passed in and what (if anything) comes back? What must swap modify so the change survives?</p>
+      <details><summary>Answer</summary><div class="inner"><p>The two indices are passed by value; nothing needs to be returned — swap works by
+      exchanging the array entries the indices point at (a side effect), which is why the question says “swap the values of A[x] and A[y]”.</p></div></details></div>
+  </div>
+</section>
+
+<!-- ============ S5 ============ -->
+<section class="band" id="efficiency" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§5</span><h2>Efficiency, in plain English</h2></div>
+    <p>Two algorithms can give the same answer; the exam asks which is <em>better</em> and why.
+    “Better” usually means: fewer passes over the data (time), or less extra memory (space).</p>
+    <div class="grid2">
+      <div class="card"><span class="cap">Picture A</span><h4 style="margin-top:8px">Search inside a loop</h4>
+        <p class="small">For each of N students, scan all N seats → about N×N actions.
+        As N grows, the time explodes. (This is FC1 in <a href="papers-pseudocode.html#pd-2020-02">PD-2020-02</a>.)</p></div>
+      <div class="card"><span class="cap">Picture B</span><h4 style="margin-top:8px">One pass with a helper</h4>
+        <p class="small">Mark seen values once, then one scan → about 2×N actions.
+        Same answer, far less work when N is large.</p></div>
+    </div>
+    <div class="callout idea"><span class="cap">Exam phrasing</span>
+      “Which algorithm is more efficient when N is very large? Explain.” Answer in two moves:
+      (1) count passes for each; (2) name the winner + the growth reason. Never say “because it is shorter code”.</div>
+    <div class="quiz"><h5>Check</h5><p>ALG1 scans all N values counting 1s; ALG2 stops early once half are found. For a list of a million 1s at the front, which finishes first and why?</p>
+      <details><summary>Answer</summary><div class="inner"><p>ALG2: its condition (B &lt; N/2) fails after 500,000 values, so it exits early — best case wins here. (Worst case it still scans everything.) See <a href="papers-pseudocode.html#pb-2022-03">PB-2022-03</a>.</p></div></details></div>
+  </div>
+</section>
+
+<!-- ============ S6 ============ -->
+<section class="band soft" id="testing" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§6</span><h2>Testing, validation and debugging</h2></div>
+    <svg viewBox="0 0 720 150" style="width:100%;max-width:720px;margin:18px 0" role="img" aria-label="Validation loop diagram">
+      <g font-family="Inter,sans-serif" font-size="13" stroke="#0c0a09" fill="#fff" stroke-width="1.5">
+        <rect x="20" y="55" width="120" height="40" rx="8"/><text x="80" y="79" text-anchor="middle" stroke="none">READ sc</text>
+        <path d="M250 75 L330 40 L410 75 L330 110 Z"/><text x="330" y="72" text-anchor="middle" stroke="none">sc &lt;= 0 OR</text><text x="330" y="88" text-anchor="middle" stroke="none">sc &gt;= 100 ?</text>
+        <rect x="520" y="55" width="150" height="40" rx="8"/><text x="595" y="79" text-anchor="middle" stroke="none">accept sc</text>
+      </g>
+      <g stroke="#0c0a09" stroke-width="1.5" fill="none">
+        <path d="M140 75 H246 m-6 -4 6 4 -6 4"/>
+        <path d="M330 40 V14 H80 V53 m-4 -6 4 6 4 -6"/><text x="180" y="10" fill="#0c0a09" stroke="none">yes → re-input</text>
+        <path d="M410 75 H516 m-6 -4 6 4 -6 4"/><text x="440" y="68" fill="#0c0a09" stroke="none">no</text></g>
+    </svg>
+    <p>The <strong>validation loop</strong> keeps asking until the data is acceptable. The condition inside the loop
+    is the <em>negation</em> of the valid range: valid is <code>0 &lt; sc &lt; 100</code>, so the loop runs while
+    <code>sc &lt;= 0 or sc &gt;= 100</code>.</p>
+    <div class="compare">
+      <div class="col"><span class="lang">Pseudocode</span><pre>INPUT sc
+WHILE sc &lt;= 0 OR sc &gt;= 100 DO
+  INPUT sc
+ENDWHILE</pre></div>
+      <div class="col py"><span class="lang">Python</span><pre>sc = int(input())
+while sc &lt;= 0 or sc &gt;= 100:
+    sc = int(input())</pre></div>
+    </div>
+    <div class="callout trap"><span class="cap">Common trap</span>
+      Writing <code>while sc &lt;= 0 AND sc &gt;= 100</code> — impossible condition, infinite loop.
+      Negating <code>0 &lt; sc &lt; 100</code> flips <code>&lt;</code> to <code>&gt;=</code> AND flips <code>and</code> to <code>or</code>.</div>
+    <p>Debugging vocabulary the exam expects: <strong>syntax error</strong> (grammar, program won’t run),
+    <strong>logical error</strong> (runs, wrong answer), <strong>run-time error</strong> (crashes mid-run, e.g. pop on empty stack).
+    Test data should include <em>normal, boundary and abnormal</em> cases.</p>
+    <div class="quiz"><h5>Check</h5><p>A segment reads 5 scores into A[1..5]. Which single test value best exposes a loop bound error (<code>i &lt; N</code> instead of <code>i &lt;= N</code>)?</p>
+      <details><summary>Answer</summary><div class="inner"><p>The boundary case: make the <em>last</em> element different (e.g. all 1s except A[5]=9) — a missed last element changes the output, a normal middle value would not.</p></div></details></div>
+  </div>
+</section>
+
+<!-- ============ S7 ============ -->
+<section class="band" id="languages" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§7</span><h2>Programming languages: what the exam compares</h2></div>
+    <div class="grid2">
+      <div class="card"><span class="cap">Compiler vs interpreter</span>
+        <p class="small"><strong>Compiler</strong>: translates the whole program first → fast to run, one big translation step.
+        <strong>Interpreter</strong>: translates and runs line by line → easier to debug, slower to run.
+        “Choose and justify” questions love this pair.</p></div>
+      <div class="card"><span class="cap">Low-level vs high-level</span>
+        <p class="small">Low-level (machine / assembly): close to hardware, faster &amp; smaller, harder to write.
+        High-level (Python, Pascal): readable, portable, slower to translate.</p></div>
+      <div class="card"><span class="cap">Procedural vs object-oriented</span>
+        <p class="small">Procedural: steps &amp; subprograms (legacy pseudocode style). OO: objects bundling data + methods,
+        reuse via classes (Python is OO — that’s one reason it replaced Pascal in exams).</p></div>
+      <div class="card"><span class="cap">Libraries &amp; open source</span>
+        <p class="small">Libraries = reusable code you don’t rewrite. Open source = inspectable, improvable, community-shared;
+        drawbacks: no official support, quality varies.</p></div>
+    </div>
+    <div class="callout tip"><span class="cap">Exam tip</span>
+      These “language concepts” questions are 1–2 marks each and appear in P2D/2C almost every year.
+      Learn them as short paired sentences (advantage ↔ drawback), not essays.</div>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+
+<div class="wrap pathnav">
+  <span></span>
+  <div class="dots"><a href="index.html" class="on" title="Home"></a><a href="concepts.html" class="on" title="Concepts"></a><a href="flowcharts.html" title="Flowcharts"></a><a href="trace-tables.html" title="Trace tables"></a><a href="pseudocode.html" title="Pseudocode"></a><a href="python.html" title="Python"></a><a href="data-structures.html" title="Data structures"></a><a href="algorithms.html" title="Algorithms"></a><a href="past-papers.html" title="Past papers"></a></div>
+  <a class="pill ghost" href="flowcharts.html">Next: Flowcharts →</a>
+</div>
+
+<footer class="site"><div class="cols">
+<div><h5>About</h5><p>HKDSE ICT programming revision for 2027 candidates (Python chosen as the exam language). Covers compulsory Module D and elective Paper 2C.</p></div>
+<div><h5>Learn</h5><a href="concepts.html">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html">Python</a></div>
+<div><h5>Go deeper</h5><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past-paper hub</a></div>
+<div><h5>Sources</h5><p class="small">2021 ICT C&amp;A Guide (EDB); HKEAA Assessment Frameworks 2026–2029; dse247.com past papers 2012–2023; HKEAA Samples of Candidates' Performance 2025 &amp; 2026.</p></div>
+<div><h5>Note</h5><p class="small">DSE questions © HKEAA, reproduced for classroom study. Model answers and teaching notes are our own.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

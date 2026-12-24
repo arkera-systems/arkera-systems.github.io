@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data structures — HKDSE ICT Programming — HKDSE ICT Programming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@300;400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topnav"><div class="bar">
+<a class="brand" href="index.html"><span class="dot"></span>ICT · Programming</a>
+<nav class="navlinks">
+<a href="concepts.html">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html">Python</a><a href="data-structures.html" class="on">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past papers</a>
+</nav>
+<div class="nav-cta"><a class="pill" href="papers-python.html">Practise</a></div>
+<button class="burger" aria-label="Menu">Menu</button>
+</div></header>
+<div class="wrap crumbs"><a href="index.html">Home</a> › <span>Data structures</span></div>
+
+<section class="hero" style="padding:44px 0 36px">
+  <div class="orb orb-sky" style="width:340px;height:340px;top:-120px;left:-80px"></div>
+  <div class="wrap">
+    <span class="cap">Harder concepts</span>
+    <h1>Data structures: boxes with rules.</h1>
+    <p class="lede sub">Arrays, grids, stacks and queues are the four containers the DSE programming papers love. Learn the rules of each box and every "hard" question becomes a short trace.</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+<section class="band" id="arrays" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§1</span><h2>One-dimensional arrays</h2></div>
+    <p class="muted" style="max-width:70ch">An array is a row of labelled boxes. The label is the <b>index</b>.
+    Two exam realities: legacy pseudocode boxes are numbered <b>from 1</b>; Python and new-syllabus code boxes
+    are numbered <b>from 0</b>. The question always tells you which — circle it before you trace.</p>
+    <svg viewBox="0 0 720 150" class="diagram" role="img" aria-label="1-based and 0-based array diagram">
+      <text x="10" y="24" class="dlabel">legacy pseudocode (1-based)</text>
+      <rect x="10" y="34" width="86" height="44" class="dbox"/>
+      <text x="53" y="61" class="dcell">Beef</text>
+      <text x="53" y="96" class="didx">i=1</text><rect x="96" y="34" width="86" height="44" class="dbox"/>
+      <text x="139" y="61" class="dcell">Onion</text>
+      <text x="139" y="96" class="didx">i=2</text><rect x="182" y="34" width="86" height="44" class="dbox"/>
+      <text x="225" y="61" class="dcell">Bread</text>
+      <text x="225" y="96" class="didx">i=3</text><rect x="268" y="34" width="86" height="44" class="dbox"/>
+      <text x="311" y="61" class="dcell">Bread</text>
+      <text x="311" y="96" class="didx">i=4</text>
+      <text x="10" y="130" class="dlabel" style="fill:#a8a29e">Python / new syllabus (0-based)</text>
+      <rect x="10" y="140" width="86" height="0" class="dbox"/><rect x="96" y="140" width="86" height="0" class="dbox"/><rect x="182" y="140" width="86" height="0" class="dbox"/><rect x="268" y="140" width="86" height="0" class="dbox"/>
+    </svg>
+    <div class="grid" style="margin-top:8px">
+      <div class="card"><h3>Reading &amp; writing</h3>
+        <pre><code># Python, 0-based
+A = ["Beef","Onion","Bread","Bread"]
+A[0]        # "Beef"
+A[3] = "Tomato"
+len(A)      # 4</code></pre></div>
+      <div class="card"><h3>Index algebra</h3>
+        <p class="small">Booth-number style questions (DSE 2023 Q2) hide a formula inside the index:
+        <code>F[i,j] = 5*(i-1) + j</code>. Substitute, don't guess. Serpentine rows flip the column term.</p></div>
+      <div class="card"><h3>Counting pattern</h3>
+        <pre><code>freq = [0]*10
+for vote in votes:
+    freq[vote] += 1
+# freq[k] = how many times k appeared</code></pre>
+        <p class="small muted">The single most reused new-syllabus pattern — <a href="papers-python.html#ns-2026-04a">NS-2026-04a</a>.</p></div>
+      <div class="card"><h3>Reversal &amp; rotation</h3>
+        <pre><code># reverse into B
+for i in range(N):
+    B[N-1-i] = A[i]
+# left-rotate with a temp
+ch = A[0]
+for i in range(N-1):
+    B[i] = A[i+1]
+B[N-1] = ch</code></pre>
+        <p class="small muted">From <a href="papers-python.html#ns-2025-06a">NS-2025-06a</a> &amp; <a href="papers-python.html#ns-2025-06b">NS-2025-06b</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="two-d" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§2</span><h2>Two-dimensional arrays</h2>
+      <p class="muted">A grid: <code>A[row, col]</code>. Seating plans, game boards, floor plans and maps all use them.</p></div>
+    <svg viewBox="0 0 460 220" class="diagram" role="img" aria-label="2D array grid example">
+      <text x="20" y="30" class="didx">j=1</text><text x="92" y="30" class="didx">j=2</text><text x="164" y="30" class="didx">j=3</text><text x="236" y="30" class="didx">j=4</text><text x="308" y="30" class="didx">j=5</text>
+      <text x="30" y="62" class="didx">i=1</text><rect x="50" y="44" width="72" height="32" class="dbox"/>
+            <text x="86" y="65" class="dcell">1</text><rect x="122" y="44" width="72" height="32" class="dbox"/>
+            <text x="158" y="65" class="dcell">2</text><rect x="194" y="44" width="72" height="32" class="dbox"/>
+            <text x="230" y="65" class="dcell">3</text><rect x="266" y="44" width="72" height="32" class="dbox"/>
+            <text x="302" y="65" class="dcell">4</text><rect x="338" y="44" width="72" height="32" class="dbox"/>
+            <text x="374" y="65" class="dcell">5</text><text x="30" y="98" class="didx">i=2</text><rect x="50" y="80" width="72" height="32" class="dbox"/>
+            <text x="86" y="101" class="dcell">10</text><rect x="122" y="80" width="72" height="32" class="dbox"/>
+            <text x="158" y="101" class="dcell">9</text><rect x="194" y="80" width="72" height="32" class="dbox"/>
+            <text x="230" y="101" class="dcell">8</text><rect x="266" y="80" width="72" height="32" class="dbox"/>
+            <text x="302" y="101" class="dcell">7</text><rect x="338" y="80" width="72" height="32" class="dbox"/>
+            <text x="374" y="101" class="dcell">6</text><text x="30" y="134" class="didx">i=3</text><rect x="50" y="116" width="72" height="32" class="dbox"/>
+            <text x="86" y="137" class="dcell">11</text><rect x="122" y="116" width="72" height="32" class="dbox"/>
+            <text x="158" y="137" class="dcell">12</text><rect x="194" y="116" width="72" height="32" class="dbox"/>
+            <text x="230" y="137" class="dcell">13</text><rect x="266" y="116" width="72" height="32" class="dbox"/>
+            <text x="302" y="137" class="dcell">14</text><rect x="338" y="116" width="72" height="32" class="dbox"/>
+            <text x="374" y="137" class="dcell">15</text>
+      <text x="50" y="170" class="dlabel">row 2 runs right-to-left (serpentine)</text>
+    </svg>
+    <div class="callout idea"><span class="cap">DSE 2023 Q2 flavour</span>
+      The floor-plan question stores booth numbers as <code>5*(i-1)+j</code>; the serpentine variant flips odd/even rows.
+      Draw the grid and fill 3 cells by hand first — the formula then writes itself.</div>
+  </div>
+</section>
+
+<section class="band" id="stacks" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§3</span><h2>Stacks — last in, first out</h2></div>
+    <svg viewBox="0 0 420 210" class="diagram" role="img" aria-label="stack diagram">
+      <rect x="120" y="150" width="180" height="38" class="dbox"/>
+      <text x="210" y="174" class="dcell">Bread</text><rect x="120" y="112" width="180" height="38" class="dbox"/>
+      <text x="210" y="136" class="dcell">Beef</text><rect x="120" y="74" width="180" height="38" class="dbox"/>
+      <text x="210" y="98" class="dcell">Onion</text>
+      <text x="330" y="135" class="dlabel">push / pop here (the TOP)</text>
+      <text x="330" y="190" class="dlabel" style="fill:#a8a29e">bottom — untouched</text>
+    </svg>
+    <div class="grid">
+      <div class="card"><h3>Operations</h3>
+        <pre><code>push(S, x)   # put on top
+pop(S)       # take from top
+# stack S = [Bread, Beef, Onion]
+# pop() returns Onion</code></pre>
+        <p class="small muted">Legacy 2D used subprograms <code>push(S,K)</code>, <code>pop(S)</code>,
+        <code>clear(S)</code>, <code>isEmpty(S)</code> — <a href="papers-pseudocode.html#pd-2022-02">PD-2022-02</a>.</p></div>
+      <div class="card"><h3>Why stacks appear</h3>
+        <p class="small">Undo systems, expression evaluation (postfix), bracket matching, and "reverse the order"
+        tricks: pushing everything then popping gives reversed order. The 2023 burger <code>cook()</code> used push+flip
+        to reorder a queue.</p></div>
+      <div class="card"><h3>Flip vs pop</h3>
+        <p class="small"><code>flip(S)</code> reverses the whole stack (DSE 2023 Q1). Trace it as: copy to a new list
+        backwards. Combined with push it builds "insert at bottom" behaviour.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="queues" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§4</span><h2>Queues — first in, first out</h2></div>
+    <svg viewBox="0 0 560 120" class="diagram" role="img" aria-label="queue diagram">
+      <rect x="20" y="30" width="100" height="44" class="dbox"/>
+      <text x="70" y="57" class="dcell">Beef</text><rect x="120" y="30" width="100" height="44" class="dbox"/>
+      <text x="170" y="57" class="dcell">Onion</text><rect x="220" y="30" width="100" height="44" class="dbox"/>
+      <text x="270" y="57" class="dcell">Bread</text>
+      <text x="20" y="100" class="dlabel">deq / pop from FRONT (head H)</text>
+      <text x="270" y="100" class="dlabel">enq / push to TAIL</text>
+    </svg>
+    <div class="grid">
+      <div class="card"><h3>Simple array queue</h3>
+        <p class="small">Store items in <code>A[H..T]</code>; deq removes A[H] and (in naive versions) shifts everything left —
+        slow! That inefficiency is exam gold: <a href="papers-pseudocode.html#pd-2020-03">PD-2020-03</a>.</p></div>
+      <div class="card"><h3 id="circular">Circular queue</h3>
+        <p class="small">Wrap the array ends with <code>remainder of ((pos+1)/N)</code> so H and T can move without shifting.
+        Count of items = <code>T - H + 1</code> if T≥H else <code>N - H + T</code>... careful: for the 2016 reservation
+        queue (start/next) the count is <code>next - start</code> or <code>n - start + next</code>.</p></div>
+      <div class="card"><h3>Queue vs stack</h3>
+        <table class="kwtable" style="margin-top:6px"><tr><th></th><th>Stack</th><th>Queue</th></tr>
+        <tr><td>Order</td><td>LIFO</td><td>FIFO</td></tr>
+        <tr><td>Both act on</td><td>top only</td><td>two ends</td></tr>
+        <tr><td>Real life</td><td>undo, plates</td><td>waiting list, print job</td></tr></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="choose" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§5</span><h2>Which structure, which question?</h2></div>
+    <table class="kwtable">
+      <tr><th>Question says…</th><th>Reach for</th><th>Example</th></tr>
+      <tr><td>"undo", "reverse", "evaluate expression", "top element"</td><td>stack</td><td>PD-2022-02</td></tr>
+      <tr><td>"waiting", "first come first served", "print queue"</td><td>queue</td><td>PD-2016-02, PD-2020-03</td></tr>
+      <tr><td>"grid", "seat", "board", "map"</td><td>2D array</td><td>PD-2023-02, PD-2016-04</td></tr>
+      <tr><td>"count occurrences", "votes", "frequency"</td><td>array as counter</td><td>NS-2026-04a</td></tr>
+      <tr><td>"sorted list", "find quickly"</td><td>binary search</td><td>PD-2023-02 isVeg</td></tr>
+    </table>
+  </div>
+</section>
+
+</div><div class="wrap pathnav">
+<a class="pill ghost" href="python.html">← Python</a>
+  <div class="dots"><a href="index.html" title="Home"></a><a href="concepts.html" title="Concepts"></a><a href="flowcharts.html" title="Flowcharts"></a><a href="trace-tables.html" title="Trace tables"></a><a href="pseudocode.html" title="Pseudocode"></a><a href="python.html" title="Python"></a><a href="data-structures.html" title="Data structures" class="on"></a><a href="algorithms.html" title="Algorithms"></a><a href="past-papers.html" title="Past papers"></a></div>
+<a class="pill" href="algorithms.html">Next: Algorithms →</a>
+</div>
+<footer class="site"><div class="cols">
+<div><h5>About</h5><p>HKDSE ICT programming revision for 2027 candidates (Python chosen as the exam language). Covers compulsory Module D and elective Paper 2C.</p></div>
+<div><h5>Learn</h5><a href="concepts.html">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html">Python</a></div>
+<div><h5>Go deeper</h5><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past-paper hub</a></div>
+<div><h5>Sources</h5><p class="small">2021 ICT C&amp;A Guide (EDB); HKEAA Assessment Frameworks 2026–2029; dse247.com past papers 2012–2023; HKEAA Samples of Candidates' Performance 2025 &amp; 2026.</p></div>
+<div><h5>Note</h5><p class="small">DSE questions © HKEAA, reproduced for classroom study. Model answers and teaching notes are our own.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

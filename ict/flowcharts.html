@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flowcharts — HKDSE ICT Programming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@300;400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topnav"><div class="bar">
+<a class="brand" href="index.html"><span class="dot"></span>ICT · Programming</a>
+<nav class="navlinks">
+<a href="concepts.html">Concepts</a><a href="flowcharts.html" class="on">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html">Python</a><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past papers</a>
+</nav>
+<div class="nav-cta"><a class="pill" href="papers-python.html">Practise</a></div>
+<button class="burger" aria-label="Menu">Menu</button>
+</div></header>
+<div class="wrap crumbs"><a href="index.html">Home</a> › <span>Flowcharts</span></div>
+
+<section class="hero" style="padding:44px 0 36px">
+  <div class="orb orb-mint" style="width:340px;height:340px;top:-120px;left:-80px"></div>
+  <div class="wrap">
+    <span class="cap">Review &amp; design tool</span>
+    <h1>Flowcharts: programs as pictures.</h1>
+    <p class="lede sub">Five symbols cover every flowchart the exam draws. Learn the shapes, then practise
+    following arrows like a computer.</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+<section class="band" id="symbols" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§1</span><h2>The five symbols</h2></div>
+    <div class="grid5">
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#0c0a09" stroke-width="1.5" fill="#fff">
+          <ellipse cx="60" cy="35" rx="42" ry="18"/></g>
+          <text x="60" y="40" text-anchor="middle" font-family="Inter" font-size="12">START / STOP</text></svg>
+        <span class="cap" style="display:block;margin-top:6px">Terminal</span>
+        <p class="small muted">Where the chart begins / ends. Always oval.</p></div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#0c0a09" stroke-width="1.5" fill="#fff">
+          <path d="M22 20 H98 L86 50 H10 Z"/></g>
+          <text x="60" y="40" text-anchor="middle" font-family="Inter" font-size="12">INPUT / OUTPUT</text></svg>
+        <span class="cap" style="display:block;margin-top:6px">Parallelogram</span>
+        <p class="small muted">Data enters or leaves the process.</p></div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#0c0a09" stroke-width="1.5" fill="#fff">
+          <rect x="18" y="16" width="84" height="38" rx="3"/></g>
+          <text x="60" y="40" text-anchor="middle" font-family="Inter" font-size="12">PROCESS</text></svg>
+        <span class="cap" style="display:block;margin-top:6px">Rectangle</span>
+        <p class="small muted">Any calculation or assignment.</p></div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#0c0a09" stroke-width="1.5" fill="#fff">
+          <path d="M60 8 L104 35 L60 62 L16 35 Z"/></g>
+          <text x="60" y="40" text-anchor="middle" font-family="Inter" font-size="12">TEST</text></svg>
+        <span class="cap" style="display:block;margin-top:6px">Diamond</span>
+        <p class="small muted">One question, two exits: yes / no.</p></div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#0c0a09" stroke-width="1.5" fill="none">
+          <path d="M20 35 H86 m-8 -5 8 5 -8 5"/></g>
+          <text x="60" y="60" text-anchor="middle" font-family="Inter" font-size="12">FLOW</text></svg>
+        <span class="cap" style="display:block;margin-top:6px">Arrow</span>
+        <p class="small muted">Direction of travel. One exit per arrow.</p></div>
+    </div>
+    <div class="callout idea"><span class="cap">Memory hook</span>
+      Oval = the edges of the story; parallelogram = data crossing the border; rectangle = doing;
+      diamond = deciding; arrow = time moving on.</div>
+  </div>
+</section>
+
+<section class="band soft" id="worked" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§2</span><h2>Three worked flowcharts</h2>
+      <p class="muted">Follow the arrows in order. Annotated boxes explain each move.</p></div>
+
+    <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:8px 0 4px" id="fc-max">A. Find the largest value</h3>
+    <svg viewBox="0 0 420 560" style="width:100%;max-width:420px;margin:10px 0" role="img" aria-label="Flowchart: find maximum in array">
+      <g stroke="#0c0a09" stroke-width="1.5" fill="#fff" font-family="Inter" font-size="13">
+        <ellipse cx="210" cy="26" rx="52" ry="18"/><text x="210" y="31" text-anchor="middle" stroke="none">START</text>
+        <path d="M150 84 H270 L258 116 H138 Z"/><text x="204" y="105" text-anchor="middle" stroke="none">read A[1..N]</text>
+        <rect x="150" y="156" width="120" height="32" rx="3"/><text x="210" y="177" text-anchor="middle" stroke="none">i ← 1, m ← 1</text>
+        <path d="M210 218 L292 254 L210 290 L128 254 Z"/><text x="210" y="259" text-anchor="middle" stroke="none">i &lt; N ?</text>
+        <rect x="250" y="330" width="140" height="32" rx="3"/><text x="320" y="351" text-anchor="middle" stroke="none">if A[i] &gt; A[m] then</text>
+        <rect x="272" y="392" width="96" height="32" rx="3"/><text x="320" y="413" text-anchor="middle" stroke="none">m ← i</text>
+        <rect x="120" y="330" width="96" height="32" rx="3"/><text x="168" y="351" text-anchor="middle" stroke="none">i ← i + 1</text>
+        <path d="M150 452 H270 L258 484 H138 Z"/><text x="204" y="473" text-anchor="middle" stroke="none">output m</text>
+        <ellipse cx="210" cy="528" rx="52" ry="18"/><text x="210" y="533" text-anchor="middle" stroke="none">STOP</text>
+      </g>
+      <g stroke="#0c0a09" stroke-width="1.5" fill="none">
+        <path d="M210 44 V82 m-4 -6 4 6 4 -6"/>
+        <path d="M204 116 V154 m-4 -6 4 6 4 -6"/>
+        <path d="M210 188 V216 m-4 -6 4 6 4 -6"/>
+        <path d="M262 272 L262 328 m-4 -6 4 6 4 -6"/><text x="268" y="300" stroke="none" font-size="12">yes</text>
+        <path d="M320 362 V390 m-4 -6 4 6 4 -6"/>
+        <path d="M320 424 V450 H168 V378 H164 m-4 -4 4 6 4 -4"/>
+        <path d="M168 330 V292 m-4 6 4 -6 4 6"/>
+        <path d="M158 272 L158 450 m-4 -6 4 6 4 -6"/><text x="140" y="300" stroke="none" font-size="12">no</text>
+        <path d="M204 484 V508 m-4 -6 4 6 4 -6"/></g>
+    </svg>
+    <details class="reveal"><summary>Annotated walkthrough</summary>
+      <div class="inner"><ol class="steps">
+        <li>Read the array (parallelogram — data crossing the border).</li>
+        <li>Set counters: <code>i</code> walks the array, <code>m</code> remembers the position of the current best.</li>
+        <li>Diamond: have we checked every element? When <code>i = N</code>, answer “no” → leave the loop.</li>
+        <li>Inside: compare <code>A[i]</code> with the current best <code>A[m]</code>; if bigger, update <code>m</code>.</li>
+        <li>Loop back to the diamond. Only after the loop: output <code>m</code> (an index, not a value!).</li>
+      </ol></div></details>
+
+    <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:28px 0 4px" id="fc-search">B. Linear search</h3>
+    <svg viewBox="0 0 420 430" style="width:100%;max-width:420px;margin:10px 0" role="img" aria-label="Flowchart: linear search">
+      <g stroke="#0c0a09" stroke-width="1.5" fill="#fff" font-family="Inter" font-size="13">
+        <ellipse cx="210" cy="26" rx="52" ry="18"/><text x="210" y="31" text-anchor="middle" stroke="none">START</text>
+        <rect x="140" y="80" width="140" height="32" rx="3"/><text x="210" y="101" text-anchor="middle" stroke="none">i ← 1, found ← FALSE</text>
+        <path d="M210 142 L292 178 L210 214 L128 178 Z"/><text x="210" y="175" text-anchor="middle" stroke="none">i &gt; N ?</text>
+        <path d="M210 254 L292 290 L210 326 L128 290 Z"/><text x="210" y="287" text-anchor="middle" stroke="none">A[i] = key ?</text>
+        <rect x="300" y="274" width="110" height="32" rx="3"/><text x="355" y="295" text-anchor="middle" stroke="none">found ← TRUE</text>
+        <rect x="120" y="252" width="80" height="32" rx="3"/><text x="160" y="273" text-anchor="middle" stroke="none">i ← i+1</text>
+        <path d="M150 366 H270 L258 398 H138 Z"/><text x="204" y="387" text-anchor="middle" stroke="none">output found</text>
+      </g>
+      <g stroke="#0c0a09" stroke-width="1.5" fill="none">
+        <path d="M210 44 V78 m-4 -6 4 6 4 -6"/>
+        <path d="M210 112 V140 m-4 -6 4 6 4 -6"/>
+        <path d="M210 214 V252 m-4 -6 4 6 4 -6"/><text x="216" y="238" stroke="none" font-size="12">no</text>
+        <path d="M272 290 H298 m-6 -4 6 4 -6 4"/><text x="276" y="282" stroke="none" font-size="12">yes</text>
+        <path d="M355 306 V340 H250 V380"/>
+        <path d="M150 290 L128 290 m0 0"/><path d="M160 252 V216 H206 m-4 -4 4 6 4 -4"/><text x="120" y="240" stroke="none" font-size="12">no</text>
+        <path d="M160 326 V340 H206"/>
+        <path d="M292 178 H355 V340"/>
+      </g>
+    </svg>
+    <div class="callout trap"><span class="cap">Common trap</span>
+      Two exits from a diamond, but the “yes” branch of the <em>found</em> test must also reach the output —
+      students often let the found-case fall straight back into the loop. Trace it once with a hit at position 1
+      and once with no hit; both paths must end at the same output box.</div>
+
+    <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:28px 0 4px" id="fc-swap">C. Swap with a temporary</h3>
+    <svg viewBox="0 0 560 150" style="width:100%;max-width:560px;margin:10px 0" role="img" aria-label="Flowchart: three-step swap">
+      <g stroke="#0c0a09" stroke-width="1.5" fill="#fff" font-family="Inter" font-size="13">
+        <rect x="10" y="50" width="150" height="36" rx="3"/><text x="85" y="73" text-anchor="middle" stroke="none">temp ← A[i]</text>
+        <rect x="205" y="50" width="150" height="36" rx="3"/><text x="280" y="73" text-anchor="middle" stroke="none">A[i] ← A[j]</text>
+        <rect x="400" y="50" width="150" height="36" rx="3"/><text x="475" y="73" text-anchor="middle" stroke="none">A[j] ← temp</text>
+      </g>
+      <g stroke="#0c0a09" stroke-width="1.5" fill="none">
+        <path d="M160 68 H198 m-6 -4 6 4 -6 4"/><path d="M355 68 H393 m-6 -4 6 4 -6 4"/></g>
+    </svg>
+    <p class="small">Why the third box exists: without <code>temp</code>, the second step destroys the value the third step needs.
+    In Python you can write <code>A[i], A[j] = A[j], A[i]</code> — but the exam still asks you to <em>explain</em> why a temp is needed in pseudocode. <a href="python.html#swap">Python swap →</a></p>
+
+    <div class="quiz"><h5>Practice (syllabus-style)</h5><p>PR-FLOW-01 on the practice set: the same “sum 1..N” flowchart. Output for N = 4? What formula does it compute in general?</p>
+      <details><summary>Answer</summary><div class="inner"><p>10; in general N(N+1)/2. Full card: <a href="papers-pseudocode.html#pr-flow-01">papers-pseudocode.html#pr-flow-01</a>.</p></div></details></div>
+  </div>
+</section>
+
+<section class="band" id="draw" style="padding:48px 0">
+  <div class="wrap" style="padding:0">
+    <div class="sec-head"><span class="cap">§3</span><h2>From flowchart to code (both directions)</h2></div>
+    <p>The exam tests both directions: read a chart and predict output; or write the missing flowchart boxes for a given algorithm.
+    The bridge is always the same trio of loops/decisions on <a href="pseudocode.html">pseudocode</a> and <a href="python.html">Python</a>.</p>
+    <div class="compare">
+      <div class="col"><span class="lang">Flowchart decision</span><pre>  /  i &lt;= N ?  \
+ yes ↓        ↓ no
+ [body]    [leave loop]</pre></div>
+      <div class="col py"><span class="lang">Pseudocode</span><pre>while i &lt;= N do
+    body
+    i &lt;- i + 1
+endwhile</pre></div>
+      <div class="col py"><span class="lang">Python</span><pre>while i &lt;= N:
+    body
+    i += 1</pre></div>
+    </div>
+    <div class="callout tip"><span class="cap">Exam tip</span>
+      When a flowchart has a blank box, look at its shape first: blank diamond → a condition
+      (compare + relational operator); blank rectangle → an assignment or update; blank parallelogram → INPUT/OUTPUT line.</div>
+  </div>
+</section>
+
+</div>
+<div class="wrap pathnav">
+  <a class="pill ghost" href="concepts.html">← Concepts</a>
+  <div class="dots"><a href="index.html" title="Home"></a><a href="concepts.html" title="Concepts"></a><a href="flowcharts.html" class="on" title="Flowcharts"></a><a href="trace-tables.html" title="Trace tables"></a><a href="pseudocode.html" title="Pseudocode"></a><a href="python.html" title="Python"></a><a href="data-structures.html" title="Data structures"></a><a href="algorithms.html" title="Algorithms"></a><a href="past-papers.html" title="Past papers"></a></div>
+  <a class="pill" href="trace-tables.html">Next: Trace tables →</a>
+</div>
+<footer class="site"><div class="cols">
+<div><h5>About</h5><p>HKDSE ICT programming revision for 2027 candidates (Python chosen as the exam language). Covers compulsory Module D and elective Paper 2C.</p></div>
+<div><h5>Learn</h5><a href="concepts.html">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html">Python</a></div>
+<div><h5>Go deeper</h5><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past-paper hub</a></div>
+<div><h5>Sources</h5><p class="small">2021 ICT C&amp;A Guide (EDB); HKEAA Assessment Frameworks 2026–2029; dse247.com past papers 2012–2023; HKEAA Samples of Candidates' Performance 2025 &amp; 2026.</p></div>
+<div><h5>Note</h5><p class="small">DSE questions © HKEAA, reproduced for classroom study. Model answers and teaching notes are our own.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

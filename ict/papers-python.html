@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Past papers: Python — HKDSE ICT Programming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@300;400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topnav"><div class="bar">
+<a class="brand" href="index.html"><span class="dot"></span>ICT · Programming</a>
+<nav class="navlinks">
+<a href="concepts.html">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html">Python</a><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html" class="on">Past papers</a>
+</nav>
+<div class="nav-cta"><a class="pill" href="papers-python.html">Practise</a></div>
+<button class="burger" aria-label="Menu">Menu</button>
+</div></header>
+<div class="wrap crumbs"><a href="index.html">Home</a> › <a href="past-papers.html">Past papers</a> › <span>Python questions</span></div>
+<section class="hero" style="padding:44px 0 36px">
+  <div class="orb orb-sky" style="width:340px;height:340px;top:-120px;right:-80px"></div>
+  <div class="wrap">
+    <span class="cap">Past papers · 2</span>
+    <h1>Python-era questions</h1>
+    <p class="lede">New-syllabus (2025–2026) questions presented in parallel Python / C++ / Pascal versions, plus our own translation practice. Sorted by topic, then difficulty.</p>
+  </div>
+</section>
+<div class="qfilter" role="group" aria-label="Filter by topic"><button class="fbtn on" data-f="all">All topics</button><button class="fbtn" data-f="control-structures">Control structures</button><button class="fbtn" data-f="trace-tables">Trace tables</button><button class="fbtn" data-f="data-structures">Arrays & data structures</button><button class="fbtn" data-f="stacks-queues">Stacks & queues</button><button class="fbtn" data-f="search-sort">Searching & sorting</button><button class="fbtn" data-f="functions">Functions & modularity</button><button class="fbtn" data-f="validation">Testing & validation</button><button class="fbtn" data-f="algorithm-design">Algorithm design & efficiency</button><button class="fbtn" data-f="strings">Strings</button></div>
+<section class="band" id="topic-data-structures" style="padding:40px 0 8px">
+<div class="wrap" style="padding:0"><div class="sec-head"><span class="cap">5 question(s)</span><h2>Arrays & data structures</h2></div></div></section>
+<div class="wrap" style="padding:0 24px 8px">
+<article class="qcard" id="ns-2026-04a" data-topic="data-structures" data-diff="1" data-year="2026">
+  <div class="qmeta">
+    <span class="badge">DSE 2026 P1B Q4(a)</span>
+    <span class="badge">Paper 1 Section B</span>
+    <span class="badge notation">Python / C++ / Pascal</span>
+    <span class="badge diff1">L1 · Foundation</span>
+    <span class="badge">2 marks</span>
+    <span class="badge">2026</span>
+  </div>
+  <div class="qtext">ch is an integer array with indexes 0 to 9 storing votes for 10 songs (0..9).
+Complete the segment that inputs and records 500 votes:
+[Python]  for j in range(0, 500):
+              vote = int(input())
+              ________</div>
+  <details class="qans"><summary>Model answer &amp; teaching notes</summary>
+    <div class="ansbody">
+      <div class="qtext ans">ch[vote] = ch[vote] + 1
+(i.e. ch[vote] += 1) - the counting/accumulating pattern: use the value read
+IN as the INDEX, and add 1 to what is already there.</div>
+      <p class="tnote"><b>Teaching note.</b> This is THE canonical &#x27;count occurrences with an array&#x27; pattern (frequency
+counting). Weaker students often write ch[j] += 1 - drill why the index must be
+the DATA (vote), not the loop counter (j).</p>
+      <p class="qlinks"><b>Related:</b> <a class="chip" href="data-structures.html#arrays">arrays.html#counting</a> <a class="chip" href="python.html#lists">python.html#lists</a> <a class="chip" href="python.html#counting">concepts.html#accumulate</a></p>
+    </div>
+  </details>
+</article>
+<article class="qcard" id="ns-2025-06a" data-topic="data-structures" data-diff="2" data-year="2025">
+  <div class="qmeta">
+    <span class="badge">DSE 2025 P1B Q6(a)</span>
+    <span class="badge">Paper 1 Section B</span>
+    <span class="badge notation">Python / C++ / Pascal</span>
+    <span class="badge diff2">L2 · Standard</span>
+    <span class="badge">2 marks</span>
+    <span class="badge">2025</span>
+  </div>
+  <div class="qtext">s1 and s2 are two arrays. The content of s1 is:
+    i    0    1    2    3    4
+   s1[i]  T    E    A    M    S   (example values: [T, E, A, M, S])
+What is the content of s2 after executing:
+[Python]  for i in range(0, 5):  s2[4-i] = s1[i]
+[Pascal]  for i := 0 to 4 do  s2[4-i] := s1[i];</div>
+  <details class="qans"><summary>Model answer &amp; teaching notes</summary>
+    <div class="ansbody">
+      <div class="qtext ans">s2 gets s1 reversed: s2[0]=s1[4], s2[1]=s1[3], ..., s2[4]=s1[0].
+If s1 = [T,E,A,M,S] then s2 = [S,M,A,E,T].
+Key: index 4-i mirrors the array (i=0 -&gt; position 4, i=4 -&gt; position 0).</div>
+      <p class="tnote"><b>Teaching note.</b> The reversal pattern s2[n-1-i] = s1[i] is the single most-reused new-syllabus loop.
+Draw it on a number line: as i goes up, the write position goes down.
+Python range(0,5) = 0,1,2,3,4 (stop exclusive!) - the #1 weaker-student error.</p>
+      <p class="qlinks"><b>Related:</b> <a class="chip" href="python.html#range">python.html#range</a> <a class="chip" href="pseudocode.html#for">pseudocode.html#for</a> <a class="chip" href="data-structures.html#arrays">arrays.html</a></p>
+    </div>
+  </details>
+</article>
+<article class="qcard" id="ns-2026-05a" data-topic="data-structures" data-diff="2" data-year="2026">
+  <div class="qmeta">
+    <span class="badge">DSE 2026 P1B Q5(a)</span>
+    <span class="badge">Paper 1 Section B</span>
+    <span class="badge notation">Python / C++ / Pascal</span>
+    <span class="badge diff2">L2 · Standard</span>
+    <span class="badge">2 marks</span>
+    <span class="badge">2026</span>
+  </div>
+  <div class="qtext">A is an integer array, indexes 0 to 7, A = [2,0,2,6,0,1,2,4] (example).
+Give the content of B after:
+[Python]  for i in range(0, 4):  B[i] = A[i] + A[i+1]</div>
+  <details class="qans"><summary>Model answer &amp; teaching notes</summary>
+    <div class="ansbody">
+      <div class="qtext ans">Adjacent-pair sums. B[i] = A[i] + A[i+1] for i = 0..3, so B gets 4 values:
+ i=0: B[0]=A[0]+A[1]=2+0=2
+ i=1: B[1]=A[1]+A[2]=0+2=2
+ i=2: B[2]=A[2]+A[3]=2+6=8
+ i=3: B[3]=A[3]+A[4]=6+0=6
+ B = [2, 2, 8, 6].
+Note the output array is HALF the length of A: the last element A[7] is never touched.</div>
+      <p class="tnote"><b>Teaching note.</b> The &#x27;read two neighbours&#x27; pattern (i and i+1) is used for adjacent sums,
+differences and merging. Emphasise the loop bound: to fill B[0..3] you read
+A[4], so range(0,4) with A[i+1] reaching index 4 is safe.</p>
+      <p class="qlinks"><b>Related:</b> <a class="chip" href="data-structures.html#arrays">arrays.html</a> <a class="chip" href="python.html#lists">python.html#lists</a> <a class="chip" href="pseudocode.html#arrays">pseudocode.html#arrays</a></p>
+    </div>
+  </details>
+</article>
+<article class="qcard" id="ns-2025-06b" data-topic="data-structures" data-diff="3" data-year="2025">
+  <div class="qmeta">
+    <span class="badge">DSE 2025 P1B Q6(b)</span>
+    <span class="badge">Paper 1 Section B</span>
+    <span class="badge notation">Python / C++ / Pascal</span>
+    <span class="badge diff3">L3 · Challenge</span>
+    <span class="badge">2 marks</span>
+    <span class="badge">2025</span>
+  </div>
+  <div class="qtext">What is the content of s2 after executing:
+[Python]  ch = s1[0]
+          for i in range(0, 4):  s2[i] = s1[i+1]
+          s2[4] = ch</div>
+  <details class="qans"><summary>Model answer &amp; teaching notes</summary>
+    <div class="ansbody">
+      <div class="qtext ans">This is a LEFT ROTATION: every element moves one place left, and the first
+element wraps around to the last position.
+s2[0]=s1[1], s2[1]=s1[2], s2[2]=s1[3], s2[3]=s1[4], s2[4]=s1[0].
+For s1=[T,E,A,M,S]: s2 = [E,A,M,S,T].</div>
+      <p class="tnote"><b>Teaching note.</b> Notice the temporary variable ch: you must save s1[0] BEFORE overwriting,
+otherwise the wrap-around value is lost. &#x27;Save, shift, restore&#x27; is a pattern
+worth memorising for string/array rotation questions.</p>
+      <p class="qlinks"><b>Related:</b> <a class="chip" href="data-structures.html#arrays">arrays.html</a> <a class="chip" href="python.html#lists">python.html#lists</a> <a class="chip" href="pseudocode.html#assignment">pseudocode.html#assignment</a></p>
+    </div>
+  </details>
+</article>
+<article class="qcard" id="ns-2026-05b" data-topic="data-structures" data-diff="4" data-year="2026">
+  <div class="qmeta">
+    <span class="badge">DSE 2026 P1B Q5(b)</span>
+    <span class="badge">Paper 1 Section B</span>
+    <span class="badge notation">Python / C++ / Pascal</span>
+    <span class="badge diff4">L4 · Expert</span>
+    <span class="badge">2 marks</span>
+    <span class="badge">2026</span>
+  </div>
+  <div class="qtext">Same A. Give the content of B after:
+[Python]  for i in range(0, 4):  B[i] = A[A[i] + A[i+1] - 1]</div>
+  <details class="qans"><summary>Model answer &amp; teaching notes</summary>
+    <div class="ansbody">
+      <div class="qtext ans">Chained indexing: first compute k = A[i] + A[i+1] - 1, then read A[k].
+For A = [2,0,2,6,0,1,2,4]:
+ i=0: k=A[0]+A[1]-1=1      -&gt; B[0]=A[1]=0
+ i=1: k=A[1]+A[2]-1=1      -&gt; B[1]=A[1]=0
+ i=2: k=A[2]+A[3]-1=7      -&gt; B[2]=A[7]=4
+ i=3: k=A[3]+A[4]-1=5      -&gt; B[3]=A[5]=1
+ B = [0,0,4,1].</div>
+      <p class="tnote"><b>Teaching note.</b> The &#x27;expert&#x27; question of the paper: evaluate the INNER expression fully before
+using it as an index. Teach students to compute the inner number on paper first,
+then look up - never try to do it in their head.</p>
+      <p class="qlinks"><b>Related:</b> <a class="chip" href="data-structures.html#arrays">arrays.html</a> <a class="chip" href="trace-tables.html">trace-tables.html</a> <a class="chip" href="python.html#lists">python.html#lists</a></p>
+    </div>
+  </details>
+</article>
+</div>
+<section class="band" id="topic-search-sort" style="padding:40px 0 8px">
+<div class="wrap" style="padding:0"><div class="sec-head"><span class="cap">1 question(s)</span><h2>Searching & sorting</h2></div></div></section>
+<div class="wrap" style="padding:0 24px 8px">
+<article class="qcard" id="pr-sort-01" data-topic="search-sort" data-diff="3" data-year="2026">
+  <div class="qmeta">
+    <span class="badge">Practice (syllabus-style, DSE-flavoured)</span>
+    <span class="badge">Self-made practice</span>
+    <span class="badge notation">Python</span>
+    <span class="badge diff3">L3 · Challenge</span>
+    <span class="badge">6 marks</span>
+    <span class="badge">2026</span>
+  </div>
+  <div class="qtext">Trace bubble sort (ascending) on A = [5, 3, 8, 3] showing each pass:
+for i in range(0, 3):
+    for j in range(0, 3 - i):
+        if A[j] &gt; A[j+1]:
+            A[j], A[j+1] = A[j+1], A[j]
+List A after pass 1 and after pass 2. Why does the inner range shrink (3 - i)?</div>
+  <details class="qans"><summary>Model answer &amp; teaching notes</summary>
+    <div class="ansbody">
+      <div class="qtext ans">Pass 1: [3,5,3,8] -&gt; compare pairs: (5,3) swap -&gt; [3,5,3,8]; (5,3) swap -&gt; [3,3,5,8]; (5,8) ok -&gt; [3,3,5,8].
+Pass 2: (3,3) ok; (3,5) ok; inner range 1 so stop -&gt; [3,3,5,8].
+The range shrinks because after pass i the last i elements are already the
+largest and correctly placed - no need to compare them again.</div>
+      <p class="tnote"><b>Teaching note.</b> Bubble sort is in the syllabus (with insertion &amp; selection; merge/quick noted
+as &#x27;faster&#x27;). Python&#x27;s swap trick A[j],A[j+1] = A[j+1],A[j] is worth teaching
+as-is. Pass tables build the trace-table habit.</p>
+      <p class="qlinks"><b>Related:</b> <a class="chip" href="algorithms.html#search">search-sort.html</a> <a class="chip" href="trace-tables.html">trace-tables.html</a> <a class="chip" href="python.html#control">python.html#loops</a></p>
+    </div>
+  </details>
+</article>
+</div>
+<section class="band" id="topic-functions" style="padding:40px 0 8px">
+<div class="wrap" style="padding:0"><div class="sec-head"><span class="cap">3 question(s)</span><h2>Functions & modularity</h2></div></div></section>
+<div class="wrap" style="padding:0 24px 8px">
+<article class="qcard" id="ns-2026-09c" data-topic="functions" data-diff="2" data-year="2026">
+  <div class="qmeta">
+    <span class="badge">DSE 2026 P1B Q9(c)</span>
+    <span class="badge">Paper 1 Section B</span>
+    <span class="badge notation">Python / C++ / Pascal</span>
+    <span class="badge diff2">L2 · Standard</span>
+    <span class="badge">3 marks</span>
+    <span class="badge">2026</span>
+  </div>
+  <div class="qtext">A program retrieves data from a QUIZ table into arrays SID (student id),
+SJ (subject) and TS (time spent). N records. SID[0]=2510, SJ[0]=&#x27;ICT&#x27;, TS[0]=20.
+Write a segment in Python, C++ or Pascal to display the average time spent on
+the subject &#x27;ICT&#x27;.</div>
+  <details class="qans"><summary>Model answer &amp; teaching notes</summary>
+    <div class="ansbody">
+      <div class="qtext ans">Python:
+   SUM = 0
+   NUM = 0
+   for i in range(0, N):
+       if SJ[i] == &#x27;ICT&#x27;:
+           SUM = SUM + TS[i]
+           NUM = NUM + 1
+   AVG = SUM / NUM
+   print(AVG)
+Conditional accumulation: add to SUM and NUM only when the condition holds;
+divide AFTER the loop.</div>
+      <p class="tnote"><b>Teaching note.</b> &#x27;Sum-then-divide outside the loop&#x27; is a mark-scheme favourite. Dividing inside
+the loop is the classic error - show why (it averages only partial data /
+divides by zero).</p>
+      <p class="qlinks"><b>Related:</b> <a class="chip" href="python.html#counting">concepts.html#accumulate</a> <a class="chip" href="python.html#control">python.html#loops</a> <a class="chip" href="pseudocode.html#while">pseudocode.html#while</a></p>
+    </div>
+  </details>
+</article>
+<article class="qcard" id="pr-trans-01" data-topic="functions" data-diff="2" data-year="2026">
+  <div class="qmeta">
+    <span class="badge">Practice (syllabus-style, DSE-flavoured)</span>
+    <span class="badge">Self-made practice</span>
+    <span class="badge notation">Python</span>
+    <span class="badge diff2">L2 · Standard</span>
+    <span class="badge">6 marks</span>
+    <span class="badge">2026</span>
+  </div>
+  <div class="qtext">Translate this pseudocode to Python:
+   FUNCTION grade(m)
+       IF m &gt;= 80 THEN RETURN &#x27;A&#x27;
+       ELSE IF m &gt;= 60 THEN RETURN &#x27;B&#x27;
+       ELSE IF m &gt;= 50 THEN RETURN &#x27;C&#x27;
+       ELSE RETURN &#x27;F&#x27;</div>
+  <details class="qans"><summary>Model answer &amp; teaching notes</summary>
+    <div class="ansbody">
+      <div class="qtext ans">def grade(m):
+    if m &gt;= 80:
+        return &#x27;A&#x27;
+    elif m &gt;= 60:
+        return &#x27;B&#x27;
+    elif m &gt;= 50:
+        return &#x27;C&#x27;
+    else:
+        return &#x27;F&#x27;</div>
+      <p class="tnote"><b>Teaching note.</b> Translation drills build the pseudocode&lt;-&gt;Python bridge the exam demands
+(new-syllabus papers show Python/C++/Pascal versions side by side).
+Note: indent = block; elif = ELSE IF; return ends the function.</p>
+      <p class="qlinks"><b>Related:</b> <a class="chip" href="python.html#if">python.html#if</a> <a class="chip" href="pseudocode.html#if">pseudocode.html#if</a> <a class="chip" href="python.html#functions">python.html#functions</a></p>
+    </div>
+  </details>
+</article>
+<article class="qcard" id="ns-2025-06d" data-topic="functions" data-diff="3" data-year="2025">
+  <div class="qmeta">
+    <span class="badge">DSE 2025 P1B Q6(c)</span>
+    <span class="badge">Paper 1 Section B</span>
+    <span class="badge notation">Python / C++ / Pascal</span>
+    <span class="badge diff3">L3 · Challenge</span>
+    <span class="badge">5 marks</span>
+    <span class="badge">2025</span>
+  </div>
+  <div class="qtext">JS is an array of the five judges&#x27; scores, indexes 1 to 5.
+Smax stores the index of the highest score; Smin the index of the lowest; FS stores
+the final score (highest + lowest dropped, average of the rest).
+(i) Write a program segment in Python, C++ or Pascal to compute Smax, Smin and FS.</div>
+  <details class="qans"><summary>Model answer &amp; teaching notes</summary>
+    <div class="ansbody">
+      <div class="qtext ans">Python model answer:
+   Smax = 1
+   Smin = 1
+   for i in range(2, 6):
+       if JS[i] &gt; JS[Smax]:  Smax = i
+       if JS[i] &lt; JS[Smin]:  Smin = i
+   FS = (JS[1]+JS[2]+JS[3]+JS[4]+JS[5] - JS[Smax] - JS[Smin]) / 3
+(Any correct language version accepted; the loop + two comparisons is the core.)</div>
+      <p class="tnote"><b>Teaching note.</b> Harder concept, taught gently: store the INDEX not the value, so you can remove
+that score later. FS needs the total minus the two extreme scores divided by 3.
+Remind students: integer division vs float division matters (use / in Python).</p>
+      <p class="qlinks"><b>Related:</b> <a class="chip" href="concepts.html#modularity">functions.html</a> <a class="chip" href="data-structures.html#arrays">arrays.html</a> <a class="chip" href="python.html#control">python.html#loops</a> <a class="chip" href="pseudocode.html#for">pseudocode.html#for</a></p>
+    </div>
+  </details>
+</article>
+</div>
+<section class="band" id="topic-validation" style="padding:40px 0 8px">
+<div class="wrap" style="padding:0"><div class="sec-head"><span class="cap">1 question(s)</span><h2>Testing & validation</h2></div></div></section>
+<div class="wrap" style="padding:0 24px 8px">
+<article class="qcard" id="ns-2025-06e" data-topic="validation" data-diff="2" data-year="2025">
+  <div class="qmeta">
+    <span class="badge">DSE 2025 P1B Q6(c)(ii)</span>
+    <span class="badge">Paper 1 Section B</span>
+    <span class="badge notation">Python / C++ / Pascal</span>
+    <span class="badge diff2">L2 · Standard</span>
+    <span class="badge">2 marks</span>
+    <span class="badge">2025</span>
+  </div>
+  <div class="qtext">Complete the program segment to ensure the scores (sc) entered by the judges
+are valid, i.e. 0 &lt; sc &lt; 100.
+[Python]  sc = int(input())
+          while (________):
+              ________</div>
+  <details class="qans"><summary>Model answer &amp; teaching notes</summary>
+    <div class="ansbody">
+      <div class="qtext ans">Python:
+   while sc &lt;= 0 or sc &gt;= 100:
+       sc = int(input())
+The loop re-asks until the value is valid. The condition is the NEGATION of the
+valid range (De Morgan: not(0 &lt; sc &lt; 100) = sc &lt;= 0 or sc &gt;= 100).</div>
+      <p class="tnote"><b>Teaching note.</b> Validation is a guaranteed topic. Teach the pattern: &#x27;loop WHILE the input is
+bad, re-input INSIDE the loop&#x27;. The OR (not AND) in the negation is the classic
+trap - show a truth table for it.</p>
+      <p class="qlinks"><b>Related:</b> <a class="chip" href="concepts.html#testing">testing.html#validation</a> <a class="chip" href="python.html#while">python.html#while</a> <a class="chip" href="pseudocode.html#while">pseudocode.html#while</a></p>
+    </div>
+  </details>
+</article>
+</div>
+<section class="band" id="topic-algorithm-design" style="padding:40px 0 8px">
+<div class="wrap" style="padding:0"><div class="sec-head"><span class="cap">1 question(s)</span><h2>Algorithm design & efficiency</h2></div></div></section>
+<div class="wrap" style="padding:0 24px 8px">
+<article class="qcard" id="ns-2026-04b" data-topic="algorithm-design" data-diff="2" data-year="2026">
+  <div class="qmeta">
+    <span class="badge">DSE 2026 P1B Q4(b)</span>
+    <span class="badge">Paper 1 Section B</span>
+    <span class="badge notation">Python / C++ / Pascal</span>
+    <span class="badge diff2">L2 · Standard</span>
+    <span class="badge">3 marks</span>
+    <span class="badge">2026</span>
+  </div>
+  <div class="qtext">Using ch (votes per song) from (a), write a segment in Python, C++ or Pascal
+to find the song number with the highest number of votes and store it in m.</div>
+  <details class="qans"><summary>Model answer &amp; teaching notes</summary>
+    <div class="ansbody">
+      <div class="qtext ans">Python:
+   m = 0
+   for i in range(1, 10):
+       if ch[i] &gt; ch[m]:
+           m = i
+Initialise m with the first index, then compare against ch[m] (the current
+best). Store the INDEX i, not the value ch[i].</div>
+      <p class="tnote"><b>Teaching note.</b> &#x27;Max-finding with a winner index&#x27; appears every year in every notation.
+Contrast with NS-2025-06c (same pattern, neutral pseudocode) so students see
+the notation is a skin over the same idea.</p>
+      <p class="qlinks"><b>Related:</b> <a class="chip" href="algorithms.html#patterns">algorithm-patterns.html</a> <a class="chip" href="pseudocode.html#for">pseudocode.html#for</a> <a class="chip" href="python.html#control">python.html#loops</a></p>
+    </div>
+  </details>
+</article>
+</div>
+<div class="wrap pathnav">
+  <a class="pill ghost" href="papers-pseudocode.html">← Pseudocode questions</a>
+  <div class="dots"><a href="index.html" title="Home"></a><a href="concepts.html" title="Concepts"></a><a href="flowcharts.html" title="Flowcharts"></a><a href="trace-tables.html" title="Trace tables"></a><a href="pseudocode.html" title="Pseudocode"></a><a href="python.html" title="Python"></a><a href="data-structures.html" title="Data structures"></a><a href="algorithms.html" title="Algorithms"></a><a href="past-papers.html" title="Past papers" class="on"></a></div>
+  <a class="pill" href="past-papers.html">Past-paper hub →</a>
+</div>
+<footer class="site"><div class="cols">
+<div><h5>About</h5><p>HKDSE ICT programming revision for 2027 candidates (Python chosen as the exam language). Covers compulsory Module D and elective Paper 2C.</p></div>
+<div><h5>Learn</h5><a href="concepts.html">Concepts</a><a href="flowcharts.html">Flowcharts</a><a href="trace-tables.html">Trace tables</a><a href="pseudocode.html">Pseudocode</a><a href="python.html">Python</a></div>
+<div><h5>Go deeper</h5><a href="data-structures.html">Data structures</a><a href="algorithms.html">Algorithms</a><a href="past-papers.html">Past-paper hub</a></div>
+<div><h5>Sources</h5><p class="small">2021 ICT C&amp;A Guide (EDB); HKEAA Assessment Frameworks 2026–2029; dse247.com past papers 2012–2023; HKEAA Samples of Candidates' Performance 2025 &amp; 2026.</p></div>
+<div><h5>Note</h5><p class="small">DSE questions © HKEAA, reproduced for classroom study. Model answers and teaching notes are our own. Practice items are our own, DSE-style.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
