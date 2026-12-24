@@ -78,75 +78,51 @@
       <p class="muted">Follow the arrows in order. Annotated boxes explain each move.</p></div>
 
     <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:8px 0 4px" id="fc-max">A. Find the largest value</h3>
-    <svg viewBox="0 0 420 560" style="width:100%;max-width:420px;margin:10px 0" role="img" aria-label="Flowchart: find maximum in array">
-      <g stroke="#0c0a09" stroke-width="1.5" fill="#fff" font-family="Inter" font-size="13">
-        <ellipse cx="210" cy="26" rx="52" ry="18"/><text x="210" y="31" text-anchor="middle" stroke="none">START</text>
-        <path d="M150 84 H270 L258 116 H138 Z"/><text x="204" y="105" text-anchor="middle" stroke="none">read A[1..N]</text>
-        <rect x="150" y="156" width="120" height="32" rx="3"/><text x="210" y="177" text-anchor="middle" stroke="none">i ← 1, m ← 1</text>
-        <path d="M210 218 L292 254 L210 290 L128 254 Z"/><text x="210" y="259" text-anchor="middle" stroke="none">i &lt; N ?</text>
-        <rect x="250" y="330" width="140" height="32" rx="3"/><text x="320" y="351" text-anchor="middle" stroke="none">if A[i] &gt; A[m] then</text>
-        <rect x="272" y="392" width="96" height="32" rx="3"/><text x="320" y="413" text-anchor="middle" stroke="none">m ← i</text>
-        <rect x="120" y="330" width="96" height="32" rx="3"/><text x="168" y="351" text-anchor="middle" stroke="none">i ← i + 1</text>
-        <path d="M150 452 H270 L258 484 H138 Z"/><text x="204" y="473" text-anchor="middle" stroke="none">output m</text>
-        <ellipse cx="210" cy="528" rx="52" ry="18"/><text x="210" y="533" text-anchor="middle" stroke="none">STOP</text>
-      </g>
-      <g stroke="#0c0a09" stroke-width="1.5" fill="none">
-        <path d="M210 44 V82 m-4 -6 4 6 4 -6"/>
-        <path d="M204 116 V154 m-4 -6 4 6 4 -6"/>
-        <path d="M210 188 V216 m-4 -6 4 6 4 -6"/>
-        <path d="M262 272 L262 328 m-4 -6 4 6 4 -6"/><text x="268" y="300" stroke="none" font-size="12">yes</text>
-        <path d="M320 362 V390 m-4 -6 4 6 4 -6"/>
-        <path d="M320 424 V450 H168 V378 H164 m-4 -4 4 6 4 -4"/>
-        <path d="M168 330 V292 m-4 6 4 -6 4 6"/>
-        <path d="M158 272 L158 450 m-4 -6 4 6 4 -6"/><text x="140" y="300" stroke="none" font-size="12">no</text>
-        <path d="M204 484 V508 m-4 -6 4 6 4 -6"/></g>
-    </svg>
+    <pre class="mermaid" role="img" aria-label="Flowchart: find maximum in array">
+flowchart TD
+  S([START]) --> R[/"read A[1..N]"/]
+  R --> I["i ← 1, m ← 1"]
+  I --> C{"i ≤ N ?"}
+  C -->|no| O[/"output m"/]
+  C -->|yes| T{"A[i] &gt; A[m] ?"}
+  T -->|yes| M["m ← i"]
+  T -->|no| P["i ← i + 1"]
+  M --> P
+  P --> C
+  O --> E([STOP])
+</pre>
     <details class="reveal"><summary>Annotated walkthrough</summary>
       <div class="inner"><ol class="steps">
         <li>Read the array (parallelogram — data crossing the border).</li>
         <li>Set counters: <code>i</code> walks the array, <code>m</code> remembers the position of the current best.</li>
-        <li>Diamond: have we checked every element? When <code>i = N</code>, answer “no” → leave the loop.</li>
+        <li>Diamond: is there an unchecked element left? When <code>i</code> passes <code>N</code> (i.e. <code>i &gt; N</code>), answer “no” → leave the loop.</li>
         <li>Inside: compare <code>A[i]</code> with the current best <code>A[m]</code>; if bigger, update <code>m</code>.</li>
         <li>Loop back to the diamond. Only after the loop: output <code>m</code> (an index, not a value!).</li>
       </ol></div></details>
 
     <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:28px 0 4px" id="fc-search">B. Linear search</h3>
-    <svg viewBox="0 0 420 430" style="width:100%;max-width:420px;margin:10px 0" role="img" aria-label="Flowchart: linear search">
-      <g stroke="#0c0a09" stroke-width="1.5" fill="#fff" font-family="Inter" font-size="13">
-        <ellipse cx="210" cy="26" rx="52" ry="18"/><text x="210" y="31" text-anchor="middle" stroke="none">START</text>
-        <rect x="140" y="80" width="140" height="32" rx="3"/><text x="210" y="101" text-anchor="middle" stroke="none">i ← 1, found ← FALSE</text>
-        <path d="M210 142 L292 178 L210 214 L128 178 Z"/><text x="210" y="175" text-anchor="middle" stroke="none">i &gt; N ?</text>
-        <path d="M210 254 L292 290 L210 326 L128 290 Z"/><text x="210" y="287" text-anchor="middle" stroke="none">A[i] = key ?</text>
-        <rect x="300" y="274" width="110" height="32" rx="3"/><text x="355" y="295" text-anchor="middle" stroke="none">found ← TRUE</text>
-        <rect x="120" y="252" width="80" height="32" rx="3"/><text x="160" y="273" text-anchor="middle" stroke="none">i ← i+1</text>
-        <path d="M150 366 H270 L258 398 H138 Z"/><text x="204" y="387" text-anchor="middle" stroke="none">output found</text>
-      </g>
-      <g stroke="#0c0a09" stroke-width="1.5" fill="none">
-        <path d="M210 44 V78 m-4 -6 4 6 4 -6"/>
-        <path d="M210 112 V140 m-4 -6 4 6 4 -6"/>
-        <path d="M210 214 V252 m-4 -6 4 6 4 -6"/><text x="216" y="238" stroke="none" font-size="12">no</text>
-        <path d="M272 290 H298 m-6 -4 6 4 -6 4"/><text x="276" y="282" stroke="none" font-size="12">yes</text>
-        <path d="M355 306 V340 H250 V380"/>
-        <path d="M150 290 L128 290 m0 0"/><path d="M160 252 V216 H206 m-4 -4 4 6 4 -4"/><text x="120" y="240" stroke="none" font-size="12">no</text>
-        <path d="M160 326 V340 H206"/>
-        <path d="M292 178 H355 V340"/>
-      </g>
-    </svg>
+    <pre class="mermaid" role="img" aria-label="Flowchart: linear search">
+flowchart TD
+  S([START]) --> I["i ← 1, found ← FALSE"]
+  I --> C{"i &gt; N ?"}
+  C -->|yes| O[/"output found"/]
+  C -->|no| T{"A[i] = key ?"}
+  T -->|yes| F["found ← TRUE"]
+  T -->|no| P["i ← i + 1"]
+  F --> O
+  P --> C
+  O --> E([STOP])
+</pre>
     <div class="callout trap"><span class="cap">Common trap</span>
       Two exits from a diamond, but the “yes” branch of the <em>found</em> test must also reach the output —
       students often let the found-case fall straight back into the loop. Trace it once with a hit at position 1
       and once with no hit; both paths must end at the same output box.</div>
 
     <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:28px 0 4px" id="fc-swap">C. Swap with a temporary</h3>
-    <svg viewBox="0 0 560 150" style="width:100%;max-width:560px;margin:10px 0" role="img" aria-label="Flowchart: three-step swap">
-      <g stroke="#0c0a09" stroke-width="1.5" fill="#fff" font-family="Inter" font-size="13">
-        <rect x="10" y="50" width="150" height="36" rx="3"/><text x="85" y="73" text-anchor="middle" stroke="none">temp ← A[i]</text>
-        <rect x="205" y="50" width="150" height="36" rx="3"/><text x="280" y="73" text-anchor="middle" stroke="none">A[i] ← A[j]</text>
-        <rect x="400" y="50" width="150" height="36" rx="3"/><text x="475" y="73" text-anchor="middle" stroke="none">A[j] ← temp</text>
-      </g>
-      <g stroke="#0c0a09" stroke-width="1.5" fill="none">
-        <path d="M160 68 H198 m-6 -4 6 4 -6 4"/><path d="M355 68 H393 m-6 -4 6 4 -6 4"/></g>
-    </svg>
+    <pre class="mermaid" role="img" aria-label="Flowchart: three-step swap">
+flowchart LR
+  T1["temp ← A[i]"] --> T2["A[i] ← A[j]"] --> T3["A[j] ← temp"]
+</pre>
     <p class="small">Why the third box exists: without <code>temp</code>, the second step destroys the value the third step needs.
     In Python you can write <code>A[i], A[j] = A[j], A[i]</code> — but the exam still asks you to <em>explain</em> why a temp is needed in pseudocode. <a href="python.html#swap">Python swap →</a></p>
 
@@ -191,6 +167,7 @@ endwhile</pre></div>
 <div><h5>Sources</h5><p class="small">2021 ICT C&amp;A Guide (EDB); HKEAA Assessment Frameworks 2026–2029; dse247.com past papers 2012–2023; HKEAA Samples of Candidates' Performance 2025 &amp; 2026.</p></div>
 <div><h5>Note</h5><p class="small">DSE questions © HKEAA, reproduced for classroom study. Model answers and teaching notes are our own.</p></div>
 </div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

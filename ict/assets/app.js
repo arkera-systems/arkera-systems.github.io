@@ -62,3 +62,15 @@
     t.insertAdjacentElement('afterend',btn);
   });
 })();
+
+/* mermaid flowchart rendering (pages that load the mermaid CDN script) */
+if(window.mermaid){
+  mermaid.initialize({
+    startOnLoad:true, theme:'base',
+    themeVariables:{
+      primaryColor:'#ffffff', primaryBorderColor:'#0c0a09', primaryTextColor:'#0c0a09',
+      lineColor:'#0c0a09', fontFamily:'Inter, system-ui, sans-serif', fontSize:'14px'
+    },
+    flowchart:{htmlLabels:true, curve:'linear'}
+  });
+}

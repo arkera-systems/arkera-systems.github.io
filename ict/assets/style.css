@@ -284,3 +284,16 @@ footer.site a:hover{color:var(--ink)}
 .navlinks a.on::after{content:"";display:block;height:2px;background:var(--ink);border-radius:2px}
 .orb-lavender{background:radial-gradient(closest-side,var(--gradient-lavender),transparent 70%)}
 @media (max-width:900px){.two-col,.grid,.grid5{grid-template-columns:1fr}}
+
+/* ---------- global code blocks + mermaid ---------- */
+pre{background:var(--surface-dark-elev,#1c1917);color:#e7e5e4;border-radius:var(--r-lg);
+  padding:14px 18px;overflow-x:auto;font:400 13.5px/1.6 var(--mono);margin:14px 0;
+  white-space:pre;-webkit-overflow-scrolling:touch}
+table.tbl pre{background:var(--surface-strong);color:var(--ink);padding:8px 10px;
+  font-size:12.5px;margin:0;border-radius:var(--r-xs)}
+.kwtable pre{margin:6px 0;padding:10px 12px}
+.compare pre{margin:0}
+.qcard .qtext{white-space:pre-wrap}
+pre.mermaid{background:var(--surface-card);color:var(--ink);border:1px solid var(--line,#e7e5e4);
+  text-align:center;padding:14px 8px;overflow-x:auto;white-space:normal}
+pre.mermaid svg{max-width:100%;height:auto}

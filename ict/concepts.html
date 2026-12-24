@@ -108,24 +108,20 @@
       <p class="muted">The three control structures. Every algorithm is built from only these.</p></div>
     <div class="grid3">
       <div class="card"><span class="cap">Sequence</span><h4 style="margin-top:8px">Do, then do, then do</h4>
-        <svg viewBox="0 0 200 120" style="width:100%" role="img" aria-label="Sequence flowchart">
-          <g stroke="#0c0a09" fill="#fff" stroke-width="1.5">
-            <rect x="50" y="8" width="100" height="26" rx="4"/><rect x="50" y="47" width="100" height="26" rx="4"/><rect x="50" y="86" width="100" height="26" rx="4"/>
-          </g><g stroke="#0c0a09" stroke-width="1.5" fill="none">
-            <path d="M100 34 v13 m-4 -6 4 6 4 -6"/><path d="M100 73 v13 m-4 -6 4 6 4 -6"/></g>
-        </svg>
+        <pre class="mermaid" role="img" aria-label="Sequence flowchart">
+flowchart TD
+  S([START]) --> A1["statement 1"] --> A2["statement 2"] --> A3["statement 3"] --> E([STOP])
+</pre>
         <p class="small">Order matters. Swapping two steps can change the answer — say <em>which</em> step depends on which.</p></div>
       <div class="card" id="if"><span class="cap">Selection</span><h4 style="margin-top:8px">The decision diamond</h4>
-        <svg viewBox="0 0 220 150" style="width:100%" role="img" aria-label="Selection flowchart">
-          <g stroke="#0c0a09" fill="#fff" stroke-width="1.5">
-            <path d="M110 10 L180 45 L110 80 L40 45 Z"/>
-            <rect x="10" y="112" width="70" height="26" rx="4"/><rect x="140" y="112" width="70" height="26" rx="4"/></g>
-          <g stroke="#0c0a09" stroke-width="1.5" fill="none">
-            <path d="M75 52 L45 112 m-4 -6 4 6 4 -6"/><path d="M145 52 L175 112 m-4 -6 4 6 4 -6"/></g>
-          <text x="30" y="86" font-family="Inter" font-size="12" fill="#0c0a09">yes</text>
-          <text x="176" y="86" font-family="Inter" font-size="12" fill="#0c0a09">no</text>
-          <text x="110" y="49" text-anchor="middle" font-family="Inter" font-size="12">condition?</text>
-        </svg>
+        <pre class="mermaid" role="img" aria-label="Selection flowchart">
+flowchart TD
+  S([START]) --> C{"condition ?"}
+  C -->|yes| A1["do statement A"]
+  C -->|no| B1["do statement B"]
+  A1 --> E([STOP])
+  B1 --> E([STOP])
+</pre>
         <div class="compare" style="grid-template-columns:1fr 1fr">
           <div class="col"><span class="lang">Pseudocode</span><pre>if score &gt;= 50 then
   output 'Pass'
@@ -138,15 +134,13 @@ else:
         </div>
         <p class="small"><a href="pseudocode.html#if">Full pseudocode rules →</a> · <a href="python.html#if">Python rules →</a></p></div>
       <div class="card" id="loop"><span class="cap">Iteration</span><h4 style="margin-top:8px">The loop-back arrow</h4>
-        <svg viewBox="0 0 220 150" style="width:100%" role="img" aria-label="Iteration flowchart">
-          <g stroke="#0c0a09" fill="#fff" stroke-width="1.5">
-            <path d="M110 10 L180 45 L110 80 L40 45 Z"/><rect x="60" y="112" width="100" height="26" rx="4"/></g>
-          <g stroke="#0c0a09" stroke-width="1.5" fill="none">
-            <path d="M110 80 L110 112 m-4 -6 4 6 4 -6"/>
-            <path d="M60 125 H20 V45 H36 m-6 -4 6 4 -6 4"/></g>
-          <text x="110" y="49" text-anchor="middle" font-family="Inter" font-size="12">keep going?</text>
-          <text x="6" y="88" font-family="Inter" font-size="12" fill="#0c0a09">yes</text>
-        </svg>
+        <pre class="mermaid" role="img" aria-label="Iteration flowchart">
+flowchart TD
+  S([START]) --> C{"keep going ?"}
+  C -->|yes| B1["do the body"]
+  B1 --> C
+  C -->|no| E([STOP])
+</pre>
         <p class="small">Two flavours: <strong>COUNT-controlled</strong> (FOR: a known number of passes) and
         <strong>CONDITION-controlled</strong> (WHILE / REPEAT: until something changes).
         <a href="python.html#while">while vs for →</a></p></div>
@@ -234,17 +228,12 @@ else:
 <section class="band soft" id="testing" style="padding:48px 0">
   <div class="wrap" style="padding:0">
     <div class="sec-head"><span class="cap">§6</span><h2>Testing, validation and debugging</h2></div>
-    <svg viewBox="0 0 720 150" style="width:100%;max-width:720px;margin:18px 0" role="img" aria-label="Validation loop diagram">
-      <g font-family="Inter,sans-serif" font-size="13" stroke="#0c0a09" fill="#fff" stroke-width="1.5">
-        <rect x="20" y="55" width="120" height="40" rx="8"/><text x="80" y="79" text-anchor="middle" stroke="none">READ sc</text>
-        <path d="M250 75 L330 40 L410 75 L330 110 Z"/><text x="330" y="72" text-anchor="middle" stroke="none">sc &lt;= 0 OR</text><text x="330" y="88" text-anchor="middle" stroke="none">sc &gt;= 100 ?</text>
-        <rect x="520" y="55" width="150" height="40" rx="8"/><text x="595" y="79" text-anchor="middle" stroke="none">accept sc</text>
-      </g>
-      <g stroke="#0c0a09" stroke-width="1.5" fill="none">
-        <path d="M140 75 H246 m-6 -4 6 4 -6 4"/>
-        <path d="M330 40 V14 H80 V53 m-4 -6 4 6 4 -6"/><text x="180" y="10" fill="#0c0a09" stroke="none">yes → re-input</text>
-        <path d="M410 75 H516 m-6 -4 6 4 -6 4"/><text x="440" y="68" fill="#0c0a09" stroke="none">no</text></g>
-    </svg>
+    <pre class="mermaid" role="img" aria-label="Validation loop diagram">
+flowchart TD
+  R[/"read sc"/] --> C{"sc ≤ 0 OR sc ≥ 100 ?"}
+  C -->|yes| R
+  C -->|no| A["accept sc"]
+</pre>
     <p>The <strong>validation loop</strong> keeps asking until the data is acceptable. The condition inside the loop
     is the <em>negation</em> of the valid range: valid is <code>0 &lt; sc &lt; 100</code>, so the loop runs while
     <code>sc &lt;= 0 or sc &gt;= 100</code>.</p>
@@ -308,6 +297,7 @@ while sc &lt;= 0 or sc &gt;= 100:
 <div><h5>Sources</h5><p class="small">2021 ICT C&amp;A Guide (EDB); HKEAA Assessment Frameworks 2026–2029; dse247.com past papers 2012–2023; HKEAA Samples of Candidates' Performance 2025 &amp; 2026.</p></div>
 <div><h5>Note</h5><p class="small">DSE questions © HKEAA, reproduced for classroom study. Model answers and teaching notes are our own.</p></div>
 </div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
