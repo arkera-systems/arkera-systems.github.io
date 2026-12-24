@@ -35,18 +35,18 @@
     <div class="sec-head"><span class="cap">§1</span><h2>The pattern toolbox</h2>
       <p class="muted">Almost every DSE programming question is a remix of these six patterns.</p></div>
     <div class="grid">
-      <div class="card"><h3>Counting</h3><pre><code>cnt = 0
+      <div class="card"><h3>Counting</h3><pre class="code"><span class="lang">Pseudocode</span>cnt = 0
 for v in A:
     if v == target:
-        cnt += 1</code></pre><p class="small muted">"How many…?" — <a href="papers-pseudocode.html#mc-2023-31">MC-2023-31</a></p></div>
-      <div class="card"><h3>Accumulating</h3><pre><code>total = 0
+        cnt += 1</pre><p class="small muted">"How many…?" — <a href="papers-pseudocode.html#mc-2023-31">MC-2023-31</a></p></div>
+      <div class="card"><h3>Accumulating</h3><pre class="code"><span class="lang">Pseudocode</span>total = 0
 for v in A:
-    total += v</code></pre><p class="small muted">Sums, averages — sum inside, divide outside.</p></div>
-      <div class="card"><h3>Finding max/min</h3><pre><code>m = 0
+    total += v</pre><p class="small muted">Sums, averages — sum inside, divide outside.</p></div>
+      <div class="card"><h3>Finding max/min</h3><pre class="code"><span class="lang">Python</span>m = 0
 for i in range(1, N):
     if A[i] &gt; A[m]:
-        m = i</code></pre><p class="small muted">Winner-index pattern — <a href="papers-python.html#ns-2026-04b">NS-2026-04b</a></p></div>
-      <div class="card"><h3>Swapping</h3><pre><code>A[i], A[j] = A[j], A[i]</code></pre><p class="small muted">Needed by sorts and reversals.</p></div>
+        m = i</pre><p class="small muted">Winner-index pattern — <a href="papers-python.html#ns-2026-04b">NS-2026-04b</a></p></div>
+      <div class="card"><h3>Swapping</h3><pre class="code"><span class="lang">Python</span>A[i], A[j] = A[j], A[i]</pre><p class="small muted">Needed by sorts and reversals.</p></div>
       <div class="card"><h3>Searching</h3><p class="small">Linear (check every box) or binary (halve the sorted range). §2.</p></div>
       <div class="card"><h3>Sorting</h3><p class="small">Bubble, insertion, selection — the syllabus three; merge/quick noted as faster. §3.</p></div>
     </div>
@@ -58,13 +58,13 @@ for i in range(1, N):
     <div class="sec-head"><span class="cap">§2</span><h2>Linear vs binary search</h2></div>
     <div class="grid">
       <div class="card"><h3 id="linear">Linear search</h3>
-        <pre><code>for i in range(0, N):
+        <pre class="code"><span class="lang">Python</span>for i in range(0, N):
     if A[i] == target:
         return i
-return -1</code></pre>
+return -1</pre>
         <p class="small">Works on <b>any</b> order. Worst case checks everything.</p></div>
       <div class="card"><h3 id="binary">Binary search</h3>
-        <pre><code>left, right = 0, N-1
+        <pre class="code"><span class="lang">Python</span>left, right = 0, N-1
 while left &lt;= right:
     m = (left + right) // 2
     if A[m] == target:
@@ -73,7 +73,7 @@ while left &lt;= right:
         left = m + 1
     else:
         right = m - 1
-return -1</code></pre>
+return -1</pre>
         <p class="small"><b>Requires sorted data.</b> Each step halves the range.</p></div>
     </div>
     <div class="callout trap"><span class="cap">Why not binary always?</span>
@@ -91,26 +91,26 @@ return -1</code></pre>
       <p class="muted">Example list: [5, 2, 4, 1]. Watch one pass of each algorithm.</p></div>
     <div class="grid">
       <div class="card"><h3 id="bubble">Bubble sort</h3>
-        <pre><code>for i in range(0, N-1):
+        <pre class="code"><span class="lang">Python</span>for i in range(0, N-1):
     for j in range(0, N-1-i):
         if A[j] &gt; A[j+1]:
-            A[j], A[j+1] = A[j+1], A[j]</code></pre>
+            A[j], A[j+1] = A[j+1], A[j]</pre>
         <p class="small">Neighbours swap past each other; the biggest "bubbles" to the end each pass.
         Pass 1: [2,4,1,5]. Trace: <a href="papers-python.html#pr-sort-01">PR-SORT-01</a>.</p></div>
       <div class="card"><h3 id="insertion">Insertion sort</h3>
-        <pre><code>for i in range(1, N):
+        <pre class="code"><span class="lang">Python</span>for i in range(1, N):
     key = A[i]; j = i - 1
     while j &gt;= 0 and A[j] &gt; key:
         A[j+1] = A[j]; j -= 1
-    A[j+1] = key</code></pre>
+    A[j+1] = key</pre>
         <p class="small">Take a card, slide it into the sorted left hand. Pass 1: [2,5,4,1].</p></div>
       <div class="card"><h3 id="selection">Selection sort</h3>
-        <pre><code>for i in range(0, N-1):
+        <pre class="code"><span class="lang">Python</span>for i in range(0, N-1):
     m = i
     for j in range(i+1, N):
         if A[j] &lt; A[m]:
             m = j
-    A[i], A[m] = A[m], A[i]</code></pre>
+    A[i], A[m] = A[m], A[i]</pre>
         <p class="small">Pick the smallest remaining, swap to the front. On [5,2,4,1]: the minimum (1) sits at
         index 3, so swap positions 0 and 3 → [1,2,4,5]. The untouched tail [2,4,5] happens to be sorted in this
         example — in general it is not, and later passes fix it.</p></div>
@@ -126,7 +126,7 @@ return -1</code></pre>
   <div class="wrap" style="padding:0">
     <div class="sec-head"><span class="cap">§4</span><h2>Merging two sorted arrays</h2></div>
     <div class="card" style="max-width:820px">
-      <pre><code># A = [1,4,7]  B = [2,3,9]  -&gt;  C = [1,2,3,4,7,9]
+      <pre class="code"><span class="lang">Pseudocode</span><span class="c"># A = [1,4,7]  B = [2,3,9]  -&gt;  C = [1,2,3,4,7,9]</span>
 i = j = 0; k = 0
 while i &lt; len(A) and j &lt; len(B):
     if A[i] &lt;= B[j]:
@@ -134,7 +134,7 @@ while i &lt; len(A) and j &lt; len(B):
     else:
         C[k] = B[j]; j += 1
     k += 1
-# copy whatever remains of the longer one</code></pre>
+<span class="c"># copy whatever remains of the longer one</span></pre>
       <p class="small">Syllabus merging involves <b>two arrays at one time</b> (2021 guide). The two-pointer walk is the
       whole trick — put a finger on each array and always take the smaller head.</p>
     </div>

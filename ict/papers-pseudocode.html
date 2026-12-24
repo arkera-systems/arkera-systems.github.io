@@ -39,7 +39,7 @@
     <span class="badge">1 marks</span>
     <span class="badge">2023</span>
   </div>
-  <div class="qtext"><pre class="code">Algorithm 1:  S &lt;- 0
+  <div class="qtext"><pre class="code"><span class="lang">Pseudocode</span>Algorithm 1:  S &lt;- 0
 FOR i FROM 1 TO 5 DO
 S &lt;- S + N[i]
 OUTPUT S
@@ -50,7 +50,7 @@ OUTPUT S</pre>Suppose all values in N are 2. What is the output of Algorithm 1?<
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
       <div class="qtext ans">C. 10  (five additions of 2)</div>
-      <p class="tnote"><b>Teaching note.</b> <pre class="code">FOR vs WHILE side-by-side is a favourite MC format: same body, different</pre>control. Ask: how many times does each run? FOR 1..5 = 5 times; WHILE needs
+      <p class="tnote"><b>Teaching note.</b> <pre class="code"><span class="lang">Pseudocode</span>FOR vs WHILE side-by-side is a favourite MC format: same body, different</pre>control. Ask: how many times does each run? FOR 1..5 = 5 times; WHILE needs
 an init and an increment inside or it loops forever.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="python.html#range">python.html#for</a> <a class="chip" href="pseudocode.html#for">pseudocode.html#for</a> <a class="chip" href="concepts.html#loop">concepts.html#loops</a></p>
     </div>
@@ -65,15 +65,15 @@ an init and an increment inside or it loops forever.</p>
     <span class="badge">1 marks</span>
     <span class="badge">2023</span>
   </div>
-  <div class="qtext">What is the output for input &#x27;Y&#x27;,&#x27;N&#x27;,&#x27;Y&#x27;,&#x27;N&#x27;,&#x27;Y&#x27;?<pre class="code">S &lt;- 0
+  <div class="qtext">What is the output for input <code>'Y'</code>,<code>'N'</code>,<code>'Y'</code>,<code>'N'</code>,<code>'Y'</code>?<pre class="code"><span class="lang">Pseudocode</span>S &lt;- 0
 FOR i FROM 1 TO 5 DO
     INPUT CH
-    IF CH = &#x27;Y&#x27; THEN S &lt;- S + 1 ELSE OUTPUT &#x27;#&#x27;
+    IF CH = 'Y' THEN S &lt;- S + 1 ELSE OUTPUT '<span class="c">#'</span>
 OUTPUT S</pre></div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">S counts Y&#x27;s: three Y&#x27;s -&gt; outputs &#x27;#&#x27;,&#x27;#&#x27;,&#x27;#&#x27; then 3. Answer: ###3</div>
-      <p class="tnote"><b>Teaching note.</b> <pre class="code">IF/ELSE inside a loop: dry-run as a 5-row table (i, CH, branch, S). The</pre>&#x27;count the condition&#x27; skill reappears in P1B and 2C every year.</p>
+      <div class="qtext ans">S counts Y's: three Y's -&gt; outputs '#','#','#' then 3. Answer: ###3</div>
+      <p class="tnote"><b>Teaching note.</b> <pre class="code"><span class="lang">Pseudocode</span>IF/ELSE inside a loop: dry-run as a 5-row table (i, CH, branch, S). The</pre>'count the condition' skill reappears in P1B and 2C every year.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="trace-tables.html">trace-tables.html</a> <a class="chip" href="python.html#if">python.html#if</a> <a class="chip" href="pseudocode.html#if">pseudocode.html#if</a></p>
     </div>
   </details>
@@ -88,23 +88,25 @@ OUTPUT S</pre></div>
     <span class="badge">2023</span>
   </div>
   <div class="qtext">Answer Questions 28 and 29 with reference to the following algorithms.
-Algorithm 1:<pre class="code">S &lt;- 0
+Algorithm 1:<pre class="code"><span class="lang">Pseudocode</span>S &lt;- 0
 FOR i FROM 1 TO 5 DO
     S &lt;- S + N[i]
-OUTPUT S</pre>Algorithm 2:<pre class="code">S &lt;- 0
-???
-WHILE (i &lt;= 5) DO
-    S &lt;- S + N[i]
-OUTPUT S</pre>The purposes of Algorithm 1 and Algorithm 2 should be the same (both sum N[1]..N[5]). What are the missing statements in Algorithm 2?
-(1) i &lt;- 0   (2) i &lt;- 1   (3) i &lt;- i + 1   (4) IF i = 1 THEN i &lt;- i + 1
+OUTPUT S</pre>Algorithm 2:
+  <code>S &lt;- 0</code>
+  ???
+  WHILE <code>(i &lt;= 5)</code> DO
+      <code>S &lt;- S + N[i]</code>
+  OUTPUT S
+The purposes of Algorithm 1 and Algorithm 2 should be the same (both sum N<code>[1]</code>..N<code>[5]</code>). What are the missing statements in Algorithm 2?
+(1) <code>i &lt;- 0</code>   (2) <code>i &lt;- 1</code>   (3) <code>i &lt;- i + 1</code>   (4) IF i = 1 THEN i &lt;- i + 1
 A. (1) and (3) only
 B. (2) and (3) only
 C. (1) and (4) only
 D. (2) and (4) only</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">B. (2) and (3) only: start i at 1 so the first element added is N[1], and step i &lt;- i + 1 inside the loop so it terminates at i = 5. With (1) i &lt;- 0 the loop would add N[0] as well (and N[0] is not part of Algorithm 1&#x27;s sum); with (4) the increment only happens once.</div>
-      <p class="tnote"><b>Teaching note.</b> Same-purpose pairs MC: read what Algorithm 1 adds (N[1]..N[5]), then force Algorithm 2&#x27;s WHILE to add exactly the same. 1-based arrays + condition i &lt;= 5 =&gt; start at 1. If the condition were i &lt; 5, starting at 1 would miss N[5].</p>
+      <div class="qtext ans">B. (2) and (3) only: start i at 1 so the first element added is N<code>[1]</code>, and step i &lt;- i + 1 inside the loop so it terminates at i = 5. With (1) i &lt;- 0 the loop would add N[0] as well (and N<code>[0]</code> is not part of Algorithm 1's sum); with (4) the increment only happens once.</div>
+      <p class="tnote"><b>Teaching note.</b> Same-purpose pairs MC: read what Algorithm 1 adds (N<code>[1]</code>..N<code>[5]</code>), then force Algorithm 2's WHILE to add exactly the same. 1-based arrays + condition i &lt;= 5 =&gt; start at 1. If the condition were i &lt; 5, starting at 1 would miss N<code>[5]</code>.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="pseudocode.html#while">pseudocode.html#while</a> <a class="chip" href="concepts.html#loop">concepts.html#loops</a></p>
     </div>
   </details>
@@ -122,14 +124,15 @@ D. (2) and (4) only</div>
     <span class="badge">1 marks</span>
     <span class="badge">2023</span>
   </div>
-  <div class="qtext">Dry run the following algorithm. How many &#x27;*&#x27; are output?<pre class="code">N &lt;- 2
+  <div class="qtext">Dry run the following algorithm. How many <code>'*'</code> are output?<pre class="code"><span class="lang">Pseudocode</span>N &lt;- 2
 WHILE N &lt; 8 DO
-    OUTPUT &#x27;*&#x27;
+    OUTPUT '*'
     N &lt;- N + 3</pre></div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">B. 2  (N=2 output; N=5 output; N=8 stop -&gt; 2 stars)</div>
-      <p class="tnote"><b>Teaching note.</b> <pre class="code">WHILE checks BEFORE running the body. Write the N values in a row (2,5,8) and</pre>stop at the first failure. Students who answer 3 forgot the check happens first.</p>
+      <div class="qtext ans"><div class="tbl-scroll"><table class="tbl"><thead><tr><th>Step</th><th>Check N &lt; 8</th><th>Output</th></tr></thead><tbody><tr><td>1</td><td><code>N = 2</code> (true)</td><td><code>'*'</code></td></tr><tr><td>2</td><td><code>N = 5</code> (true)</td><td><code>'*'</code></td></tr><tr><td>3</td><td><code>N = 8</code> (false)</td><td>loop ends</td></tr></tbody></table></div>
+Two stars are output, so the answer is B.</div>
+      <p class="tnote"><b>Teaching note.</b> <pre class="code"><span class="lang">Pseudocode</span>WHILE checks BEFORE running the body. Write the N values in a row (2,5,8) and</pre>stop at the first failure. Students who answer 3 forgot the check happens first.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="pseudocode.html#while">pseudocode.html#while</a> <a class="chip" href="trace-tables.html">trace-tables.html</a></p>
     </div>
   </details>
@@ -143,13 +146,14 @@ WHILE N &lt; 8 DO
     <span class="badge">1 marks</span>
     <span class="badge">2023</span>
   </div>
-  <div class="qtext">What is the output of the following algorithm?<pre class="code">A &lt;- 5 ; B &lt;- 11 ; C &lt;- 7
+  <div class="qtext">What is the output of the following algorithm?<pre class="code"><span class="lang">Pseudocode</span>A &lt;- 5 ; B &lt;- 11 ; C &lt;- 7
 FOR C FROM 2 TO 3 DO
     B &lt;- A + B
 OUTPUT (A + B)</pre></div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">C. 26. Pass 1 (C=2): B = 5 + 11 = 16. Pass 2 (C=3): B = 5 + 16 = 21. OUTPUT (A + B) = 5 + 21 = 26.</div>
+      <div class="qtext ans"><div class="tbl-scroll"><table class="tbl"><thead><tr><th>Pass</th><th>C</th><th>B after pass</th></tr></thead><tbody><tr><td>1</td><td>2</td><td><code>B = 5 + 11 = 16</code></td></tr><tr><td>2</td><td>3</td><td><code>B = 5 + 16 = 21</code></td></tr></tbody></table></div><pre class="code"><span class="lang">Pseudocode</span>OUTPUT (A + B) = 5 + 21 = 26</pre>
+So the answer is C.</div>
       <p class="tnote"><b>Teaching note.</b> The loop variable C is a trap: it is not the counter that changes A or B directly - B changes twice (once per pass) and the printed expression uses the FINAL A and B. Trace in a two-column table (A, B) and only evaluate the OUTPUT at the end.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="trace-tables.html">trace-tables.html</a> <a class="chip" href="pseudocode.html#for">pseudocode.html#for</a></p>
     </div>
@@ -165,15 +169,16 @@ OUTPUT (A + B)</pre></div>
     <span class="badge">2026</span>
   </div>
   <div class="qtext">Trace the following pseudocode. Show the value of S and of i after each pass of the WHILE loop, then give the output.
-
-S ← 0
-i ← 0<pre class="code">WHILE i &lt; 5 DO</pre>    S ← S + i * 2
-    i ← i + 1<pre class="code">OUTPUT S, i</pre>
+<pre class="code"><span class="lang">Pseudocode</span>S ← 0
+i ← 0
+WHILE i &lt; 5 DO
+    S ← S + i * 2
+    i ← i + 1</pre><pre class="code"><span class="lang">Pseudocode</span>OUTPUT S, i</pre>
 (3 marks)</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">i=0: S=0+0=0, i=1 | i=1: S=0+2=2, i=2 | i=2: S=2+4=6, i=3 | i=3: S=6+6=12, i=4 | i=4: S=12+8=20, i=5 | i=5: condition fails, loop ends.<pre class="code">OUTPUT: 20, 5</pre></div>
-      <p class="tnote"><b>Teaching note.</b> The classic off-by-one trap: the loop body runs for i = 0,1,2,3,4 (five times), not for i = 1..5. Notice S collects 2*(0+1+2+3+4) = 20. Make a row per pass — one row per loop execution, plus one final row showing the failed condition is what examiners reward.</p>
+      <div class="qtext ans"><div class="tbl-scroll"><table class="tbl"><thead><tr><th>Pass</th><th>i at entry</th><th>S after body</th><th>i after body</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>0 + 0 * 2 = 0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>0 + 1 * 2 = 2</td><td>2</td></tr><tr><td>3</td><td>2</td><td>2 + 2 * 2 = 6</td><td>3</td></tr><tr><td>4</td><td>3</td><td>6 + 3 * 2 = 12</td><td>4</td></tr><tr><td>5</td><td>4</td><td>12 + 4 * 2 = 20</td><td>5</td></tr><tr><td>6</td><td>5</td><td>5 &lt; 5 is false, loop ends</td><td>5</td></tr></tbody></table></div><pre class="code"><span class="lang">Pseudocode</span>OUTPUT: 20, 5</pre></div>
+      <p class="tnote"><b>Teaching note.</b> The classic off-by-one trap: the loop body runs for <code>i = 0</code>,1,2,3,4 (five times), not for <code>i = 1</code>..5. Notice S collects 2*<code>(0+1+2+3+4)</code> = 20. Make a row per pass — one row per loop execution, plus one final row showing the failed condition is what examiners reward.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="trace-tables.html">trace-tables.html</a> <a class="chip" href="pseudocode.html#while">pseudocode.html#while</a> <a class="chip" href="python.html#while">python.html#while</a></p>
     </div>
   </details>
@@ -193,20 +198,22 @@ i ← 0<pre class="code">WHILE i &lt; 5 DO</pre>    S ← S + i * 2
   </div>
   <div class="qtext">Stack S with count N; subprograms clear, isEmpty, push(S,K), pop(S).
 (a)(i) clear(S); push(S,2); push(S,5); X &lt;- pop(S); values of N and X?
-(b) Sub1 evaluates a postfix-like expression stored in A (5 cells, with &#x27;+&#x27;):<pre class="code">clear(S); for i from 1 to 5 do { if A[i] &lt;&gt; &#x27;+&#x27; then push(S, A[i])
-else { B &lt;- pop(S); C &lt;- pop(S); push(S, B+C) } } ; return pop(S)</pre>(i) A = [0,0,1,&#x27;+&#x27;,3]? compute; (ii) A = [1,2,3,&#x27;+&#x27;,4] compute.
+(b) Sub1 evaluates a postfix-like expression stored in A (5 cells, with <code>'+'</code>):
+   clear(S); for i from 1 to 5 do { if A<code>[i]</code> &lt;&gt; <code>'+'</code> then push(S, A<code>[i]</code>)
+   else { B &lt;- pop(S); C &lt;- pop(S); push(S, B+C) } } ; return pop(S)
+(i) <code>A = [0,0,1,'+',3]</code>? compute; (ii) <code>A = [1,2,3,'+',4]</code> compute.
 (c)(i) Complete A so Sub2 (returns -1 when N &lt;&gt; 1 at end) returns -1.
 (c)(ii) Complete A so pop(S) runs on an EMPTY stack.
 (d) Sub3 uses flag &lt;- TRUE to fix it; complete Sub3.</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">(a)(i) X = 5 (top), N = 1.
-(b)(i) push 0, push 0, push 1, &#x27;+&#x27; -&gt; pop 1, pop 0 -&gt; push 1; push 3 -&gt; return pop = 4? <pre class="code">(trace: stack [0,0,1] -&gt; &#x27;+&#x27; pops 1 and 0 pushes 1 -&gt; [0,1]; push 3 -&gt; [0,1,3]; return pop -&gt; 3.)
-Model answer: 3. (ii) [1,2,3,&#x27;+&#x27;,4]: push1,push2,push3,&#x27;+&#x27;-&gt; pop3,pop2 push5 -&gt; [1,5]; push4 -&gt; pop = 4.</pre>(c)(i) e.g. A = [1,1,&#x27;+&#x27;,&#x27;+&#x27;,1]? (two &#x27;+&#x27; with one operand left) - any arrangement leaving N&lt;&gt;1.
-(c)(ii) A starting with &#x27;+&#x27; e.g. [&#x27;+&#x27;,1,1,1,1] -&gt; first pop on empty stack.
-(d) flag &lt;- FALSE when a pop would be empty; at end if flag then return -1.
-Model Sub3: if isEmpty(S) ... use flag inside else-branch.</div>
-      <p class="tnote"><b>Teaching note.</b> Postfix evaluation with a stack is the classic &#x27;harder concept done stepwise&#x27;.
+      <div class="qtext ans">(a)(i) <code>X = 5</code> (top), <code>N = 1</code>.
+(b)(i) push 0, push 0, push 1, <code>'+'</code> -&gt; pop 1, pop 0 -&gt; push 1; push 3 -&gt; return <code>pop = 4</code>? 
+   (trace: stack <code>[0,0,1]</code> -&gt; <code>'+'</code> pops 1 and 0 pushes 1 -&gt; <code>[0,1]</code>; push 3 -&gt; <code>[0,1,3]</code>; return pop -&gt; 3.)
+   Model answer: 3. (ii) <code>[1,2,3,'+',4]</code>: push1,push2,push3,<code>'+'</code>-&gt; pop3,pop2 push5 -&gt; <code>[1,5]</code>; push4 -&gt; <code>pop = 4</code>.
+(c)(i) e.g. <code>A = [1,1,'+','+',1]</code>? (two '+' with one operand left) - any arrangement leaving N&lt;&gt;1.
+(c)(ii) A starting with <code>'+'</code> e.g. <code>['+',1,1,1,1]</code> -&gt; first pop on empty stack.<pre class="code"><span class="lang">Pseudocode</span>(d) flag &lt;- FALSE when a pop would be empty; at end if flag then return -1.</pre>Model Sub3: if isEmpty(S) ... use flag inside else-branch.</div>
+      <p class="tnote"><b>Teaching note.</b> Postfix evaluation with a stack is the classic 'harder concept done stepwise'.
 Build the stack column-by-column in a trace table; the flag pattern teaches
 defensive programming (check before pop).</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="data-structures.html#stacks">stacks-queues.html</a> <a class="chip" href="trace-tables.html">trace-tables.html</a> <a class="chip" href="concepts.html#testing">testing.html#validation</a></p>
@@ -225,16 +232,16 @@ defensive programming (check before pop).</p>
   <div class="qtext">A burger game: queue A implemented by array L (indexes 1..4), stack S.
 Subprograms: push(S,K), flip(S) reverses S, pop(S), deq(A) removes the front.
 cook(A): while A is not empty do { push(S, deq(A)); flip(S) }
-(c)(i) L = [Beef, Onion, Bread, Bread] (i=1..4). Content of S after cook(A)?
-(c)(ii) After cook(A), S = [Bread, Tomato, Lettuce, Beef, Bread] (top first).
+(c)(i) <code>L = [Beef, Onion, Bread, Bread]</code> (<code>i=1</code>..4). Content of S after cook(A)?
+(c)(ii) After cook(A), <code>S = [Bread, Tomato, Lettuce, Beef, Bread]</code> (top first).
        Fill the initial L.
 (d)(i) Enqueue operations enq(B, pop(S)) x3 with R empty: contents of S and R?</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">(c)(i) Dequeue Beef -&gt; push -&gt; S=[Beef]; flip -&gt; [Beef]; dequeue Onion -&gt; push [Onion,Beef]; flip [Beef,Onion]; ... 
-Final: push order Beef,Onion,Bread,Bread each followed by flip gives S (top first) = [Bread, Bread, Onion, Beef].
-(c)(ii) Reverse the process: initial L = top-of-S reversed... L = [Beef, Lettuce, Tomato, ...] (5 elements - extend L).
-(d)(i) pop returns top: Bread, Bread, Onion go to R front-to-back; S keeps [Lettuce, Beef].</div>
+      <div class="qtext ans">(c)(i) Dequeue Beef -&gt; push -&gt; <code>S=[Beef]</code>; flip -&gt; <code>[Beef]</code>; dequeue Onion -&gt; push <code>[Onion,Beef]</code>; flip <code>[Beef,Onion]</code>; ... 
+Final: push order Beef,Onion,Bread,Bread each followed by flip gives S (top first) = <code>[Bread, Bread, Onion, Beef]</code>.
+(c)(ii) Reverse the process: initial L = top-of-S reversed... <code>L = [Beef, Lettuce, Tomato, ...]</code> (5 elements - extend L).
+(d)(i) pop returns top: Bread, Bread, Onion go to R front-to-back; S keeps <code>[Lettuce, Beef]</code>.</div>
       <p class="tnote"><b>Teaching note.</b> Stack+queue interaction questions look scary but are just two lists with
 rules: push/pop at the TOP (end), enq/deq at the ENDS. Draw both containers on
 paper and move items one at a time - never simulate in your head.</p>
@@ -255,17 +262,21 @@ paper and move items one at a time - never simulate in your head.</p>
     <span class="badge">8 marks</span>
     <span class="badge">2016</span>
   </div>
-  <div class="qtext">Restaurant reservations: array A[0..n-1], start = position of first waiting
+  <div class="qtext">Restaurant reservations: array A<code>[0..n-1]</code>, start = position of first waiting
 guest, next = position for the new guest. addG(name) / removeG() use
-&#x27;remainder of ((next+1)/n)&#x27; style wraps.
-(a)(i) What data structure is A? (ii) n=8, start=4, next=1, A has Mike,Belle,Joe,June<pre class="code">at 4..? ; after addG(Joan), removeG(), addG(Lily): fill A.</pre>(b) Complete addG and removeG pseudocode.
-(c) Express the current total number of reservations for Case 1 (next &gt;= start)<pre class="code">and Case 2 (next &lt; start).</pre></div>
+'<code>remainder of ((next+1)/n)</code>' style wraps.
+(a)(i) What data structure is A? (ii) <code>n=8</code>, <code>start=4</code>, <code>next=1</code>, A has Mike,Belle,Joe,June
+ at 4..? ; after addG(Joan), removeG(), addG(Lily): fill A.
+(b) Complete addG and removeG pseudocode.
+(c) Express the current total number of reservations for Case 1 <code>(next &gt;= start)</code>
+ and Case 2 <code>(next &lt; start)</code>.</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
       <div class="qtext ans">(a)(i) A circular queue (FIFO ring buffer).
-(ii) After addG(Joan) at next=1; removeG takes A[4]=? and start &lt;- 5; addG(Lily)<pre class="code">at next=2. A = [.., Lily@2, ..., Mike@4 removed ...] model table per scheme.</pre>(b) addG: A[next] &lt;- name ; next &lt;- remainder of ((next+1)/n)<pre class="code">removeG: if start = next then &#x27;no guest&#x27; else temp &lt;- A[start];
-start &lt;- remainder of ((start+1)/n); return temp</pre>(c) Case 1: next - start ; Case 2: n - start + next (wrap-around count).</div>
-      <p class="tnote"><b>Teaching note.</b> The wrap-around count expression (next&lt;start -&gt; n-start+next) is a classic
+(ii) After addG(Joan) at <code>next=1</code>; removeG takes A<code>[4]</code>=? and <code>start &lt;- 5</code>; addG(Lily)<pre class="code"><span class="lang">Trace</span>at next=2. A = [.., Lily@2, ..., Mike@4 removed ...] model table per scheme.</pre><pre class="code"><span class="lang">Pseudocode</span>(b) addG: A[next] &lt;- name ; next &lt;- remainder of ((next+1)/n)
+    removeG: if start = next then 'no guest' else temp &lt;- A[start];
+    start &lt;- remainder of ((start+1)/n); return temp</pre>(c) Case 1: next - start ; Case 2: n - start + next (wrap-around count).</div>
+      <p class="tnote"><b>Teaching note.</b> The wrap-around count expression <code>(next&lt;start -&gt; n-start+next)</code> is a classic
 harder concept. Use a clock/ring diagram: counting clockwise from start to next.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="data-structures.html#stacks">stacks-queues.html</a> <a class="chip" href="data-structures.html#arrays">arrays.html</a> <a class="chip" href="pseudocode.html#functions">pseudocode.html#functions</a></p>
     </div>
@@ -280,18 +291,19 @@ harder concept. Use a clock/ring diagram: counting clockwise from start to next.
     <span class="badge">8 marks</span>
     <span class="badge">2020</span>
   </div>
-  <div class="qtext">Queue Q implemented by array A[0..99] with head index H, count N, tail.
-enq(Q,K): if isFull then output &#x27;Not successful&#x27; else A[tail(Q)+1] &lt;- K ; N &lt;- N+1
-deq(Q): if isEmpty then ... else temp &lt;- A[H] ; ... ; return temp
-(a) Walk: enq(Q,12) with H=98,N=2 -&gt; then deq, enq(Q,8), deq: content of A, H, N?
+  <div class="qtext">Queue Q implemented by array A<code>[0..99]</code> with head index H, count N, tail.
+enq(Q,K): if isFull then output 'Not successful' else A[tail(Q)+1] &lt;- K ; <code>N &lt;- N+1</code>
+deq(Q): if isEmpty then ... else <code>temp &lt;- A[H]</code> ; ... ; return temp
+(a) Walk: enq(Q,12) with <code>H=98</code>,<code>N=2 -</code>&gt; then deq, enq(Q,8), deq: content of A, H, N?
 (c) Write pseudocode for tail(Q). (d) Complete deq for the NEW circular
 implementation. (e) Why is the new implementation more efficient?</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">Circular queue: tail wraps with remainder: tail(Q) = remainder of ((H + N - 1)/100) or similar;
-deq moves H &lt;- remainder of ((H+1)/100)... Model:<pre class="code">tail: if N = 0 then return H-1 else return remainder of ((H + N - 1) / 100) + ...
-efficiency: no need to shift elements (the old version moved items), so O(1)
-operations instead of O(n).</pre></div>
+      <div class="qtext ans">Circular queue: tail wraps with remainder: tail(Q) = <code>remainder of ((H + N - 1)/100)</code> or similar;
+deq moves H &lt;- remainder of <code>((H+1)/100)</code>... Model:
+ tail: if N = 0 then return H-1 else return remainder of <code>((H + N - 1) / 100)</code> + ... 
+ efficiency: no need to shift elements (the old version moved items), so O(1)
+ operations instead of O(n).</div>
       <p class="tnote"><b>Teaching note.</b> Circular buffers are hard but beautiful: draw the 100 slots as a RING and
 show H/N/tail as three hands. The remainder operation is the whole trick.
 Link to the 2016 circular-queue reservation question (PD-2016-02).</p>
@@ -312,21 +324,19 @@ Link to the 2016 circular-queue reservation question (PD-2016-02).</p>
     <span class="badge">7 marks</span>
     <span class="badge">2023</span>
   </div>
-  <div class="qtext">A = [19,28,11,43,9,16,23] (indexes 1..7). findmin(s,e) / findmax(s,e) return
-the INDEX of min/max in A[s..e]; swap(x,y) swaps values.
-(c)(i) findmax(5,7)? (ii) Complete findmax: tmp &lt;- s ; for k from s+1 to e do ; if A[k] &gt; A[tmp] then tmp &lt;- ____ ; return tmp
-(d) sub1: for j from 1 to 3 do { a &lt;- findmin(j, 8-j); b &lt;- findmax(j, 8-j); swap(j,a); swap(8-j,b) }
-(i) Content of A after first and second pass? (ii) Why does A[6] go wrong after
+  <div class="qtext"><code>A = [19,28,11,43,9,16,23]</code> (indexes 1..7). findmin(s,e) / findmax(s,e) return
+the INDEX of min/max in A<code>[s..e]</code>; swap(x,y) swaps values.
+(c)(i) findmax(5,7)? (ii) Complete findmax: tmp &lt;- s ; for k from s+1 to e do ; if A<code>[k]</code> &gt; A<code>[tmp]</code> then tmp &lt;- ____ ; return tmp<pre class="code"><span class="lang">Pseudocode</span>(d) sub1: for j from 1 to 3 do { a &lt;- findmin(j, 8-j); b &lt;- findmax(j, 8-j); swap(j,a); swap(8-j,b) }</pre>(i) Content of A after first and second pass? (ii) Why does A<code>[6]</code> go wrong after
 the second pass, and how does sub2 fix it (if ... then swap(...) else swap(...))?</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
       <div class="qtext ans">(c)(i) findmax(5,7) over 9,16,23 -&gt; 7. (ii) tmp &lt;- k.
-(d)(i) Pass1: a=findmin(1,7)=5 (value 9), b=findmax(1,7)=4 (43): swap(1,5) -&gt; [9,28,11,43,19,16,23]; swap(6,4) -&gt; [9,28,11,16,19,43,23].
-Pass2: a=findmin(2,6)=3? (11 at index3) swap(2,3); b=findmax(2,6)=6 (43) swap(6,6): [9,11,28,16,19,43,23].
+(d)(i) Pass1: a=findmin(1,7)=5 (value 9), b=findmax(1,7)=4 (43): swap(1,5) -&gt; <code>[9,28,11,43,19,16,23]</code>; swap(6,4) -&gt; <code>[9,28,11,16,19,43,23]</code>.
+Pass2: a=findmin(2,6)=3? (11 at index3) swap(2,3); b=findmax(2,6)=6 (43) swap(6,6): <code>[9,11,28,16,19,43,23]</code>.
 (ii) After pass2 A[6]=43 but b was computed BEFORE swap(j,a) moved elements -
-fix: recompute or swap order; sub2 tests if a = 8-j (same cell) before swapping.
+fix: recompute or swap order; sub2 tests if <code>a = 8-j</code> (same cell) before swapping.
 Model: if a = 8-j then swap(j,b) else swap(8-j,b).</div>
-      <p class="tnote"><b>Teaching note.</b> The &#x27;two pointers meet / double swap&#x27; bug is an expert-level debugging
+      <p class="tnote"><b>Teaching note.</b> The 'two pointers meet / double swap' bug is an expert-level debugging
 lesson: after the first swap, the second index may point at a moved element.
 Great for teaching WHY order of operations in algorithms matters.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="algorithms.html#search">search-sort.html</a> <a class="chip" href="trace-tables.html">trace-tables.html</a> <a class="chip" href="concepts.html#testing">testing.html#debugging</a></p>
@@ -342,23 +352,23 @@ Great for teaching WHY order of operations in algorithms matters.</p>
     <span class="badge">8 marks</span>
     <span class="badge">2023</span>
   </div>
-  <div class="qtext">Floor plan F[i,j], 6 rows x 5 columns, booth numbers.<pre class="code">assign1: F[i,j] &lt;- 5*(i-1) + j</pre>(a)(i) F[5,4]? (ii) indices of booth 17?
+  <div class="qtext">Floor plan F<code>[i,j]</code>, 6 rows x 5 columns, booth numbers.<pre class="code"><span class="lang">Pseudocode</span>assign1: F[i,j] &lt;- 5*(i-1) + j</pre>(a)(i) F<code>[5,4]</code>? (ii) indices of booth 17?
 assign2 reassigns in a serpentine (boustrophedon) pattern:
    row5: 30 29 28 27 26 / row4: 21 22 23 24 25 / ...
-(b)(i) Complete assign2 (if ... then F[i,j] &lt;- 5*(i-1)+? else ...).
+(b)(i) Complete assign2 (if ... then <code>F[i,j] &lt;- 5*</code>(i-1)+? else ...).
 (b)(ii) Write findRow(num) returning the row of booth num.
-isVeg: binary search over sorted array P (10 elements):<pre class="code">left &lt;- 1 ; right &lt;- 10
+isVeg: binary search over sorted array P (10 elements):<pre class="code"><span class="lang">Pseudocode</span>left &lt;- 1 ; right &lt;- 10
 while ______ do
     m &lt;- integral part of (left + right)/2
     if P[m] = num then return TRUE
     else if P[m] &lt; num then ______ else ______</pre></div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">(a)(i) 5*4+4 = 24. (ii) 17 = 5*(4-1)+2 -&gt; F[4,2].
-(b)(i) odd rows left-to-right (5*(i-1)+j), even rows right-to-left:<pre class="code">if i is odd then F[i,j] &lt;- 5*(i-1)+j else F[i,j] &lt;- 5*i - j  (i.e. 5*(i-1)+(6-j)).</pre>(b)(ii) findRow: for n from 1 to 30 do if inRow(n) ... or math: return integral part of ((num-1)/5)+1.
-Binary search blanks: while (left &lt;= right) do ; left &lt;- m + 1 else right &lt;- m - 1.</div>
+      <div class="qtext ans">(a)(i) 5*4+4 = 24. (ii) 17 = 5*(4-1)+2 -&gt; F<code>[4,2]</code>.
+(b)(i) odd rows left-to-right (5*(i-1)+j), even rows right-to-left:<pre class="code"><span class="lang">Pseudocode</span>if i is odd then F[i,j] &lt;- 5*(i-1)+j else F[i,j] &lt;- 5*i - j  (i.e. 5*(i-1)+(6-j)).</pre>(b)(ii) findRow: for n from 1 to 30 do if inRow(n) ... or math: return integral part of <code>((num-1)/5)</code>+1.
+Binary search blanks: while <code>(left &lt;= right)</code> do ; left &lt;- m + 1 else right &lt;- m - 1.</div>
       <p class="tnote"><b>Teaching note.</b> Binary search completion is a guaranteed harder-concept slot. Teach the
-three blanks as a ritual: CONDITION (left &lt;= right), MOVE LEFT (m+1), MOVE RIGHT (m-1).
+three blanks as a ritual: CONDITION <code>(left &lt;= right)</code>, MOVE LEFT <code>(m+1)</code>, MOVE RIGHT (m-1).
 The serpentine array question trains index algebra - do it with a small grid first.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="algorithms.html#search">search-sort.html</a> <a class="chip" href="data-structures.html#arrays">arrays.html</a> <a class="chip" href="pseudocode.html#arrays">pseudocode.html#arrays</a></p>
     </div>
@@ -397,19 +407,19 @@ a good distractor to discuss.</p>
     <span class="badge">8 marks</span>
     <span class="badge">2016</span>
   </div>
-  <div class="qtext">Straight-4 game on 7x7 board BD[col,row]; topC[col] = next free row in column.
-putDisc(col, player): if (1&lt;=col&lt;=7) and (topC[col]&lt;=7) then BD[col,topC[col]] &lt;- player;<pre class="code">topC[col] &lt;- topC[col]+1; return true else return false.</pre>(a) Purpose of each condition? What if putDisc returns false?
-(b) Complete checkCol: connected &lt;- 1 ; i &lt;- topC[___] ; while (i &gt;= 1) and (BD[___] = player) do<pre class="code">connected &lt;- connected+1 ; i &lt;- i-1 ; if connected &gt;= ___ then return true...</pre>(c) Write checkRow in Pascal/C/VB/Java (7 marks).</div>
+  <div class="qtext">Straight-4 game on 7x7 board BD<code>[col,row]</code>; topC[col] = next free row in column.
+putDisc(col, player): if <code>(1&lt;=col&lt;=7)</code> and <code>(topC[col]&lt;=7)</code> then BD<code>[col,topC[col]</code>] &lt;- player;<pre class="code"><span class="lang">Pseudocode</span>topC[col] &lt;- topC[col]+1; return true else return false.</pre>(a) Purpose of each condition? What if putDisc returns false?
+(b) Complete checkCol: <code>connected &lt;- 1</code> ; <code>i &lt;- topC[___]</code> ; while <code>(i &gt;= 1)</code> and (BD[___] = player) do<pre class="code"><span class="lang">Pseudocode</span>connected &lt;- connected+1 ; i &lt;- i-1 ; if connected &gt;= ___ then return true...</pre>(c) Write checkRow in Pascal/C/VB/Java (7 marks).</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">(a) col in range (valid column); column not full (space left). False -&gt; stop<pre class="code">(game over / reject move).</pre>(b) i &lt;- topC[col] - 1 ; BD[col, i] ; connected &gt;= 4.
-(c) checkRow: scan the row containing the last disc:<pre class="code">connected &lt;- 1 ; i &lt;- col - 1
+      <div class="qtext ans">(a) col in range (valid column); column not full (space left). False -&gt; stop
+ (game over / reject move).<pre class="code"><span class="lang">Pseudocode</span>(b) i &lt;- topC[col] - 1 ; BD[col, i] ; connected &gt;= 4.</pre>(c) checkRow: scan the row containing the last disc:<pre class="code"><span class="lang">Pseudocode</span>connected &lt;- 1 ; i &lt;- col - 1
 while (i &gt;= 1) and (BD[i, topC[col]-1] = player) do connected &lt;- connected+1; i &lt;- i-1
 i &lt;- col + 1
 while (i &lt;= 7) and (BD[i, topC[col]-1] = player) do connected &lt;- connected+1; i &lt;- i+1
 return connected &gt;= 4</pre></div>
       <p class="tnote"><b>Teaching note.</b> Game-board questions combine 2D arrays + sentinels + boundary checks.
-The &#x27;scan both ways from the last move&#x27; pattern (connected counter) reappears
+The 'scan both ways from the last move' pattern (connected counter) reappears
 in match-3 style questions. Provide the frame first, ask for the middle.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="data-structures.html#arrays">arrays.html</a> <a class="chip" href="concepts.html#modularity">functions.html</a> <a class="chip" href="python.html#functions">python.html#functions</a></p>
     </div>
@@ -428,14 +438,14 @@ in match-3 style questions. Provide the frame first, ask for the middle.</p>
     <span class="badge">1 marks</span>
     <span class="badge">2023</span>
   </div>
-  <div class="qtext">NUM is an integer array with N values. Purpose of:<pre class="code">i &lt;- 1 ; A &lt;- NUM[i]
+  <div class="qtext">NUM is an integer array with N values. Purpose of:<pre class="code"><span class="lang">Pseudocode</span>i &lt;- 1 ; A &lt;- NUM[i]
 WHILE i &lt; N DO
     i &lt;- i + 1
     IF NUM[i] &gt; A THEN A &lt;- NUM[i]</pre></div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
       <div class="qtext ans">C. To find the maximum value in NUM.</div>
-      <p class="tnote"><b>Teaching note.</b> &#x27;What is the purpose?&#x27; MCs are conceptual, not computational. Ask: what does
+      <p class="tnote"><b>Teaching note.</b> 'What is the purpose?' MCs are conceptual, not computational. Ask: what does
 A end up holding, and what is i doing? (i is just the cursor.)</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="concepts.html#loop">concepts.html#loops</a> <a class="chip" href="algorithms.html#patterns">algorithm-patterns.html</a></p>
     </div>
@@ -450,19 +460,19 @@ A end up holding, and what is i doing? (i is just the cursor.)</p>
     <span class="badge">2 marks</span>
     <span class="badge">2025</span>
   </div>
-  <div class="qtext">The pseudocode for computing the highest score is:<pre class="code">N &lt;- 5
+  <div class="qtext">The pseudocode for computing the highest score is:<pre class="code"><span class="lang">Pseudocode</span>N &lt;- 5
 Smax &lt;- 1
 for i from 2 to N
     if JS[i] &gt; JS[Smax]
-        Smax &lt;- i</pre>(i) How many times will &#x27;if JS[i] &gt; JS[Smax]&#x27; be executed?
-(ii) What is the benefit of using &#x27;N&#x27; instead of &#x27;5&#x27; in the loop?</div>
+        Smax &lt;- i</pre>(i) How many times will <code>'if JS[i] &gt; JS[Smax]'</code> be executed?
+(ii) What is the benefit of using <code>'N'</code> instead of <code>'5'</code> in the loop?</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">(i) The loop runs for i = 2,3,4,5 -&gt; the if statement executes 4 times.
+      <div class="qtext ans">(i) i takes the values 2, 3, 4 and 5 - the if statement executes 4 times.
 (ii) Using N makes the algorithm general: it works for any number of judges
 without rewriting the loop bound. (Reusability / flexibility.)</div>
-      <p class="tnote"><b>Teaching note.</b> Trace tables beat guessing here: list i = 2..4 with &#x27;is the if executed? YES x4&#x27;.
-Loop-count questions are free marks IF you remember: FOR a to b runs (b - a + 1)
+      <p class="tnote"><b>Teaching note.</b> Trace tables beat guessing here: list <code>i = 2</code>..4 with 'is the if executed? YES x4'.
+Loop-count questions are free marks IF you remember: FOR a to b runs <code>(b - a + 1)</code>
 times; WHILE runs until the condition first fails.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="trace-tables.html">trace-tables.html</a> <a class="chip" href="pseudocode.html#for">pseudocode.html#for</a> <a class="chip" href="concepts.html#loop">concepts.html#loops</a></p>
     </div>
@@ -477,13 +487,13 @@ times; WHILE runs until the condition first fails.</p>
     <span class="badge">4 marks</span>
     <span class="badge">2026</span>
   </div>
-  <div class="qtext">Flowchart trace: START -&gt; READ N -&gt; i &lt;- 1, S &lt;- 0 -&gt;
-[DECISION i &lt;= N?] --yes--&gt; [S &lt;- S + i ; i &lt;- i + 1] loop back --no--&gt; [OUTPUT S] -&gt; STOP
-For N = 4, what is output? And what does the flowchart compute in general?</div>
+  <div class="qtext">Flowchart trace: START -&gt; READ N -&gt; <code>i &lt;- 1</code>, <code>S &lt;- 0 -</code>&gt;
+<code>[DECISION i &lt;= N?]</code> --yes--&gt; <code>[S &lt;- S + i ; i &lt;- i + 1]</code> loop back --no--&gt; <code>[OUTPUT S]</code> -&gt; STOP
+For <code>N = 4</code>, what is output? And what does the flowchart compute in general?</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">S = 1+2+3+4 = 10. In general it computes the sum 1+2+...+N = N(N+1)/2.
-Flowchart symbols: oval=terminal, parallelogram=input/output, rectangle=process,
+      <div class="qtext ans"><code>S = 1+2+3+4 = 10</code>. In general it computes the sum 1+2+...+N = N<code>(N+1)</code>/2.
+Flowchart symbols: oval=terminal, <code>parallelogram=input/output</code>, rectangle=process,
 diamond=decision, arrows=flow.</div>
       <p class="tnote"><b>Teaching note.</b> Read flowcharts top-to-bottom following arrows; put a tick on the decision
 each pass. This is the visual twin of the FOR-loop trace table on
@@ -502,23 +512,23 @@ trace-tables.html - practice both.</p>
     <span class="badge">2020</span>
   </div>
   <div class="qtext">N consecutive numbers S..S+N-1 are stored in A with one missing; FC1/FC2/FC3
-find it. FC1: nested loop marking found &lt;- TRUE for each i in range, output i<pre class="code">if never found. FC2: Boolean array B[j] of the stored numbers, then scan B for</pre>the index not marked. FC3: temp &lt;- product of i in S..S+N-1; sum &lt;- sum of A[i];
+find it. FC1: nested loop marking found &lt;- TRUE for each i in range, output i<pre class="code"><span class="lang">Pseudocode</span>if never found. FC2: Boolean array B[j] of the stored numbers, then scan B for</pre>the index not marked. FC3: temp &lt;- product of i in S..S+N-1; <code>sum &lt;- sum of A[i]</code>;
 output temp - sum.
-(a) Trace FC1 with N=10, S=5, A = [5,6,7,8,9,11,12,13,14,15]? missing = 10.
+(a) Trace FC1 with <code>N=10</code>, <code>S=5</code>, <code>A = [5,6,7,8,9,11,12,13,14,15]</code>? <code>missing = 10</code>.
 (c) What do temp and sum represent? Advantage of FC3 over FC1/FC2?
 (d) With TWO missing numbers, which algorithm fails and why?</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">(a) FC1 checks every candidate i against every A[j]: O(N^2); FC2 marks seen
+      <div class="qtext ans">(a) FC1 checks every candidate i against every A<code>[j]</code>: O(N^2); FC2 marks seen
 numbers in O(N) then one scan; FC3 uses sum arithmetic: temp = sum of full range
 (plus product? per line 4 temp &lt;- temp * i -&gt; product!) - model answer: temp is
 the PRODUCT of the full range and sum the sum of A; temp - sum is meaningless -
 the intended trick uses SUM: advantage: single pass, O(N), constant extra space.
 (d) FC1 fails? No - FC1 still works with two missing (outputs both in order?);
-FC3 (sum/product trick) fails because one equation can&#x27;t recover two unknowns.
+FC3 (sum/product trick) fails because one equation can't recover two unknowns.
 Model: FC3 fails.</div>
       <p class="tnote"><b>Teaching note.</b> Algorithm-efficiency comparison is a 2C signature. Draw the three algorithms
-as &#x27;passes over data&#x27; pictures: FC1 = N scans of N; FC2 = 2 scans; FC3 = 2 scans
+as 'passes over data' pictures: FC1 = N scans of N; FC2 = 2 scans; FC3 = 2 scans
 but no searching. Then discuss the two-missing-number case as a maths limit.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="algorithms.html#patterns">algorithm-patterns.html</a> <a class="chip" href="concepts.html#efficiency">concepts.html#efficiency</a> <a class="chip" href="trace-tables.html">trace-tables.html</a></p>
     </div>
@@ -533,25 +543,21 @@ but no searching. Then discuss the two-missing-number case as a maths limit.</p>
     <span class="badge">8 marks</span>
     <span class="badge">2022</span>
   </div>
-  <div class="qtext">Mary&#x27;s subprogram with array A (N values).<pre class="code">ALG1: B &lt;- 0 ; for i from 1 to N do ; if A[i]=1 then B &lt;- B+1 ;
-      if B &gt;= N/2 then ch &lt;- &#x27;Y&#x27; else ch &lt;- &#x27;N&#x27;</pre><pre class="code">ALG2: i &lt;- 1 ; B &lt;- 0 ; while (i &lt;= N) AND (B &lt; N/2) do ; if A[i]=1 then B&lt;-B+1 ; i&lt;-i+1 ;
-      if B &gt;= N/2 then ch &lt;- &#x27;Y&#x27; else ch &lt;- &#x27;N&#x27;</pre>(a) N=6, A=[1,0,1,0,0,0]: final B and ch?
-(c) N=6, A=[1,1,1,1,0,0]: how many times is ALG2&#x27;s line 4 executed?
-(e) ALG3: B &lt;- 0 ; for i from 1 to N do B &lt;- B + A[i] ; ... Complete line 3.
-(f) For very large N, which is more efficient, ALG1 or ALG3?</div>
+  <div class="qtext">Mary's subprogram with array A (N values).<pre class="code"><span class="lang">Pseudocode</span>ALG1: B &lt;- 0 ; for i from 1 to N do ; if A[i]=1 then B &lt;- B+1 ;
+      if B &gt;= N/2 then ch &lt;- 'Y' else ch &lt;- 'N'</pre><pre class="code"><span class="lang">Pseudocode</span>ALG2: i &lt;- 1 ; B &lt;- 0 ; while (i &lt;= N) AND (B &lt; N/2) do ; if A[i]=1 then B&lt;-B+1 ; i&lt;-i+1 ;
+      if B &gt;= N/2 then ch &lt;- 'Y' else ch &lt;- 'N'</pre>(a) <code>N=6</code>, <code>A=[1,0,1,0,0,0]</code>: final B and ch?
+(c) <code>N=6</code>, <code>A=[1,1,1,1,0,0]</code>: how many times is ALG2's line 4 executed?<pre class="code"><span class="lang">Pseudocode</span>(e) ALG3: B &lt;- 0 ; for i from 1 to N do B &lt;- B + A[i] ; ... Complete line 3.</pre>(f) For very large N, which is more efficient, ALG1 or ALG3?</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">(a) B=2, ch=&#x27;N&#x27; (2 &gt;= 3 is false).
-(c) ALG2 stops early: after i=4, B=4 &gt;= 3 -&gt; loop ends; line 4 executed 4 times.
-(e) B &lt;- B + A[i]  (sums the 0/1 flags - same as counting).
-(f) ALG3: single pass, no early-exit check needed / ALG2 can exit early on
+      <div class="qtext ans">(a) <code>B=2</code>, <code>ch='N'</code> <code>(2 &gt;= 3 is false)</code>.
+(c) ALG2 stops early: after <code>i=4</code>, <code>B=4</code> &gt;= 3 -&gt; loop ends; line 4 executed 4 times.<pre class="code"><span class="lang">Pseudocode</span>(e) B &lt;- B + A[i]  (sums the 0/1 flags - same as counting).</pre>(f) ALG3: single pass, no early-exit check needed / ALG2 can exit early on
 average; marking accepts: ALG3 is more efficient for large N because it avoids
 the repeated comparison overhead? - model: ALG2 may finish early (best case),
 but ALG3 is simpler/one-pass; accepted answer per scheme: ALG2, because it can
 stop as soon as half the values are found.</div>
       <p class="tnote"><b>Teaching note.</b> This question is a mini-course in efficiency: full scan vs early exit vs
-sum-trick. Use it to teach &#x27;best case vs worst case&#x27; gently, and to link the
-counting pattern (B &lt;- B + 1) with the sum trick (B &lt;- B + A[i]).</p>
+sum-trick. Use it to teach 'best case vs worst case' gently, and to link the
+counting pattern <code>(B &lt;- B + 1)</code> with the sum trick <code>(B &lt;- B + A[i])</code>.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="trace-tables.html">trace-tables.html</a> <a class="chip" href="concepts.html#efficiency">concepts.html#efficiency</a> <a class="chip" href="algorithms.html#patterns">algorithm-patterns.html</a> <a class="chip" href="python.html#while">python.html#while</a></p>
     </div>
   </details>
@@ -565,17 +571,19 @@ counting pattern (B &lt;- B + 1) with the sum trick (B &lt;- B + A[i]).</p>
     <span class="badge">7 marks</span>
     <span class="badge">2022</span>
   </div>
-  <div class="qtext">FillNo assigns 1..9 spirally clockwise into a 3x3 array A[i,j] using X,Y (position),
+  <div class="qtext">FillNo assigns 1..9 spirally clockwise into a 3x3 array A<code>[i,j]</code> using X,Y (position),
 D (direction 0..3), DX,DY (direction vectors). Lines 9-10 test boundary/occupied.
-(a) With line 8 modified to A[4-X, 4-Y] &lt;- k and line 10 modified accordingly,<pre class="code">write the resulting array.</pre>(b)(i) Modify lines 8 and 10 so A becomes [[1,8,7],[2,9,6],[3,4,5]] (counter-clockwise / different start).
-(b)(ii) Modify only one line so A = [[9,8,7],[2,1,6],[3,4,5]].</div>
+(a) With line 8 modified to A[4-X, 4-Y] &lt;- k and line 10 modified accordingly,
+    write the resulting array.
+(b)(i) Modify lines 8 and 10 so A becomes <code>[[1,8,7]</code>,<code>[2,9,6]</code>,<code>[3,4,5]</code>] (counter-clockwise / different start).
+(b)(ii) Modify only one line so <code>A = [[9,8,7]</code>,<code>[2,1,6]</code>,<code>[3,4,5]</code>].</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
       <div class="qtext ans">(a) The modifications mirror the walk: numbers fill the spiral reflected
 across the centre - result is the spiral written into the mirrored cell.
 (b)(i) Change the direction table order (D vectors) and the write cell;
-(b)(ii) e.g. change line 12 &#x27;D &lt;- remainder of (D/4)&#x27; to &#x27;D &lt;- remainder of (D+2)/4&#x27;? <pre class="code">Model: reversing direction = start D at 2 (or 3) - one-line change: line 4 D &lt;- 2.</pre></div>
-      <p class="tnote"><b>Teaching note.</b> Direction-vector spirals are the &#x27;boss level&#x27; of array questions. Teach DX/DY
+(b)(ii) e.g. change line 12 'D &lt;- remainder of <code>(D/4)</code><code>' to '</code>D &lt;- remainder of <code>(D+2)</code>/4'? <pre class="code"><span class="lang">Pseudocode</span>Model: reversing direction = start D at 2 (or 3) - one-line change: line 4 D &lt;- 2.</pre></div>
+      <p class="tnote"><b>Teaching note.</b> Direction-vector spirals are the <code>'boss level'</code> of array questions. Teach DX/DY
 as a compass table (0:E=(1,0), 1:S=(0,1), 2:W=(-1,0), 3:N=(0,-1)) and simulate
 9 steps on grid paper before touching the code.</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="data-structures.html#arrays">arrays.html</a> <a class="chip" href="trace-tables.html">trace-tables.html</a> <a class="chip" href="pseudocode.html#arrays">pseudocode.html#arrays</a></p>
@@ -596,20 +604,22 @@ as a compass table (0:E=(1,0), 1:S=(0,1), 2:W=(-1,0), 3:N=(0,-1)) and simulate
     <span class="badge">2016</span>
   </div>
   <div class="qtext">CmpRStr(S,T) compares two strings stored in arrays S,T (0-based). It slides
-S over T looking for a place where two adjacent characters are swapped:<pre class="code">len &lt;- length of S ; count &lt;- 0
-if len = length of T then { j &lt;- 0
-  while j &lt; len-1 do
-    if S[j] = T[j] then { if (S[j+1] = T[j+1]) then count &lt;- -1? ... }
-  ... }</pre>(c) Write the return values for S=&#x27;banana&#x27;, T=&#x27;banna&#x27; / &#x27;canana&#x27; / &#x27;abanan&#x27;.
+S over T looking for a place where two adjacent characters are swapped:
+   len &lt;- length of S ; <code>count &lt;- 0</code>
+   if len = length of T then { <code>j &lt;- 0</code>
+     while j &lt; len-1 do
+       if S[j] = T[j] then { if <code>(S[j+1] = T[j+1])</code> then <code>count &lt;- -1</code>? ... }
+     ... }
+(c) Write the return values for <code>S='banana'</code>, <code>T='banna' / 'canana' / 'abanan'</code>.
 (Interpretation: count counts positions where adjacent chars are swapped; -1 signals mismatch elsewhere.)</div>
   <details class="qans"><summary>Model answer &amp; teaching notes</summary>
     <div class="ansbody">
-      <div class="qtext ans">&#x27;banana&#x27; vs &#x27;banna&#x27;: no adjacent swap -&gt; -1 (lengths equal but no swap found /
-characters differ elsewhere). &#x27;banana&#x27; vs &#x27;canana&#x27;: swap of b/c at position 0
-with the rest equal -&gt; count = 1. &#x27;banana&#x27; vs &#x27;abanan&#x27;: adjacent swap at front
--&gt; count = 1 (model per scheme: 0 / 1 / 1 depending on exact sentinel rules).
+      <div class="qtext ans"><code>'banana'</code> vs <code>'banna'</code>: no adjacent swap -&gt; -1 (lengths equal but no swap found /
+characters differ elsewhere). <code>'banana'</code> vs <code>'canana'</code>: swap of b/c at position 0
+with the rest equal -&gt; <code>count = 1</code>. <code>'banana'</code> vs <code>'abanan'</code>: adjacent swap at front
+-&gt; <code>count = 1</code> (model per scheme: 0 / 1 / 1 depending on exact sentinel rules).
 Students must trace j-by-judge; the sentinel -1 catches non-swap mismatches.</div>
-      <p class="tnote"><b>Teaching note.</b> String comparison by &#x27;sliding window&#x27; is rare but appears as the expert
+      <p class="tnote"><b>Teaching note.</b> String comparison by 'sliding window' is rare but appears as the expert
 question. Teach: write both strings on paper with index rulers, compare
 character pairs, and watch for the two special return values (-1 vs count).</p>
       <p class="qlinks"><b>Related:</b> <a class="chip" href="python.html#strings">strings.html</a> <a class="chip" href="trace-tables.html">trace-tables.html</a></p>

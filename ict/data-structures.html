@@ -52,29 +52,29 @@
     </svg>
     <div class="grid" style="margin-top:8px">
       <div class="card"><h3>Reading &amp; writing</h3>
-        <pre><code># Python, 0-based
+        <pre class="code"><span class="lang">Python</span><span class="c"># Python, 0-based</span>
 A = ["Beef","Onion","Bread","Bread"]
 A[0]        # "Beef"
 A[3] = "Tomato"
-len(A)      # 4</code></pre></div>
+len(A)      # 4</pre></div>
       <div class="card"><h3>Index algebra</h3>
         <p class="small">Booth-number style questions (DSE 2023 Q2) hide a formula inside the index:
         <code>F[i,j] = 5*(i-1) + j</code>. Substitute, don't guess. Serpentine rows flip the column term.</p></div>
       <div class="card"><h3>Counting pattern</h3>
-        <pre><code>freq = [0]*10
+        <pre class="code"><span class="lang">Pseudocode</span>freq = [0]*10
 for vote in votes:
     freq[vote] += 1
-# freq[k] = how many times k appeared</code></pre>
+<span class="c"># freq[k] = how many times k appeared</span></pre>
         <p class="small muted">The single most reused new-syllabus pattern — <a href="papers-python.html#ns-2026-04a">NS-2026-04a</a>.</p></div>
       <div class="card"><h3>Reversal &amp; rotation</h3>
-        <pre><code># reverse into B
+        <pre class="code"><span class="lang">Python</span><span class="c"># reverse into B</span>
 for i in range(N):
     B[N-1-i] = A[i]
-# left-rotate with a temp
+<span class="c"># left-rotate with a temp</span>
 ch = A[0]
 for i in range(N-1):
     B[i] = A[i+1]
-B[N-1] = ch</code></pre>
+B[N-1] = ch</pre>
         <p class="small muted">From <a href="papers-python.html#ns-2025-06a">NS-2025-06a</a> &amp; <a href="papers-python.html#ns-2025-06b">NS-2025-06b</a>.</p></div>
     </div>
   </div>
@@ -123,10 +123,10 @@ B[N-1] = ch</code></pre>
     </svg>
     <div class="grid">
       <div class="card"><h3>Operations</h3>
-        <pre><code>push(S, x)   # put on top
+        <pre class="code"><span class="lang">Python</span>push(S, x)   # put on top
 pop(S)       # take from top
-# stack S = [Bread, Beef, Onion]
-# pop() returns Onion</code></pre>
+<span class="c"># stack S = [Bread, Beef, Onion]</span>
+<span class="c"># pop() returns Onion</span></pre>
         <p class="small muted">Legacy 2D used subprograms <code>push(S,K)</code>, <code>pop(S)</code>,
         <code>clear(S)</code>, <code>isEmpty(S)</code> — <a href="papers-pseudocode.html#pd-2022-02">PD-2022-02</a>.</p></div>
       <div class="card"><h3>Why stacks appear</h3>
@@ -136,6 +136,17 @@ pop(S)       # take from top
       <div class="card"><h3>Flip vs pop</h3>
         <p class="small"><code>flip(S)</code> reverses the whole stack (DSE 2023 Q1). Trace it as: copy to a new list
         backwards. Combined with push it builds "insert at bottom" behaviour.</p></div>
+      <div class="card"><h3>Trace: push / pop</h3>
+        <div class="tbl-scroll"><table class="tbl"><thead><tr><th>Operation</th><th>Stack (bottom → top)</th><th>Returns</th></tr></thead>
+        <tbody>
+        <tr><td>push(Bread)</td><td>Bread</td><td>—</td></tr>
+        <tr><td>push(Beef)</td><td>Bread, Beef</td><td>—</td></tr>
+        <tr><td>push(Onion)</td><td>Bread, Beef, Onion</td><td>—</td></tr>
+        <tr><td>pop()</td><td>Bread, Beef</td><td>Onion</td></tr>
+        <tr><td>push(Tomato)</td><td>Bread, Beef, Tomato</td><td>—</td></tr>
+        <tr><td>pop()</td><td>Bread, Beef</td><td>Tomato</td></tr>
+        </tbody></table></div>
+        <p class="small muted">pop returns the <b>top</b>, never the bottom.</p></div>
     </div>
   </div>
 </section>
@@ -160,10 +171,22 @@ pop(S)       # take from top
         Count of items = <code>T - H + 1</code> if T≥H else <code>N - H + T</code>... careful: for the 2016 reservation
         queue (start/next) the count is <code>next - start</code> or <code>n - start + next</code>.</p></div>
       <div class="card"><h3>Queue vs stack</h3>
-        <table class="kwtable" style="margin-top:6px"><tr><th></th><th>Stack</th><th>Queue</th></tr>
-        <tr><td>Order</td><td>LIFO</td><td>FIFO</td></tr>
+        <div class="tbl-scroll"><table class="tbl"><thead><tr><th></th><th>Stack</th><th>Queue</th></tr></thead>
+        <tbody>
+        <tr><td>Order</td><td><code>LIFO</code></td><td><code>FIFO</code></td></tr>
         <tr><td>Both act on</td><td>top only</td><td>two ends</td></tr>
-        <tr><td>Real life</td><td>undo, plates</td><td>waiting list, print job</td></tr></table></div>
+        <tr><td>Real life</td><td>undo, plates</td><td>waiting list, print job</td></tr>
+        </tbody></table></div></div>
+      <div class="card"><h3>Trace: enq / deq</h3>
+        <div class="tbl-scroll"><table class="tbl"><thead><tr><th>Operation</th><th>Queue (front → tail)</th><th>Returns</th></tr></thead>
+        <tbody>
+        <tr><td>enq(Beef)</td><td>Beef</td><td>—</td></tr>
+        <tr><td>enq(Bread)</td><td>Beef, Bread</td><td>—</td></tr>
+        <tr><td>deq()</td><td>Bread</td><td>Beef</td></tr>
+        <tr><td>enq(Onion)</td><td>Bread, Onion</td><td>—</td></tr>
+        <tr><td>deq()</td><td>Onion</td><td>Bread</td></tr>
+        </tbody></table></div>
+        <p class="small muted">deq removes the <b>front</b>; enq adds at the <b>tail</b>.</p></div>
     </div>
   </div>
 </section>
@@ -171,14 +194,16 @@ pop(S)       # take from top
 <section class="band" id="choose" style="padding:48px 0">
   <div class="wrap" style="padding:0">
     <div class="sec-head"><span class="cap">§5</span><h2>Which structure, which question?</h2></div>
-    <table class="kwtable">
-      <tr><th>Question says…</th><th>Reach for</th><th>Example</th></tr>
-      <tr><td>"undo", "reverse", "evaluate expression", "top element"</td><td>stack</td><td>PD-2022-02</td></tr>
-      <tr><td>"waiting", "first come first served", "print queue"</td><td>queue</td><td>PD-2016-02, PD-2020-03</td></tr>
-      <tr><td>"grid", "seat", "board", "map"</td><td>2D array</td><td>PD-2023-02, PD-2016-04</td></tr>
-      <tr><td>"count occurrences", "votes", "frequency"</td><td>array as counter</td><td>NS-2026-04a</td></tr>
-      <tr><td>"sorted list", "find quickly"</td><td>binary search</td><td>PD-2023-02 isVeg</td></tr>
-    </table>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>Question says…</th><th>Reach for</th><th>Example</th></tr></thead>
+      <tbody>
+      <tr><td>"undo", "reverse", "evaluate expression", "top element"</td><td>stack</td><td><a href="papers-pseudocode.html#pd-2022-02">PD-2022-02</a></td></tr>
+      <tr><td>"waiting", "first come first served", "print queue"</td><td>queue</td><td><a href="papers-pseudocode.html#pd-2016-02">PD-2016-02</a>, <a href="papers-pseudocode.html#pd-2020-03">PD-2020-03</a></td></tr>
+      <tr><td>"grid", "seat", "board", "map"</td><td>2D array</td><td><a href="papers-pseudocode.html#pd-2023-02">PD-2023-02</a>, <a href="papers-pseudocode.html#pd-2016-04">PD-2016-04</a></td></tr>
+      <tr><td>"count occurrences", "votes", "frequency"</td><td>array as counter</td><td><a href="papers-python.html#ns-2026-04a">NS-2026-04a</a></td></tr>
+      <tr><td>"sorted list", "find quickly"</td><td>binary search</td><td><a href="papers-pseudocode.html#pd-2023-02">PD-2023-02</a> isVeg</td></tr>
+      </tbody>
+    </table></div>
   </div>
 </section>
 
