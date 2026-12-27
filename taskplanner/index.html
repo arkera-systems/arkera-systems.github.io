@@ -164,6 +164,59 @@ body::after {
 .no-tasks-msg .big-icon { font-size:3rem; display:block; margin-bottom:12px; opacity:.7; }
 .no-tasks-msg p { font-family:'Space Mono',monospace; font-size:.85rem; color:var(--text-secondary); letter-spacing:1px; }
 
+/* ── TIMELINE WINDOW ── */
+.timeline-panel { margin-bottom:28px; }
+.timeline-panel .panel-header { justify-content:space-between; flex-wrap:wrap; row-gap:10px; }
+.tl-controls { display:flex; gap:6px; margin-left:auto; }
+.tl-btn { font-family:'Space Mono',monospace; font-size:.7rem; font-weight:700; padding:7px 12px; border:var(--border); background:#504945; color:var(--text-primary); cursor:pointer; transition:all .15s ease; letter-spacing:1px; line-height:1; }
+.tl-btn:hover { transform:translate(-1px,-1px); box-shadow:3px 3px 0 #1d2021; background:#665c54; }
+.tl-btn:active { transform:translate(1px,1px); box-shadow:none; }
+.timeline-body { padding:10px 14px 14px; position:relative; }
+.timeline-track { position:relative; height:190px; overflow:hidden; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.timeline-track.panning { cursor:grabbing; }
+.tl-axis { position:absolute; left:0; right:0; top:50%; height:3px; margin-top:-1px; background:#504945; z-index:2; pointer-events:none; }
+.tl-past { position:absolute; left:0; top:0; bottom:0; background:rgba(29,32,33,.30); z-index:1; pointer-events:none; }
+.tl-zone { position:absolute; top:6px; font-family:'Space Mono',monospace; font-size:.6rem; letter-spacing:2px; color:var(--text-secondary); opacity:.65; z-index:1; pointer-events:none; }
+.tl-zone--past { left:10px; }
+.tl-zone--future { right:10px; }
+.tl-tick { position:absolute; top:50%; width:0; z-index:2; pointer-events:none; }
+.tl-tick::before { content:''; position:absolute; left:-1px; top:2px; width:2px; height:8px; background:#504945; }
+.tl-tick-label { position:absolute; left:0; top:14px; transform:translateX(-50%); font-family:'Space Mono',monospace; font-size:.6rem; color:var(--text-secondary); white-space:nowrap; }
+.tl-tick.midnight .tl-tick-label { color:var(--text-primary); font-weight:700; }
+.tl-node { position:absolute; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; background:var(--tl-cat,#8ec07c); border:3px solid #1d2021; z-index:4; cursor:pointer; transition:transform .12s ease; }
+.tl-node:hover { transform:scale(1.35); z-index:6; }
+.tl-node.overdue { animation:tlPulse 1.2s ease-in-out infinite; }
+@keyframes tlPulse { 0%,100%{box-shadow:0 0 0 0 rgba(204,36,29,.55)} 50%{box-shadow:0 0 0 7px rgba(204,36,29,0)} }
+.tl-node.completed { opacity:.45; }
+.tl-node.completed::after { content:'✓'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:8px; font-weight:700; color:#282828; }
+.tl-stem { position:absolute; bottom:50%; width:2px; margin-left:-1px; background:#504945; z-index:2; pointer-events:none; }
+.tl-stem.completed { opacity:.4; }
+.tl-label { position:absolute; transform:translateX(-50%); font-size:.72rem; font-weight:700; padding:3px 10px; border:2px solid; background:var(--container-bg); white-space:nowrap; max-width:180px; overflow:hidden; text-overflow:ellipsis; z-index:3; cursor:pointer; transition:transform .12s ease; }
+.tl-label:hover { transform:translateX(-50%) scale(1.06); z-index:6; }
+.tl-label.completed { opacity:.45; text-decoration:line-through; }
+.tl-now { position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:#d79921; z-index:5; pointer-events:none; }
+.tl-now.offview { display:none; }
+.tl-now-label { position:absolute; top:4px; left:6px; font-family:'Space Mono',monospace; font-size:.58rem; font-weight:700; letter-spacing:2px; color:#282828; background:#d79921; padding:2px 6px; border:2px solid #1d2021; white-space:nowrap; }
+.tl-now.flip .tl-now-label { left:auto; right:6px; }
+.tl-empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Space Mono',monospace; font-size:.85rem; letter-spacing:1px; color:var(--text-secondary); z-index:3; }
+.tl-tooltip { position:absolute; z-index:50; background:#3c3836; border:var(--border); box-shadow:var(--shadow-sm); padding:10px 14px; max-width:280px; pointer-events:none; display:none; }
+.tl-tt-name { font-weight:700; font-size:.9rem; margin-bottom:6px; }
+.tl-tt-meta { display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap; }
+.tl-tt-cat { font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; padding:2px 8px; border:2px solid; background:var(--container-bg); }
+.tl-tt-date { font-family:'Space Mono',monospace; font-size:.68rem; color:var(--text-secondary); }
+.tl-tt-status { font-family:'Space Mono',monospace; font-size:.72rem; font-weight:700; }
+.task-card.tl-hover { box-shadow:0 0 0 3px #d79921, var(--shadow-sm); }
+.task-card.tl-flash { animation:tlFlash 1.2s ease; }
+@keyframes tlFlash { 0%,100%{box-shadow:var(--shadow-sm)} 30%{box-shadow:0 0 0 4px #d79921, 6px 6px 0 #1d2021} }
+
+@media (max-width:768px) {
+  .timeline-track { height:150px; }
+  .tl-label { font-size:.62rem; max-width:110px; }
+  .tl-zone { display:none; }
+  .tl-controls { margin-left:0; width:100%; justify-content:flex-end; }
+  .tl-now-label { top:auto; bottom:4px; } /* short track: top tag would collide with row-2 labels */
+}
+
 /* ── MODALS (CENTERED & DIMMED) ── */
 .modal-overlay {
   position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:15000; display:flex; align-items:center; justify-content:center; pointer-events:auto; animation:fadeIn .2s ease;
@@ -268,6 +321,22 @@ select.glass-input { cursor:pointer; appearance:none; -webkit-appearance:none; b
 <div id="gridLinesContainer"></div>
 
 <div class="container">
+  <div class="panel timeline-panel" id="timelinePanel">
+    <div class="panel-header">
+      <span class="icon">◷</span><h2>Timeline</h2>
+      <div class="tl-controls">
+        <button class="tl-btn" id="tlZoomOut" title="Zoom out">−</button>
+        <button class="tl-btn" id="tlZoomIn" title="Zoom in">+</button>
+        <button class="tl-btn" id="tlFit" title="Fit all tasks">FIT</button>
+        <button class="tl-btn" id="tlNow" title="Center on now">NOW</button>
+      </div>
+    </div>
+    <div class="timeline-body">
+      <div class="timeline-track" id="timelineTrack"></div>
+      <div class="tl-tooltip" id="tlTooltip"></div>
+    </div>
+  </div>
+
   <div class="clock-container"><div id="appClock" data-direction="count-up">00:00:00</div></div>
 
   <div class="stats-bar">
@@ -632,6 +701,7 @@ function renderTasks() {
   totalCountEl.textContent=tasks.length;
   activeCountEl.textContent=activeCount;
   completedCountEl.textContent=completedCount;
+  TimelineView.render();
 
   if(tasks.length===0){taskListEl.innerHTML=`<div class="no-tasks-msg"><span class="big-icon">//</span><p>No tasks yet. Build something.</p></div>`;return;}
 
@@ -667,6 +737,240 @@ function renderTasks() {
     if(el) window._taskCountdownDisplays.set(task.id,new AnimatedTimeDisplay(`cd-${task.id}`,'00:00:00:00'));
   });
 }
+
+// ════════════════════════════════════════
+// TIMELINE WINDOW (past / upcoming task timeline)
+// Horizontal axis: past tasks left of the NOW line, upcoming right.
+// Pan (drag/wheel), zoom (ctrl+wheel / buttons), hover tooltip, click → focus task card.
+// ════════════════════════════════════════
+const TimelineView = {
+  track:null, tooltip:null, zoom:1, span:0, viewStart:0, fitMode:true,
+  dragging:false, dragMoved:false, dragStartX:0, dragStartView:0, tooltipId:null,
+
+  init() {
+    this.track=document.getElementById('timelineTrack');
+    this.tooltip=document.getElementById('tlTooltip');
+    if(!this.track||!this.tooltip)return;
+    const self=this;
+
+    document.getElementById('tlZoomIn').addEventListener('click',()=>self.zoomAt(1.5));
+    document.getElementById('tlZoomOut').addEventListener('click',()=>self.zoomAt(1/1.5));
+    document.getElementById('tlFit').addEventListener('click',()=>{self.zoom=1;self.fitMode=true;self.fit();self.render();});
+    document.getElementById('tlNow').addEventListener('click',()=>{
+      const w=self.track.clientWidth||800, eff=w/self.pxPerMs;
+      self.viewStart=Date.now()-eff/2; self.fitMode=false; self.clampView(eff); self.render();
+    });
+
+    // Pan via pointer events (mouse + touch); document-level so drag survives leaving the track
+    this.track.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      self.dragging=true; self.dragMoved=false; self.dragStartX=e.clientX; self.dragStartView=self.viewStart;
+      self.track.classList.add('panning'); self.hideTooltip();
+      document.body.style.userSelect='none';
+    });
+    document.addEventListener('pointermove',e=>{
+      if(!self.dragging)return;
+      const dx=e.clientX-self.dragStartX;
+      if(Math.abs(dx)>4)self.dragMoved=true;
+      self.viewStart=self.dragStartView-dx/self.pxPerMs;
+      self.fitMode=false;
+      self.clampView(self.track.clientWidth/self.pxPerMs);
+      self.render();
+    });
+    const endDrag=()=>{
+      if(!self.dragging)return;
+      self.dragging=false; self.track.classList.remove('panning');
+      document.body.style.userSelect='';
+      setTimeout(()=>self.dragMoved=false,0); // click fires before this timeout → suppress click after a drag
+    };
+    document.addEventListener('pointerup',endDrag);
+    document.addEventListener('pointercancel',endDrag);
+
+    // Hover tooltip (delegated — nodes are rebuilt on every render)
+    this.track.addEventListener('pointerover',e=>{ if(!self.dragging){const n=e.target.closest('.tl-node'); if(n)self.showTooltip(n);} });
+    this.track.addEventListener('pointerout',e=>{ if(e.target.closest('.tl-node'))self.hideTooltip(); });
+
+    // Click node/label → scroll to + flash the matching task card
+    this.track.addEventListener('click',e=>{
+      if(self.dragMoved)return;
+      const n=e.target.closest('.tl-node,.tl-label');
+      if(n)self.focusTask(n.dataset.id);
+    });
+
+    // Wheel pans the timeline; ctrl/cmd+wheel zooms at the cursor
+    this.track.addEventListener('wheel',e=>{
+      e.preventDefault();
+      const w=self.track.clientWidth||800;
+      if(e.ctrlKey||e.metaKey){const r=self.track.getBoundingClientRect(); self.zoomAt(e.deltaY<0?1.25:1/1.25,e.clientX-r.left);}
+      else{self.viewStart+=(Math.abs(e.deltaX)>=Math.abs(e.deltaY)?e.deltaX:e.deltaY)/self.pxPerMs; self.fitMode=false; self.clampView(w/self.pxPerMs); self.render();}
+    },{passive:false});
+
+    let rT=null;
+    window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(self.fitMode)self.fit();self.render();},120);});
+  },
+
+  get pxPerMs() { return ((this.track&&this.track.clientWidth)||800)/this.span*this.zoom; },
+
+  fit() {
+    const now=Date.now();
+    let mn=now,mx=now;
+    tasks.forEach(t=>{const d=new Date(t.deadline).getTime(); if(d<mn)mn=d; if(d>mx)mx=d;});
+    if(mx-mn<7200000){const c=(mn+mx)/2; mn=c-3600000; mx=c+3600000;} // single/few tasks: keep a visible span
+    const pad=(mx-mn)*0.1;
+    this.span=(mx-mn)+2*pad;
+    this.viewStart=mn-pad;
+  },
+
+  zoomAt(factor,anchorPx) {
+    const w=this.track.clientWidth||800, a=(anchorPx==null?w/2:anchorPx);
+    const anchorMs=this.viewStart+a/this.pxPerMs;
+    this.zoom=Math.min(32,Math.max(0.15,this.zoom*factor));
+    this.viewStart=anchorMs-a/this.pxPerMs;
+    this.fitMode=false;
+    this.clampView(w/this.pxPerMs);
+    this.render();
+  },
+
+  clampView(effSpan) {
+    if(!tasks.length)return;
+    let mn=Infinity,mx=-Infinity;
+    tasks.forEach(t=>{const d=new Date(t.deadline).getTime(); if(d<mn)mn=d; if(d>mx)mx=d;});
+    const DAY=86400000, lo=mn-7*DAY, hi=mx+7*DAY-effSpan;
+    if(hi>lo)this.viewStart=Math.min(hi,Math.max(lo,this.viewStart));
+  },
+
+  pickStep(effSpan) {
+    const steps=[3600000,3*3600000,6*3600000,12*3600000,86400000,2*86400000,7*86400000,14*86400000];
+    for(const s of steps){if(s*this.pxPerMs>=80)return s;}
+    return steps[steps.length-1];
+  },
+
+  render() {
+    if(!this.track)return;
+    if(this.fitMode)this.fit();
+    const w=this.track.clientWidth||800, now=Date.now();
+    const effSpan=w/this.pxPerMs;
+    let html='<div class="tl-past"></div><div class="tl-axis"></div><div class="tl-zone tl-zone--past">◂ PAST</div><div class="tl-zone tl-zone--future">UPCOMING ▸</div>';
+    if(!tasks.length){
+      html+='<div class="tl-empty">// no tasks to plot //</div>';
+      this.track.innerHTML=html; this.hideTooltip(); return;
+    }
+    // Scale ticks: hour-ish steps when zoomed in, day/week steps when zoomed out; midnights bold with a date
+    const step=this.pickStep(effSpan);
+    for(let t=Math.ceil(this.viewStart/step)*step; t<this.viewStart+effSpan; t+=step){
+      const d=new Date(t), mid=step<86400000&&d.getHours()===0&&d.getMinutes()===0;
+      const label=mid||step>=86400000
+        ? d.toLocaleDateString('en-US',{month:'short',day:'numeric'})
+        : String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+      html+=`<div class="tl-tick${mid?' midnight':''}" style="left:${((t-this.viewStart)*this.pxPerMs).toFixed(1)}px;"><div class="tl-tick-label">${label}</div></div>`;
+    }
+    // Task nodes + collision-staggered name labels above the axis
+    const sorted=[...tasks].sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
+    const rows=[[],[]];
+    sorted.forEach(t=>{
+      const dl=new Date(t.deadline).getTime(), x=(dl-this.viewStart)*this.pxPerMs;
+      if(x<-100||x>w+100)return;
+      const catIdx=categories.indexOf(t.category);
+      const col=catIdx>=0?CAT_COLORS[catIdx%5]:'#8ec07c';
+      const ov=!t.completed&&dl<now;
+      html+=`<div class="tl-node${ov?' overdue':''}${t.completed?' completed':''}" data-id="${t.id}" style="left:${x.toFixed(1)}px;--tl-cat:${ov?'#cc241d':col};"></div>`;
+      const lw=Math.min(180,22+(t.name||'').length*7.2);
+      let row=-1;
+      for(let r=0;r<2;r++){
+        const lo=x-lw/2, hi=x+lw/2;
+        if(!rows[r].some(iv=>lo<iv[1]&&hi>iv[0])){rows[r].push([lo,hi]); row=r; break;}
+      }
+      if(row<0)return; // both label rows taken: dot stays, tooltip still carries the name
+      const lc=ov?'#cc241d':col, stemH=16+row*30;
+      const lx=Math.max(lw/2+4,Math.min(w-lw/2-4,x));
+      html+=`<div class="tl-stem${t.completed?' completed':''}" style="left:${x.toFixed(1)}px;height:${stemH}px;"></div>`;
+      html+=`<div class="tl-label${t.completed?' completed':''}" data-id="${t.id}" style="left:${lx.toFixed(1)}px;bottom:calc(50% + ${stemH}px);border-color:${lc};color:${lc};">${escHtml(t.name)}</div>`;
+    });
+    // NOW marker + past shade
+    const nowX=(now-this.viewStart)*this.pxPerMs;
+    html+=`<div class="tl-now${nowX>w-80?' flip':''}${(nowX<-2||nowX>w+2)?' offview':''}" style="left:${nowX.toFixed(1)}px;"><span class="tl-now-label">NOW</span></div>`;
+    this.track.innerHTML=html;
+    this.track.querySelector('.tl-past').style.width=Math.max(0,Math.min(nowX,w))+'px';
+    if(this.tooltipId)this.positionTooltip();
+  },
+
+  tick() {
+    if(!this.track)return;
+    const now=Date.now(), w=this.track.clientWidth||800;
+    const nowX=(now-this.viewStart)*this.pxPerMs;
+    if(this.fitMode&&nowX>w){this.fit();this.render();return;} // idle drift: NOW left the view → refit once
+    const nowEl=this.track.querySelector('.tl-now');
+    if(nowEl){nowEl.style.left=nowX.toFixed(1)+'px'; nowEl.classList.toggle('offview',nowX<-2||nowX>w+2); nowEl.classList.toggle('flip',nowX>w-80);}
+    const pastEl=this.track.querySelector('.tl-past');
+    if(pastEl)pastEl.style.width=Math.max(0,Math.min(nowX,w))+'px';
+    // Flip nodes to overdue the moment their deadline passes
+    this.track.querySelectorAll('.tl-node').forEach(el=>{
+      const t=tasks.find(x=>x.id===el.dataset.id); if(!t)return;
+      const dl=new Date(t.deadline).getTime();
+      const ov=!t.completed&&dl<now;
+      if(ov!==el.classList.contains('overdue')){
+        el.classList.toggle('overdue',ov);
+        const catIdx=categories.indexOf(t.category);
+        const col=catIdx>=0?CAT_COLORS[catIdx%5]:'#8ec07c';
+        el.style.setProperty('--tl-cat',ov?'#cc241d':col);
+        const lab=this.track.querySelector(`.tl-label[data-id="${t.id}"]`);
+        if(lab){lab.style.borderColor=ov?'#cc241d':col; lab.style.color=ov?'#cc241d':col;}
+      }
+    });
+    // Live countdown inside an open tooltip
+    if(this.tooltipId){
+      const t=tasks.find(x=>x.id===this.tooltipId);
+      if(!t){this.hideTooltip();return;}
+      const st=this.tooltip.querySelector('.tl-tt-status');
+      if(st)st.innerHTML=this.statusHtml(t,now);
+    }
+  },
+
+  statusHtml(t,now) {
+    const dl=new Date(t.deadline).getTime(); now=now||Date.now();
+    if(t.completed)return '<span style="color:#8ec07c;">✓ COMPLETED</span>';
+    if(dl<now)return `<span style="color:#cc241d;">// OVERDUE ${fmtCountdown(now-dl)} //</span>`;
+    return `<span style="color:#8ec07c;">// remaining ${fmtCountdown(dl-now)} //</span>`;
+  },
+
+  showTooltip(nodeEl) {
+    const t=tasks.find(x=>x.id===nodeEl.dataset.id); if(!t)return;
+    this.tooltipId=t.id;
+    const catIdx=categories.indexOf(t.category);
+    const col=catIdx>=0?CAT_COLORS[catIdx%5]:'#8ec07c';
+    this.tooltip.innerHTML=`<div class="tl-tt-name">${escHtml(t.name)}</div><div class="tl-tt-meta"><span class="tl-tt-cat" style="border-color:${col};color:${col};">${escHtml(t.category)}</span><span class="tl-tt-date">${fmtDate(t.deadline)}</span></div><div class="tl-tt-status">${this.statusHtml(t)}</div>`;
+    this.tooltip.style.display='block';
+    this.positionTooltip(nodeEl);
+    const card=document.querySelector(`.task-card[data-id="${t.id}"]`);
+    if(card)card.classList.add('tl-hover');
+  },
+
+  positionTooltip(nodeEl) {
+    const n=nodeEl||this.track.querySelector(`.tl-node[data-id="${this.tooltipId}"]`);
+    if(!n){this.hideTooltip();return;}
+    const body=this.tooltip.parentElement, r=n.getBoundingClientRect(), b=body.getBoundingClientRect();
+    const tw=this.tooltip.offsetWidth, th=this.tooltip.offsetHeight;
+    let left=Math.max(8,Math.min(b.width-tw-8,r.left-b.left+r.width/2));
+    let top=r.top-b.top-th-10;
+    if(top<4)top=r.bottom-b.top+10;
+    this.tooltip.style.left=left+'px';
+    this.tooltip.style.top=top+'px';
+  },
+
+  hideTooltip() {
+    this.tooltipId=null;
+    if(this.tooltip)this.tooltip.style.display='none';
+    document.querySelectorAll('.task-card.tl-hover').forEach(el=>el.classList.remove('tl-hover'));
+  },
+
+  focusTask(id) {
+    const card=document.querySelector(`.task-card[data-id="${id}"]`);
+    if(!card)return;
+    card.scrollIntoView({behavior:'smooth',block:'center'});
+    card.classList.remove('tl-flash'); void card.offsetWidth; card.classList.add('tl-flash');
+    setTimeout(()=>card.classList.remove('tl-flash'),1300);
+  }
+};
 
 // ── Lightweight per-second tick (NO full re-render) ──
 function tick() {
@@ -707,6 +1011,7 @@ function tick() {
     }
   });
 
+  TimelineView.tick();
   TimerManager.update();
 
   // Clock with animated digits
@@ -759,7 +1064,7 @@ document.addEventListener('touchend',()=>{if(dragTarget){dragTarget.classList.re
 // ════════════════════════════════════════
 // INITIALIZATION & EVENT BINDINGS
 // ════════════════════════════════════════
-loadData(); CookieStore.updateStatusUI(); showCookieBanner(); window._taskCountdownDisplays=new Map(); renderTasks(); TimerManager.init(); window._clockAnim=new AnimatedTimeDisplay('appClock','00:00:00');setInterval(tick,1000);
+loadData(); CookieStore.updateStatusUI(); showCookieBanner(); window._taskCountdownDisplays=new Map(); TimelineView.init(); renderTasks(); TimerManager.init(); window._clockAnim=new AnimatedTimeDisplay('appClock','00:00:00');setInterval(tick,1000);
 
 const now=new Date(), pad=n=>String(n).padStart(2,'0');
 document.getElementById('tmTaskDeadline').min=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
