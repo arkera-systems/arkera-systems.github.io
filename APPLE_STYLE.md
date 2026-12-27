@@ -1,0 +1,137 @@
+# APPLE_STYLE.md — apple.com styling & motion audit
+
+Fetched 2026-12-27 with a Safari UA: homepage HTML (`/`, 259 KB) plus its six stylesheets —
+`globalheader.css` (170 KB), `ac-globalfooter.built.css`, `ac-localnav.built.css`,
+`main.built.css`, `homepage.built.css`, `home-gallery.built.css`. Every value below is verbatim
+from those files (minified, single-line) unless marked *derived*. This file supersedes `DESIGN.md`
+where they conflict; deltas are listed in §8.
+
+## 1. Fonts
+
+- Apple ships **SF Pro v3 as a webfont**: `/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3`.
+- Stacks (verbatim): Display `SF Pro Display,SF Pro Icons,Helvetica Neue,Helvetica,Arial,sans-serif`;
+  Text `SF Pro Text,SF Pro Icons,Helvetica Neue,Helvetica,Arial,sans-serif`; locale variants prepend
+  `SF Pro SC/TC/JP/KR/TH/HK/AR…` ahead of the latin faces.
+- The ICT estate keeps a **local** stack with the same leading family names
+  (`"SF Pro Display"/"SF Pro Text",system-ui,…`). Rationale: hot-linking Apple's licensed webfont CDN
+  from a third-party site is a licensing risk and a network cost; on Apple devices the local stack
+  resolves to the real SF Pro anyway. Non-Apple devices get system-ui instead of Helvetica Neue.
+
+## 2. Typography scale (verbatim)
+
+| role | size / line-height / weight / tracking | breakpoints |
+|---|---|---|
+| body | 17px / 1.4705882353 / 400 / −.022em | all |
+| body-reduced | 14px / 1.4285914286 / 400 / −.016em | — |
+| tile-headline (hero h1) | 56px / 1.0714285714 / 600 / −.005em | ≤1068px: 48px / 1.0834933333 / −.002em |
+| headline (section h2) | 48px / 1.0834933333 / 600 / −.002em | ≤1068px: 40px / 1.1 / 0em; ≤734px: 32px / 1.125 / **+.002em** |
+| callout | 28px / 1.1428571429 / 600 / **+.007em** | ≤1068px: 28px |
+| button | 14px / 1.2857742857 / 400 / −.016em | hero button: 17px / 1.1764805882 / −.022em |
+| nav link | 12px / 1 / 400 / −.01em | mobile menu link: 28px; logo link 17–19px |
+| footer | 12 / 14 / 19 / 21px | — |
+
+Note the two places Apple goes **positive** on tracking (32px headline +.002em, 28px callout +.007em);
+negative tracking is not universal on apple.com.
+
+## 3. Colour & surfaces
+
+- Links `#0066cc`; ink `#1d1d1f`; secondary `#333336` (light nav) / `#E8E8ED`.
+- Buttons — fill blue: base `rgb(0,113,227)` `#0071e3`, hover `#0076DF`, active `#006EDB`.
+  Dark fill: `#1d1d1f` → hover `#272729` → active `#18181A`. Light fill: `#f5f5f7` → hover `#EDEDF2`.
+  Hover is a **colour step**, never a transform: `.button:hover{background:var(--sk-button-background-hover…);color:…}`.
+- Focus ring: `outline:2px solid #0071e3`, `outline-offset:1px` (buttons: 3px).
+- Nav surface: dark `rgba(22,22,23,.8)` / `.88`; light `rgba(250,250,252,.8)` / `.92`;
+  scrims `rgba(232,232,237,.4)`, `rgba(0,0,0,.4)`; hover fill `rgba(255,255,255,.08)`.
+- Nav links `rgba(255,255,255,.8)` → hover/focus `#FFFFFF` (light nav: `rgba(0,0,0,.8)` → `#000`).
+- **Shadows: exactly one on the whole homepage** — `box-shadow:3px 5px 30px rgba(0,0,0,.22)`,
+  on the floating flyout/menu panel. Cards and surfaces are shadow-free.
+- Backdrop filters: `saturate(180%) blur(20px)` (nav), `blur(20px)`, plus tokenised
+  `--globalnav-backdrop-filter` / dotnav-scrim variants that fall back to `none`.
+
+## 4. Global nav mechanics
+
+- Height `44px` (48px under text-zoom); local sub-nav 52px (48px variant).
+- Background `var(--globalnav-background)` + `backdrop-filter:saturate(180%) blur(20px)`.
+- Link choreography: at rest `transition:opacity .24s cubic-bezier(.4,0,.6,1) 80ms,
+  visibility .24s step-start 80ms`; when a flyout opens the top-level links fade out with
+  `opacity .24s cubic-bezier(.4,0,.6,1), visibility .24s step-end`.
+- Flyout panel: `max-height 320ms cubic-bezier(0.4,0,0.6,1)` with a `240ms` delay on the closing
+  variant and `visibility 0s linear 1s/0s` guards; carries the single page shadow.
+- Chevron hover micro-interaction: `@keyframes globalnav-chevron-slide-in-hover
+  {0%{opacity:0;transform:translate(-4px)} to{opacity:1;transform:translate(0)}}`,
+  triggered with `transform .3s cubic-bezier(.25,.1,.3,1)`.
+- Search field: slide/fade keyframes (`globalnav-search-slide-top-to-bottom`,
+  `…-fade-and-slide`) moving `translateY(±shift)` with opacity.
+
+## 5. Motion tokens
+
+| easing | occurrences | where |
+|---|---|---|
+| `cubic-bezier(.4,0,.6,1)` | 122 | the standard curve: colour, opacity, max-height, flyout |
+| `cubic-bezier(.25,.1,.3,1)` | 13 | `transform .3s`, `padding .3s` |
+| `cubic-bezier(0.28, 0.11, 0.32, 1)` | 8 | `background .24s`, `color .24s`, `bottom .24s` |
+| `cubic-bezier(1,.1,0,.3)` | 1 | one-off |
+
+Durations in use: `100ms linear` (press feedback), `240ms` (colour/background, tray link fade),
+`300ms` (transform/padding), `320ms` (max-height, opacity + backdrop-filter), `400ms ease` (opacity).
+Exact transition strings observed include:
+
+```
+color .32s cubic-bezier(.4,0,.6,1)
+color .24s cubic-bezier(0.28, 0.11, 0.32, 1)
+background .24s cubic-bezier(0.28, 0.11, 0.32, 1)
+transform .3s cubic-bezier(.25,.1,.3,1)
+max-height 320ms cubic-bezier(0.4, 0, 0.6, 1) 240ms, visibility 0s linear 1s
+opacity 320ms cubic-bezier(0.4, 0, 0.6, 1), backdrop-filter 320ms cubic-bezier(0.4, 0, 0.6, 1)
+color 20ms cubic-bezier(.4,0,.6,1), background-color 20ms …, fill 20ms …
+```
+
+`scale()` appears only as `.8/0/1` (dot-nav dots, search icon) — **buttons never scale on press**.
+The homepage CSS contains **no scroll-triggered reveals** (no opacity/transform transitions on page
+content, no IntersectionObserver reveal classes) and **no `prefers-reduced-motion` block**;
+motion lives in the nav, flyouts, carousel and hover states.
+
+## 6. Keyframes (verbatim names)
+
+`globalnav-fade-in` (opacity 0→1), `globalnav-chevron-slide-in-hover`, `globalnav-chevron-hover-off`,
+`globalnav-search-slide-top-to-bottom` / `-bottom-to-top`, `globalnav-search-input-intro` / `-outro`,
+`globalnav-search-fade-and-slide(-to-close)`, `globalnav-search-fade`, `globalnav-scrim-height-change`,
+`globalnav-flyout-slide-forward-previous` / `-next`, `…-back-previous` / `-next`,
+`dotnav-timed-dot-shrink` / `-expand`, `dotnav-timed-animation`, `segment-out`,
+`progress-indicator-animating`.
+
+## 7. Applied to the ICT estate
+
+| surface | before (DESIGN.md-era estate) | now (apple.com-precise) |
+|---|---|---|
+| nav background | solid `#000` | `rgba(22,22,23,.8)` + `saturate(180%) blur(20px)` |
+| nav link hover | white (kept) | white, plus `color .32s var(--ease-std)` transition |
+| pill / primary button | `#0066cc` base, `#0071e3` hover, `scale(.95)` press | `#0071e3` → hover `#0076df` → active `#006edb`; radius `980px`; 17px/1.1764805882/−.022em; padding 12px 22px; min-width 70px; no scale |
+| filter chips / fbtn | `transform .12s` + `scale(.95)` press | `background-color .24s var(--ease-emph)` + border-color step; no scale |
+| focus ring | 2px, offset 2px everywhere | 2px `#0071e3`, offset 1px (3px on buttons) |
+| mobile tray | `display:none/flex` snap | opacity `.32s var(--ease-std)` + `visibility` step guard, links fade `.24s` at `80ms` (Apple flyout choreography), panel shadow `3px 5px 30px rgba(0,0,0,.22)` |
+| details caret | `transform .15s` rotate | `transform .3s var(--ease-soft)` rotate + `chevron-in` slide-in keyframe on hover (closed state only) |
+| headline ladder | 56 / 34 / 28 | 56 / 48 / 40 / 32 with Apple's exact line-heights and per-breakpoint tracking (incl. +.002em @32, +.007em on 28px callout) |
+| body line-height | 1.5 | 1.4705882353 |
+| reduced motion | transitions off | transitions **and animations** off |
+| sql.html | its own inline system | same nav/tray/button/chip/focus/motion tokens mirrored in its `:root` |
+
+## 8. Deltas vs DESIGN.md
+
+1. **Nav is translucent + blurred**, not solid black (`rgba(22,22,23,.8)` + `saturate(180%) blur(20px)`).
+2. **Press = colour step**, not `transform:scale(.95)` — apple.com buttons never scale.
+3. **One soft shadow is allowed** — the floating mobile tray panel gets Apple's single
+   `3px 5px 30px rgba(0,0,0,.22)`; all other surfaces stay shadow-free (confirmed by evidence).
+4. **Headline ladder 56/48/40/32** replaces 56/34/28, including Apple's two positive-tracking
+   exceptions (32px +.002em, 28px callout +.007em) — "negative tracking everywhere" is not true of apple.com.
+5. Motion durations/easings are Apple's (`240/300/320ms`, the four cubic-beziers above), not generic `.2s ease`.
+
+Kept from DESIGN.md (still true on apple.com): single accent `#0066cc` for links, on-dark `#2997ff`,
+hairline cards, no gradients, weight ladder 300/400/600/700, body 17px/−.022em, full-bleed band rhythm.
+
+## 9. Deliberately not adopted
+
+- **SF Pro webfont** from `/wss/fonts` — licensing + perf; local stack is identical on Apple devices (§1).
+- **Carousel dot-nav / search-field keyframes** — the estate has no carousel or search.
+- **Scroll-triggered reveals** — apple.com's homepage has none; inventing them would be *less* faithful.
+- Apple's `prefers-reduced-motion` absence is not copied; the estate keeps its own guard (now covering animations too).
