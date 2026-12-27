@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKDSE ICT — Revision home</title>
+<meta name="description" content="Home for HKDSE ICT revision: a programming hub and a complete SQL reference, with worked examples in pseudocode and Python and curated DSE questions from 2016 to 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230066cc'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='11' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EICT%3C/text%3E%3C/svg%3E">
+<style>
+/* ——— tokens · DESIGN.md ——— */
+:root{
+  --primary:#0066cc;           /* Action Blue */
+  --primary-focus:#0071e3;     /* Focus Blue */
+  --primary-on-dark:#2997ff;   /* Sky Link Blue */
+  --canvas:#ffffff;
+  --parchment:#f5f5f7;
+  --tile-dark:#272729;         /* Near-Black Tile 1 */
+  --black:#000000;
+  --ink:#1d1d1f;
+  --on-dark:#ffffff;
+  --ink-80:#333333;            /* Ink Muted 80 */
+  --ink-48:#7a7a7a;            /* Ink Muted 48 */
+  --hairline:#e0e0e0;
+  --font-display:"SF Pro Display",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-text:"SF Pro Text",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;padding-top:44px;
+  background:var(--canvas);color:var(--ink);
+  font:400 17px/1.47 var(--font-text);letter-spacing:-.374px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--primary-focus);outline-offset:3px;border-radius:4px}
+
+/* ——— global nav ——— */
+.globalnav{position:fixed;top:0;left:0;right:0;height:44px;background:var(--black);z-index:100}
+.globalnav-inner{max-width:1024px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:28px}
+.globalnav-brand{font:600 12px/1 var(--font-text);letter-spacing:-.12px;color:var(--on-dark);white-space:nowrap}
+.globalnav-links{display:flex;align-items:center;gap:20px}
+.globalnav-links a{font:400 12px/1 var(--font-text);letter-spacing:-.12px;color:var(--on-dark);opacity:.92;white-space:nowrap}
+.globalnav-links a:hover{opacity:1}
+.globalnav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.btn-dark{display:inline-block;background:var(--ink);color:var(--on-dark);font:400 14px/1.29 var(--font-text);letter-spacing:-.224px;padding:8px 15px;border-radius:8px;white-space:nowrap}
+.btn-dark:active{transform:scale(.95)}
+.navburger{display:none;background:none;border:0;color:var(--on-dark);font:400 12px/1 var(--font-text);letter-spacing:-.12px;padding:8px 0;cursor:pointer}
+
+/* ——— sub-nav (frosted) ——— */
+.subnav{position:sticky;top:44px;z-index:90;background:rgba(245,245,247,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.subnav-inner{max-width:1024px;height:52px;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.subnav-title{font:600 21px/1.19 var(--font-display);letter-spacing:.231px;color:var(--ink);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* ——— buttons ——— */
+.btn-primary{display:inline-block;background:var(--primary);color:var(--on-dark);font:400 17px/1.24 var(--font-text);letter-spacing:-.374px;padding:11px 22px;border-radius:9999px;white-space:nowrap}
+.btn-primary:active{transform:scale(.95)}
+.btn-primary:focus-visible{outline:2px solid var(--primary-focus);outline-offset:3px}
+.btn-ghost{display:inline-block;background:transparent;color:var(--primary);border:1px solid var(--primary);font:400 17px/1.24 var(--font-text);letter-spacing:-.374px;padding:11px 22px;border-radius:9999px;white-space:nowrap}
+.btn-ghost:active{transform:scale(.95)}
+.btn-ghost:focus-visible{outline:2px solid var(--primary-focus);outline-offset:3px}
+.tile-dark .btn-ghost{color:var(--primary-on-dark);border-color:var(--primary-on-dark)}
+.btn-primary-sm{padding:7px 16px;font-size:14px;letter-spacing:-.224px}
+
+/* ——— tiles ——— */
+.tile{padding:80px 24px}
+.tile-inner{max-width:980px;margin:0 auto;text-align:center}
+.tile-white{background:var(--canvas)}
+.tile-parchment{background:var(--parchment)}
+.tile-dark{background:var(--tile-dark);color:var(--on-dark)}
+.tile-dark .lead{color:var(--on-dark)}
+
+.eyebrow{font:600 14px/1.29 var(--font-text);letter-spacing:-.224px;color:var(--primary);margin-bottom:14px}
+.tile-dark .eyebrow{color:var(--primary-on-dark)}
+
+.hero{padding:104px 24px 88px;text-align:center}
+.hero h1{font:600 56px/1.07 var(--font-display);letter-spacing:-.28px;color:var(--ink);max-width:760px;margin:0 auto 20px;text-wrap:balance}
+.lead{font:400 28px/1.14 var(--font-text);letter-spacing:.196px;color:var(--ink);max-width:640px;margin:0 auto 32px}
+.tile h2{font:600 40px/1.10 var(--font-display);letter-spacing:0;color:var(--ink);max-width:760px;margin:0 auto 16px;text-wrap:balance}
+.tile-dark h2{color:var(--on-dark)}
+.cta-row{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
+
+.linkrow{margin-top:36px;font:400 14px/1.43 var(--font-text);letter-spacing:-.224px;color:var(--ink-48)}
+.linkrow a{color:var(--primary)}
+.linkrow a:hover{text-decoration:underline}
+.tile-dark .linkrow{color:#cccccc}
+.tile-dark .linkrow a{color:var(--primary-on-dark)}
+.linkrow .sep{padding:0 7px}
+
+/* ——— utility card grid ——— */
+.cardgrid{max-width:1080px;margin:48px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:left}
+.card{display:block;background:var(--canvas);border:1px solid var(--hairline);border-radius:18px;padding:24px}
+.card:hover{border-color:#d2d2d7}
+.card h3{font:600 17px/1.24 var(--font-text);letter-spacing:-.374px;color:var(--ink);margin-bottom:8px}
+.card p{font:400 14px/1.43 var(--font-text);letter-spacing:-.224px;color:var(--ink-80);margin-bottom:14px}
+.card .go{font:400 14px/1.43 var(--font-text);letter-spacing:-.224px;color:var(--primary)}
+
+/* ——— footer ——— */
+footer{background:var(--parchment);padding:64px 24px 32px}
+.footer-inner{max-width:1024px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.footer-col h3{font:600 14px/1.29 var(--font-text);letter-spacing:-.224px;color:var(--ink);margin-bottom:10px}
+.footer-col li{font:400 17px/2.41 var(--font-text);letter-spacing:0}
+.footer-col a{color:var(--ink-80)}
+.footer-col a:hover{color:var(--ink)}
+.footer-legal{max-width:1024px;margin:48px auto 0;padding-top:16px;border-top:1px solid var(--hairline);font:400 12px/1.4 var(--font-text);letter-spacing:-.12px;color:var(--ink-48)}
+
+/* ——— responsive ——— */
+@media (max-width:1068px){
+  .hero h1{font-size:40px;line-height:1.10;letter-spacing:0}
+}
+@media (max-width:1023px){
+  .cardgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:833px){
+  .globalnav-links{display:none}
+  .navburger{display:block}
+  .globalnav-inner{gap:16px}
+  .globalnav-links.open{display:flex;flex-direction:column;align-items:flex-start;gap:16px;position:absolute;top:44px;left:0;right:0;background:var(--black);padding:16px 22px 20px}
+  .globalnav-links.open a{font-size:14px;letter-spacing:-.224px}
+}
+@media (max-width:735px){
+  .tile{padding:48px 20px}
+  .hero{padding:64px 20px 56px}
+}
+@media (max-width:640px){
+  .subnav-inner{padding:0 16px;gap:12px}
+  .subnav-title{font-size:17px;letter-spacing:0}
+  .hero h1{font-size:34px;line-height:1.13}
+  .lead{font-size:21px;line-height:1.19;letter-spacing:.231px}
+  .tile h2{font-size:32px;line-height:1.13}
+  .cardgrid{grid-template-columns:1fr;margin-top:40px}
+  .footer-inner{grid-template-columns:1fr}
+  .btn-dark{display:none}
+}
+@media (max-width:419px){
+  .hero h1{font-size:28px}
+  .subnav-title{font-size:15px}
+  .btn-primary-sm{font-size:13px;padding:6px 12px}
+}
+</style>
+</head>
+<body>
+
+<nav class="globalnav" aria-label="Primary">
+  <div class="globalnav-inner">
+    <a class="globalnav-brand" href="./">HKDSE ICT</a>
+    <div class="globalnav-links" id="globalnavlinks">
+      <a href="ict/">Programming</a>
+      <a href="ict/sql.html">Databases</a>
+      <a href="ict/past-papers.html">Past papers</a>
+    </div>
+    <div class="globalnav-right">
+      <a class="btn-dark" href="ict/">Start revising</a>
+      <button class="navburger" aria-expanded="false" aria-controls="globalnavlinks">Menu</button>
+    </div>
+  </div>
+</nav>
+
+<nav class="subnav" aria-label="Revision">
+  <div class="subnav-inner">
+    <span class="subnav-title">Programming &amp; Databases</span>
+    <a class="btn-primary btn-primary-sm" href="ict/">Open the hub</a>
+  </div>
+</nav>
+
+<main>
+
+<section class="tile tile-white hero">
+  <p class="eyebrow">HKDSE ICT · For the 2027 examination</p>
+  <h1>The calm way to revise HKDSE ICT.</h1>
+  <p class="lead">A programming hub and a complete SQL reference — worked examples in pseudocode and Python, and curated DSE questions from 2016 to 2026.</p>
+  <p class="cta-row">
+    <a class="btn-primary" href="ict/">Open the programming hub</a>
+    <a class="btn-ghost" href="ict/sql.html">Open the SQL reference</a>
+  </p>
+</section>
+
+<section class="tile tile-dark">
+  <div class="tile-inner">
+    <p class="eyebrow">Programming · Paper 1 + Paper 2C</p>
+    <h2>Programming, decoded.</h2>
+    <p class="lead">One calm step at a time — the ideas, both notations and the exact traps mark schemes punish, side by side until they stick.</p>
+    <p class="cta-row"><a class="btn-primary" href="ict/">Open the hub</a></p>
+    <p class="linkrow">
+      <a href="ict/concepts.html">Concepts</a><span class="sep">·</span><a href="ict/flowcharts.html">Flowcharts</a><span class="sep">·</span><a href="ict/trace-tables.html">Trace tables</a><span class="sep">·</span><a href="ict/pseudocode.html">Pseudocode</a><span class="sep">·</span><a href="ict/python.html">Python</a><span class="sep">·</span><a href="ict/data-structures.html">Data structures</a><span class="sep">·</span><a href="ict/algorithms.html">Algorithms</a><span class="sep">·</span><a href="ict/past-papers.html">Past papers</a>
+    </p>
+  </div>
+</section>
+
+<section class="tile tile-parchment">
+  <div class="tile-inner">
+    <p class="eyebrow">Elective A · Databases · Paper 1 Section B + Paper 2A</p>
+    <h2>SQL is bigger than the SELECT statement.</h2>
+    <p class="lead">Every command family, keyword and past-paper pattern examinable in HKDSE ICT — with worked HKEAA sample-paper questions.</p>
+    <p class="cta-row"><a class="btn-primary" href="ict/sql.html">Open the SQL reference</a></p>
+    <p class="linkrow">
+      <a href="ict/sql.html#scope">Scope</a><span class="sep">·</span><a href="ict/sql.html#syntax">Syntax</a><span class="sep">·</span><a href="ict/sql.html#traps">Common traps</a><span class="sep">·</span><a href="ict/sql.html#papers">Past papers</a><span class="sep">·</span><a href="ict/sql.html#reference-sheet">Reference sheet</a>
+    </p>
+  </div>
+</section>
+
+<section class="tile tile-white">
+  <div class="tile-inner">
+    <p class="eyebrow">Jump straight in</p>
+    <h2>Every corner of the revision, one click away.</h2>
+  </div>
+  <div class="cardgrid">
+    <a class="card" href="ict/">
+      <h3>Programming hub</h3>
+      <p>The full revision path — habits, topics and practice in one place.</p>
+      <span class="go">Open →</span>
+    </a>
+    <a class="card" href="ict/concepts.html">
+      <h3>Concepts</h3>
+      <p>Control structures, modularity and testing — the ideas behind every answer.</p>
+      <span class="go">Open →</span>
+    </a>
+    <a class="card" href="ict/flowcharts.html">
+      <h3>Flowcharts</h3>
+      <p>Read them and draw them without losing a mark to a wrong symbol.</p>
+      <span class="go">Open →</span>
+    </a>
+    <a class="card" href="ict/trace-tables.html">
+      <h3>Trace tables</h3>
+      <p>Predict, then check — the skill the exam actually rewards.</p>
+      <span class="go">Open →</span>
+    </a>
+    <a class="card" href="ict/pseudocode.html">
+      <h3>Pseudocode</h3>
+      <p>The exam notation, line by line, with the traps that cost marks.</p>
+      <span class="go">Open →</span>
+    </a>
+    <a class="card" href="ict/python.html">
+      <h3>Python</h3>
+      <p>The same ideas, in real code — with the constructs the paper assumes.</p>
+      <span class="go">Open →</span>
+    </a>
+    <a class="card" href="ict/data-structures.html">
+      <h3>Data structures</h3>
+      <p>Arrays, stacks and the other structures, mapped to real questions.</p>
+      <span class="go">Open →</span>
+    </a>
+    <a class="card" href="ict/algorithms.html">
+      <h3>Algorithms</h3>
+      <p>Search and sort patterns — and where efficiency earns marks.</p>
+      <span class="go">Open →</span>
+    </a>
+    <a class="card" href="ict/past-papers.html">
+      <h3>Past papers</h3>
+      <p>32 curated questions from 2016 to 2026, sorted by topic and level.</p>
+      <span class="go">Open →</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h3>Programming</h3>
+      <ul>
+        <li><a href="ict/concepts.html">Concepts</a></li>
+        <li><a href="ict/flowcharts.html">Flowcharts</a></li>
+        <li><a href="ict/trace-tables.html">Trace tables</a></li>
+        <li><a href="ict/pseudocode.html">Pseudocode</a></li>
+        <li><a href="ict/python.html">Python</a></li>
+        <li><a href="ict/data-structures.html">Data structures</a></li>
+        <li><a href="ict/algorithms.html">Algorithms</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Practice</h3>
+      <ul>
+        <li><a href="ict/past-papers.html">Past-paper hub</a></li>
+        <li><a href="ict/papers-python.html">Papers: Python</a></li>
+        <li><a href="ict/papers-pseudocode.html">Papers: Pseudocode</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Databases</h3>
+      <ul>
+        <li><a href="ict/sql.html">The complete SQL reference</a></li>
+        <li><a href="ict/sql.html#scope">Scope</a></li>
+        <li><a href="ict/sql.html#syntax">Syntax</a></li>
+        <li><a href="ict/sql.html#traps">Common traps</a></li>
+        <li><a href="ict/sql.html#papers">Past papers</a></li>
+        <li><a href="ict/sql.html#reference-sheet">Reference sheet</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-legal">An independent study aid for HKDSE ICT candidates. Not affiliated with or endorsed by the Hong Kong Examinations and Assessment Authority. © 2026 arkera-systems</p>
+</footer>
+
+<script>
+const burger=document.querySelector('.navburger');
+const links=document.getElementById('globalnavlinks');
+burger.addEventListener('click',()=>{
+  const open=links.classList.toggle('open');
+  burger.setAttribute('aria-expanded',String(open));
+});
+links.addEventListener('click',e=>{
+  if(e.target.tagName==='A'){
+    links.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+  }
+});
+</script>
+
+</body>
+</html>
