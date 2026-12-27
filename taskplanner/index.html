@@ -802,7 +802,14 @@ const TimelineView = {
       e.preventDefault();
       const w=self.track.clientWidth||800;
       if(e.ctrlKey||e.metaKey){const r=self.track.getBoundingClientRect(); self.zoomAt(e.deltaY<0?1.25:1/1.25,e.clientX-r.left);}
-      else{self.viewStart+=(Math.abs(e.deltaX)>=Math.abs(e.deltaY)?e.deltaX:e.deltaY)/self.pxPerMs; self.fitMode=false; self.clampView(w/self.pxPerMs); self.render();}
+      else{
+        // Pan as a fraction of the visible span, not a fixed ms-per-pixel: a fixed jump
+        // skips months or years per wheel notch at zoomed-out scales and reshuffles ticks.
+        let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+        if(e.deltaMode===1)d*=16; else if(e.deltaMode===2)d*=(self.track.clientHeight||600);
+        self.viewStart+=(w/self.pxPerMs)*d/1000; // ~10% of the view per 100px notch
+        self.fitMode=false; self.clampView(w/self.pxPerMs); self.render();
+      }
     },{passive:false});
 
     let rT=null;
@@ -839,10 +846,24 @@ const TimelineView = {
     if(hi>lo)this.viewStart=Math.min(hi,Math.max(lo,this.viewStart));
   },
 
-  pickStep(effSpan) {
-    const steps=[3600000,3*3600000,6*3600000,12*3600000,86400000,2*86400000,7*86400000,14*86400000];
-    for(const s of steps){if(s*this.pxPerMs>=80)return s;}
+  // Calendar-aware tick ladder: hour → day → month → year, first step whose pixel
+  // spacing clears the label. Month/year steps are calendar-anchored, not fixed-ms.
+  pickStep() {
+    const DAY=86400000, MO=30.44*DAY, Y=365.25*DAY;
+    const steps=[
+      {kind:'h',n:1},{kind:'h',n:3},{kind:'h',n:6},{kind:'h',n:12},
+      {kind:'d',n:1},{kind:'d',n:2},{kind:'d',n:7},
+      {kind:'mo',n:1},{kind:'mo',n:3},{kind:'mo',n:6},
+      {kind:'y',n:1},{kind:'y',n:5},{kind:'y',n:10},
+    ];
+    const msOf=s=>s.kind==='h'?s.n*3600000:s.kind==='d'?s.n*DAY:s.kind==='mo'?s.n*MO:s.n*Y;
+    for(const s of steps){if(msOf(s)*this.pxPerMs>=90)return s;}
     return steps[steps.length-1];
+  },
+
+  // Day label; year appended once the view crosses a year boundary
+  fmtDay(d,crossYear) {
+    return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+(crossYear?', '+d.getFullYear():'');
   },
 
   render() {
@@ -855,26 +876,38 @@ const TimelineView = {
       html+='<div class="tl-empty">// no tasks to plot //</div>';
       this.track.innerHTML=html; this.hideTooltip(); return;
     }
-    // Scale ticks: hour-ish steps when zoomed in, day/week steps when zoomed out.
-    // Grid anchored to LOCAL midnight (week steps to Monday) so date labels sit on real
-    // day boundaries in the viewer's timezone — an epoch/UTC grid would drift by the UTC offset.
-    const step=this.pickStep(effSpan), DAY=86400000;
+    // Ticks on real local boundaries: local midnight (hours bold dates at midnights,
+    // week steps on Mondays), 1st of month, Jan 1. Labels carry the year when the view
+    // crosses a year boundary: month steps "Dec 2026", year steps "2026".
+    const st=this.pickStep();
+    const crossYear=new Date(this.viewStart).getFullYear()!==new Date(this.viewStart+effSpan).getFullYear();
     const cur=new Date(this.viewStart); cur.setHours(0,0,0,0);
-    if(step>=7*DAY){while(cur.getDay()!==1)cur.setDate(cur.getDate()-1);} // weekly ticks land on Mondays
+    if(st.kind==='mo')cur.setDate(1);
+    else if(st.kind==='y')cur.setMonth(0,1);
+    else if(st.kind==='d'&&st.n>=7){while(cur.getDay()!==1)cur.setDate(cur.getDate()-1);}
     const endT=this.viewStart+effSpan;
-    while(cur.getTime()<this.viewStart){
-      if(step>=DAY)cur.setDate(cur.getDate()+Math.round(step/DAY));
-      else cur.setHours(cur.getHours()+step/3600000);
-    }
+    const advance=()=>{
+      if(st.kind==='h')cur.setHours(cur.getHours()+st.n);
+      else if(st.kind==='d')cur.setDate(cur.getDate()+st.n);
+      else if(st.kind==='mo')cur.setMonth(cur.getMonth()+st.n);
+      else cur.setFullYear(cur.getFullYear()+st.n);
+    };
+    while(cur.getTime()<this.viewStart)advance();
+    let lastRight=-Infinity; // label culling: never let two labels overlap
     for(; cur.getTime()<=endT; ){
-      const t=cur.getTime(), dayStep=step>=DAY;
-      const mid=!dayStep&&cur.getHours()===0&&cur.getMinutes()===0;
-      const label=mid||dayStep
-        ? cur.toLocaleDateString('en-US',{month:'short',day:'numeric'})
-        : String(cur.getHours()).padStart(2,'0')+':'+String(cur.getMinutes()).padStart(2,'0');
-      html+=`<div class="tl-tick${mid?' midnight':''}" style="left:${((t-this.viewStart)*this.pxPerMs).toFixed(1)}px;"><div class="tl-tick-label">${label}</div></div>`;
-      if(dayStep)cur.setDate(cur.getDate()+Math.round(step/DAY));
-      else cur.setHours(cur.getHours()+step/3600000);
+      const t=cur.getTime();
+      const mid=st.kind==='h'&&cur.getHours()===0&&cur.getMinutes()===0;
+      let label;
+      if(st.kind==='h')label=mid?this.fmtDay(cur,crossYear):String(cur.getHours()).padStart(2,'0')+':'+String(cur.getMinutes()).padStart(2,'0');
+      else if(st.kind==='d')label=this.fmtDay(cur,crossYear);
+      else if(st.kind==='mo')label=crossYear?cur.toLocaleDateString('en-US',{month:'short'})+' '+cur.getFullYear():cur.toLocaleDateString('en-US',{month:'short'});
+      else label=String(cur.getFullYear());
+      const x=(t-this.viewStart)*this.pxPerMs;
+      const est=label.length*6.6+10;
+      const showLabel=x-est/2>lastRight+4;
+      if(showLabel)lastRight=x+est/2;
+      html+=`<div class="tl-tick${mid?' midnight':''}" style="left:${x.toFixed(1)}px;">${showLabel?`<div class="tl-tick-label">${label}</div>`:''}</div>`;
+      advance();
     }
     // Task nodes + collision-staggered name labels above the axis
     const sorted=[...tasks].sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
