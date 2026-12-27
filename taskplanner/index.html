@@ -918,7 +918,8 @@ const TimelineView = {
       const catIdx=categories.indexOf(t.category);
       const col=catIdx>=0?CAT_COLORS[catIdx%5]:'#8ec07c';
       const ov=!t.completed&&dl<now;
-      html+=`<div class="tl-node${ov?' overdue':''}${t.completed?' completed':''}" data-id="${t.id}" style="left:${x.toFixed(1)}px;--tl-cat:${ov?'#cc241d':col};"></div>`;
+      // Overdue keeps its category color; the pulsing halo (.overdue) carries the status
+      html+=`<div class="tl-node${ov?' overdue':''}${t.completed?' completed':''}" data-id="${t.id}" style="left:${x.toFixed(1)}px;--tl-cat:${col};"></div>`;
       const lw=Math.min(180,22+(t.name||'').length*7.2);
       let row=-1;
       for(let r=0;r<2;r++){
@@ -926,7 +927,7 @@ const TimelineView = {
         if(!rows[r].some(iv=>lo<iv[1]&&hi>iv[0])){rows[r].push([lo,hi]); row=r; break;}
       }
       if(row<0)return; // both label rows taken: dot stays, tooltip still carries the name
-      const lc=ov?'#cc241d':col, stemH=16+row*30;
+      const lc=col, stemH=16+row*30;
       const lx=Math.max(lw/2+4,Math.min(w-lw/2-4,x));
       html+=`<div class="tl-stem${t.completed?' completed':''}" style="left:${x.toFixed(1)}px;height:${stemH}px;"></div>`;
       html+=`<div class="tl-label${t.completed?' completed':''}" data-id="${t.id}" style="left:${lx.toFixed(1)}px;bottom:calc(50% + ${stemH}px);border-color:${lc};color:${lc};">${escHtml(t.name)}</div>`;
@@ -954,12 +955,7 @@ const TimelineView = {
       const dl=new Date(t.deadline).getTime();
       const ov=!t.completed&&dl<now;
       if(ov!==el.classList.contains('overdue')){
-        el.classList.toggle('overdue',ov);
-        const catIdx=categories.indexOf(t.category);
-        const col=catIdx>=0?CAT_COLORS[catIdx%5]:'#8ec07c';
-        el.style.setProperty('--tl-cat',ov?'#cc241d':col);
-        const lab=this.track.querySelector(`.tl-label[data-id="${t.id}"]`);
-        if(lab){lab.style.borderColor=ov?'#cc241d':col; lab.style.color=ov?'#cc241d':col;}
+        el.classList.toggle('overdue',ov); // halo signals overdue; node/label keep their category color
       }
     });
     // Live countdown inside an open tooltip
