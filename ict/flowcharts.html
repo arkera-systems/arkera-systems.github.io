@@ -115,6 +115,7 @@ flowchart TD
       Two exits from a diamond, but the “yes” branch of the <em>found</em> test must also reach the output —
       students often let the found-case fall straight back into the loop. Trace it once with a hit at position 1
       and once with no hit; both paths must end at the same output box.</div>
+    </div>
 
     <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:28px 0 4px" id="fc-swap">C. Swap with a temporary</h3>
     <div class="fc-row"><pre class="mermaid" role="img" aria-label="Flowchart: three-step swap">
@@ -124,8 +125,8 @@ flowchart LR
     <p class="small">Why the third box exists: without <code>temp</code>, the second step destroys the value the third step needs.
     In Python you can write <code>A[i], A[j] = A[j], A[i]</code> — but the exam still asks you to <em>explain</em> why a temp is needed in pseudocode. <a href="python.html#swap">Python swap →</a></p>
 
-    <div class="quiz"><h5>Practice (syllabus-style)</h5><p>PR-FLOW-01 on the practice set: the same “sum 1..N” flowchart. Output for N = 4? What formula does it compute in general?</p>
-      <details><summary>Answer</summary><div class="inner"><p>10; in general N(N+1)/2. Full card: <a href="papers-pseudocode.html#pr-flow-01">papers-pseudocode.html#pr-flow-01</a>.</p></div></details></div></div></div>
+    <div class="quiz" style="grid-column:1/-1"><h5>Practice (syllabus-style)</h5><p>PR-FLOW-01 on the practice set: the same “sum 1..N” flowchart. Output for N = 4? What formula does it compute in general?</p>
+      <details><summary>Answer</summary><div class="inner"><p>10; in general N(N+1)/2. Full card: <a href="papers-pseudocode.html#pr-flow-01">papers-pseudocode.html#pr-flow-01</a>.</p></div></details></div></div>
   </div>
 </section>
 
