@@ -884,7 +884,15 @@ const TimelineView = {
     const cur=new Date(this.viewStart); cur.setHours(0,0,0,0);
     if(st.kind==='mo')cur.setDate(1);
     else if(st.kind==='y')cur.setMonth(0,1);
-    else if(st.kind==='d'&&st.n>=7){while(cur.getDay()!==1)cur.setDate(cur.getDate()-1);}
+    // Pin each lattice to absolute calendar position (epoch parity for even-day steps,
+    // Monday for weeks, month/year index modulo) — anchoring to viewStart's own
+    // day/month/year would re-round the whole mark set at every boundary crossed.
+    if(st.kind==='d'&&st.n>1&&st.n<7){
+      const k=Math.round((cur.getTime()-new Date(2000,0,1).getTime())/86400000);
+      cur.setDate(cur.getDate()-(((k%st.n)+st.n)%st.n));
+    } else if(st.kind==='d'){while(cur.getDay()!==1)cur.setDate(cur.getDate()-1);}
+    else if(st.kind==='mo'&&st.n>1){const m=cur.getFullYear()*12+cur.getMonth(); cur.setMonth(cur.getMonth()-(((m%st.n)+st.n)%st.n));}
+    else if(st.kind==='y'&&st.n>1){cur.setFullYear(cur.getFullYear()-cur.getFullYear()%st.n);}
     const endT=this.viewStart+effSpan;
     const advance=()=>{
       if(st.kind==='h')cur.setHours(cur.getHours()+st.n);
