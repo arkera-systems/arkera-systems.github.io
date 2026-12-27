@@ -855,14 +855,26 @@ const TimelineView = {
       html+='<div class="tl-empty">// no tasks to plot //</div>';
       this.track.innerHTML=html; this.hideTooltip(); return;
     }
-    // Scale ticks: hour-ish steps when zoomed in, day/week steps when zoomed out; midnights bold with a date
-    const step=this.pickStep(effSpan);
-    for(let t=Math.ceil(this.viewStart/step)*step; t<this.viewStart+effSpan; t+=step){
-      const d=new Date(t), mid=step<86400000&&d.getHours()===0&&d.getMinutes()===0;
-      const label=mid||step>=86400000
-        ? d.toLocaleDateString('en-US',{month:'short',day:'numeric'})
-        : String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    // Scale ticks: hour-ish steps when zoomed in, day/week steps when zoomed out.
+    // Grid anchored to LOCAL midnight (week steps to Monday) so date labels sit on real
+    // day boundaries in the viewer's timezone — an epoch/UTC grid would drift by the UTC offset.
+    const step=this.pickStep(effSpan), DAY=86400000;
+    const cur=new Date(this.viewStart); cur.setHours(0,0,0,0);
+    if(step>=7*DAY){while(cur.getDay()!==1)cur.setDate(cur.getDate()-1);} // weekly ticks land on Mondays
+    const endT=this.viewStart+effSpan;
+    while(cur.getTime()<this.viewStart){
+      if(step>=DAY)cur.setDate(cur.getDate()+Math.round(step/DAY));
+      else cur.setHours(cur.getHours()+step/3600000);
+    }
+    for(; cur.getTime()<=endT; ){
+      const t=cur.getTime(), dayStep=step>=DAY;
+      const mid=!dayStep&&cur.getHours()===0&&cur.getMinutes()===0;
+      const label=mid||dayStep
+        ? cur.toLocaleDateString('en-US',{month:'short',day:'numeric'})
+        : String(cur.getHours()).padStart(2,'0')+':'+String(cur.getMinutes()).padStart(2,'0');
       html+=`<div class="tl-tick${mid?' midnight':''}" style="left:${((t-this.viewStart)*this.pxPerMs).toFixed(1)}px;"><div class="tl-tick-label">${label}</div></div>`;
+      if(dayStep)cur.setDate(cur.getDate()+Math.round(step/DAY));
+      else cur.setHours(cur.getHours()+step/3600000);
     }
     // Task nodes + collision-staggered name labels above the axis
     const sorted=[...tasks].sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
