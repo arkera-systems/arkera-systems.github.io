@@ -3,7 +3,12 @@
   // mobile nav
   var burger=document.querySelector('.burger');
   var links=document.querySelector('.navlinks');
-  if(burger&&links){burger.addEventListener('click',function(){links.classList.toggle('open');});}
+  if(burger&&links){
+    burger.addEventListener('click',function(){
+      var open=links.classList.toggle('open');
+      burger.setAttribute('aria-expanded',open?'true':'false');
+    });
+  }
 
   // active nav link
   var here=location.pathname.split('/').pop()||'index.html';
@@ -68,8 +73,9 @@ if(window.mermaid){
   mermaid.initialize({
     startOnLoad:true, theme:'base',
     themeVariables:{
-      primaryColor:'#ffffff', primaryBorderColor:'#0c0a09', primaryTextColor:'#0c0a09',
-      lineColor:'#0c0a09', fontFamily:'Inter, system-ui, sans-serif', fontSize:'14px'
+      primaryColor:'#ffffff', primaryBorderColor:'#1d1d1f', primaryTextColor:'#1d1d1f',
+      lineColor:'#1d1d1f', fontFamily:'system-ui, -apple-system, "Segoe UI", sans-serif', fontSize:'14px',
+      edgeLabelBackground:'#ffffff'
     },
     flowchart:{htmlLabels:true, curve:'linear'}
   });
