@@ -135,3 +135,45 @@ hairline cards, no gradients, weight ladder 300/400/600/700, body 17px/−.022em
 - **Carousel dot-nav / search-field keyframes** — the estate has no carousel or search.
 - **Scroll-triggered reveals** — apple.com's homepage has none; inventing them would be *less* faithful.
 - Apple's `prefers-reduced-motion` absence is not copied; the estate keeps its own guard (now covering animations too).
+
+## 10. Layout patterns: what the pattern is for → how apple.com incorporates it → how we applied it
+
+Evidence: live-computed styles on apple.com/ipad/ at 1440 (MarcomSection bands, chapter-nav grid, footer),
+plus the built CSS tokens in §3/§5. Each entry states the pattern's job, Apple's observed numbers, and our
+application — including deliberate divergences, because a pattern copied without its purpose is decoration.
+
+1. **Full-bleed tonal bands** — job: split a long page into scannable tiles; tone does the separating,
+   not borders. Apple: section padding 120–144px vertical, bands alternating `#f5f5f7` / `#fafafc` / white.
+   Applied: one CSS scale — `.band{padding:96px 0}` (56px ≤734) and `.hero{padding:72px 0 64px}` (48/40),
+   replacing inline `style="padding:…"` scattered over 10 pages at 0/40/44/48px, which is why rhythm differed
+   per page. Divergence: 96 not 120–144 — our pages stack 6–9 bands vs Apple's 2–4 marketing sections;
+   at 144 the estate would be unscrollable. Consistent rhythm matters more than the marketing number.
+2. **Section headline: left, 48px/52, −.144px tracking** — job: anchor each band with an editorial voice.
+   Apple: `text-align:start` at 48px (measured), never centered inside a band. Applied: `.sec-head` left
+   aligned, ladder already verbatim (§2). No change needed — confirmed against live DOM.
+3. **Centered tile names on product grids** — job: a lineup grid reads as a catalogue of single-line names.
+   Apple: 28px/32, +.196px, centered (measured on iPad Pro/Air/iPad/mini tiles). Divergence: our `.card`
+   headings stay left — Apple centers only short product names; centering multi-line prose hurts scanning.
+4. **Tone separation, hairlines for internal structure** — job: containers separate by background tone;
+   1px hairlines belong *inside* a surface (table rows, footer fine-print, schema fields). Apple: borderless
+   tiles on gray bands; hairlines in tables/footer. Applied: kept — `.card` hairline on white bands matches
+   Apple's bordered-container practice (compare tiles, schema cards); table rows and `.footer__fine` keep
+   hairlines; footer band has no border, matching Apple's `#f5f5f7` footer.
+5. **Footer as a dense footnote block** — job: secondary navigation at a size that never competes with
+   content. Apple: 12px links and 12px column heads on `#f5f5f7`, no top border (measured). Applied:
+   estate `footer.site` links 17px/2.41 → 12px/1.33 with 10px row gaps, heads 14→12, intro 14→12; sql.html
+   mirrors. Five-column grid kept (Apple's desktop footer is also ~5 columns).
+6. **Dense matrices scroll, never compress** — job: keep natural column widths; narrow viewports scroll
+   horizontally (Apple's spec/comparison tables). Applied: `.dt{min-width:760px}` inside the existing
+   `.tbl-scroll`; the two bare `.kwtable`s (algorithms §5, pseudocode §2) wrapped in `.tbl-scroll`;
+   `.pill{white-space:nowrap}` so year chips stop splitting "1 ·" / "2023" onto two lines at 390px.
+   Before: 5 columns squeezed to ~70px with wrapped pills; after: scroller, single-line chips, page overflow 0.
+7. **Tight head→content pairing** — job: a hub header and the list it introduces are one unit; no band
+   padding between them. Apple: section intro flows straight into its grid. Applied: `.band--tight-head`
+   (48px 0 8px; 40/8 ≤734) for the papers topic headers that previously carried inline `40px 0 8px`.
+8. **Constrained measure** — job: keep line length readable. Apple's centered ledes wrap near 600–700px.
+   Applied/kept: hero lede `max-width:680px`, section paragraphs `76ch` (`.band .wrap > p`).
+9. **CTA rows** — job: primary + secondary action side by side, wrapping when narrow. Apple: flex rows with
+   generous gaps (34px measured on the probed hero row; button tokens: 980px radius, 9/16 padding, 14px
+   horizontal margin, 60px min-width basis — already adopted verbatim in §3/§5). Applied: flex centered,
+   12px gap, wraps. Divergence: 12px not 34 — two compact study CTAs, not four marketing buttons.

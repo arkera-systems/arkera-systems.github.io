@@ -18,7 +18,7 @@
 </div></header>
 <div class="wrap crumbs"><a href="index.html">Home</a> › <span>Pseudocode</span></div>
 
-<section class="hero" style="padding:44px 0 36px">
+<section class="hero">
   <div class="wrap">
     <span class="cap">Notation reference</span>
     <h1>Pseudocode: the exam's universal language.</h1>
@@ -29,7 +29,7 @@
 
 <div class="wrap">
 
-<section class="band" id="two-notations" style="padding:48px 0">
+<section class="band" id="two-notations">
   <div class="wrap" style="padding:0">
     <div class="sec-head"><span class="cap">§1</span><h2>Two notations you will meet</h2></div>
     <div class="grid">
@@ -52,11 +52,11 @@
   </div>
 </section>
 
-<section class="band soft" id="keywords" style="padding:48px 0">
+<section class="band soft" id="keywords">
   <div class="wrap" style="padding:0">
     <div class="sec-head"><span class="cap">§2</span><h2>Keyword cheat-sheet</h2>
       <p class="muted">Hover a row to see the two notations align. Every keyword links to its Python twin.</p></div>
-    <table class="kwtable">
+    <div class="tbl-scroll"><table class="kwtable">
       <tr><th>Meaning</th><th>Pseudocode (exam)</th><th>Python</th></tr>
       <tr id="assignment"><td>Assignment</td><td><code>X &lt;- 5</code> &nbsp;(also <code>X := 5</code> in Pascal versions)</td><td><a href="python.html#assign"><code>X = 5</code></a></td></tr>
       <tr><td>Input / Output</td><td><code>INPUT X</code> / <code>OUTPUT X</code> &nbsp;(also <code>READ X</code>, <code>PRINT X</code>)</td><td><a href="python.html#io"><code>X = input()</code> / <code>print(X)</code></a></td></tr>
@@ -89,14 +89,14 @@ ENDFUNCTION</pre></td><td><a href="python.html#functions"><pre>def name(p1, p2):
       <tr><td>Calling a subprogram</td><td><code>name(a, b)</code> — result used as <code>X &lt;- name(a,b)</code></td><td><a href="python.html#functions"><code>X = name(a, b)</code></a></td></tr>
       <tr><td>Integer division / remainder</td><td><code>integral part of (a/b)</code>; <code>remainder of (a/b)</code></td><td><a href="python.html#ops"><code>a // b</code>; <code>a % b</code></a></td></tr>
       <tr><td>String concatenation</td><td><code>S + T</code> when both strings</td><td><a href="python.html#strings"><code>S + T</code> (same!)</a></td></tr>
-    </table>
+     </table></div>
     <div class="callout trap"><span class="cap">Common trap</span>
       <code>FOR i FROM 1 TO 5</code> runs <b>5</b> times (1,2,3,4,5). Python <code>range(1,5)</code> runs <b>4</b> times.
       When translating, add 1 to the stop value — or switch to <code>range(1, 6)</code>. Miss this and every loop answer is off by one.</div>
   </div>
 </section>
 
-<section class="band" id="structures" style="padding:48px 0">
+<section class="band" id="structures">
   <div class="wrap" style="padding:0">
     <div class="sec-head"><span class="cap">§3</span><h2>Control structures, side by side</h2></div>
 
@@ -155,7 +155,7 @@ ENDFUNCTION</pre></div>
   </div>
 </section>
 
-<section class="band soft" id="writing" style="padding:48px 0">
+<section class="band soft" id="writing">
   <div class="wrap" style="padding:0">
     <div class="sec-head"><span class="cap">§4</span><h2>Writing pseudocode in the exam</h2></div>
     <div class="grid">
