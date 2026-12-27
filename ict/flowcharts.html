@@ -34,31 +34,31 @@
     <div class="sec-head"><span class="cap">§1</span><h2>The five symbols</h2></div>
     <div class="grid5">
       <div class="card" style="text-align:center">
-        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#1d1d1f" stroke-width="1.5" fill="#fff">
+        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#d2d2d7" stroke-width="1" fill="#fff">
           <ellipse cx="60" cy="35" rx="42" ry="18"/></g>
           <text x="60" y="40" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="12">START / STOP</text></svg>
         <span class="cap" style="display:block;margin-top:6px">Terminal</span>
         <p class="small muted">Where the chart begins / ends. Always oval.</p></div>
       <div class="card" style="text-align:center">
-        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#1d1d1f" stroke-width="1.5" fill="#fff">
+        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#d2d2d7" stroke-width="1" fill="#fff">
           <path d="M22 20 H98 L86 50 H10 Z"/></g>
           <text x="60" y="40" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="12">INPUT / OUTPUT</text></svg>
         <span class="cap" style="display:block;margin-top:6px">Parallelogram</span>
         <p class="small muted">Data enters or leaves the process.</p></div>
       <div class="card" style="text-align:center">
-        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#1d1d1f" stroke-width="1.5" fill="#fff">
-          <rect x="18" y="16" width="84" height="38" rx="3"/></g>
+        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#d2d2d7" stroke-width="1" fill="#fff">
+          <rect x="18" y="16" width="84" height="38" rx="8"/></g>
           <text x="60" y="40" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="12">PROCESS</text></svg>
         <span class="cap" style="display:block;margin-top:6px">Rectangle</span>
         <p class="small muted">Any calculation or assignment.</p></div>
       <div class="card" style="text-align:center">
-        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#1d1d1f" stroke-width="1.5" fill="#fff">
+        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#d2d2d7" stroke-width="1" fill="#fff">
           <path d="M60 8 L104 35 L60 62 L16 35 Z"/></g>
           <text x="60" y="40" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="12">TEST</text></svg>
         <span class="cap" style="display:block;margin-top:6px">Diamond</span>
         <p class="small muted">One question, two exits: yes / no.</p></div>
       <div class="card" style="text-align:center">
-        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#1d1d1f" stroke-width="1.5" fill="none">
+        <svg viewBox="0 0 120 70" style="width:100%"><g stroke="#7a7a7a" stroke-width="1" fill="none">
           <path d="M27 35 H93 m-8 -5 8 5 -8 5"/></g>
           <text x="60" y="60" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="12">FLOW</text></svg>
         <span class="cap" style="display:block;margin-top:6px">Arrow</span>
@@ -76,7 +76,7 @@
       <p class="muted">Follow the arrows in order. Annotated boxes explain each move.</p></div>
 
     <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:8px 0 4px" id="fc-max">A. Find the largest value</h3>
-    <div class="fc-row"><pre class="mermaid" role="img" aria-label="Flowchart: find maximum in array">
+    <div class="fc-row"><div class="diagram"><pre class="mermaid" role="img" aria-label="Flowchart: find maximum in array">
 flowchart TD
   S([START]) --> R[/"read A[1..N]"/]
   R --> I["i ← 1, m ← 1"]
@@ -88,7 +88,7 @@ flowchart TD
   M --> P
   P --> C
   O --> E([STOP])
-</pre>
+</pre></div>
     <details class="reveal"><summary>Annotated walkthrough</summary>
       <div class="inner"><ol class="steps">
         <li>Read the array (parallelogram — data crossing the border).</li>
@@ -99,7 +99,7 @@ flowchart TD
       </ol></div></details></div>
 
     <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:28px 0 4px" id="fc-search">B. Linear search</h3>
-    <div class="fc-row"><pre class="mermaid" role="img" aria-label="Flowchart: linear search">
+    <div class="fc-row"><div class="diagram"><pre class="mermaid" role="img" aria-label="Flowchart: linear search">
 flowchart TD
   S([START]) --> I["i ← 1, found ← FALSE"]
   I --> C{"i &gt; N ?"}
@@ -110,7 +110,7 @@ flowchart TD
   F --> O
   P --> C
   O --> E([STOP])
-</pre>
+</pre></div>
     <div class="callout trap"><span class="cap">Common trap</span>
       Two exits from a diamond, but the “yes” branch of the <em>found</em> test must also reach the output —
       students often let the found-case fall straight back into the loop. Trace it once with a hit at position 1
@@ -118,10 +118,10 @@ flowchart TD
     </div>
 
     <h3 style="font-family:var(--f-display);font-weight:300;font-size:26px;margin:28px 0 4px" id="fc-swap">C. Swap with a temporary</h3>
-    <div class="fc-row"><pre class="mermaid" role="img" aria-label="Flowchart: three-step swap">
+    <div class="fc-row"><div class="diagram"><pre class="mermaid" role="img" aria-label="Flowchart: three-step swap">
 flowchart LR
   T1["temp ← A[i]"] --> T2["A[i] ← A[j]"] --> T3["A[j] ← temp"]
-</pre>
+</pre></div>
     <p class="small">Why the third box exists: without <code>temp</code>, the second step destroys the value the third step needs.
     In Python you can write <code>A[i], A[j] = A[j], A[i]</code> — but the exam still asks you to <em>explain</em> why a temp is needed in pseudocode. <a href="python.html#swap">Python swap →</a></p>
 

@@ -187,4 +187,14 @@ application — including deliberate divergences, because a pattern copied witho
    rows, seating every 2nd/3rd card 16px low; zeroed inside `.grid/.grid2/.two-col/.grid5` since the grid
    `gap` already spaces rows at every breakpoint. Divergence: sql.html `.grid--2{align-items:start}` and
    papers `.qcols{columns:2}` keep ragged bottoms — stretching a 1837px-vs-1123px code pair would add
-   ~700px of dead space, so masonry is the correct pattern inside those containers.
+   ~700px of dead space, so masonry is the correct pattern inside those containers.11. **Mermaid themed with estate tokens; figures live in estate containers** — job: charts must read as
+   estate diagrams, not library defaults. Apple: flat white surfaces, hairline strokes, one grey for
+   connectors, SF type. Applied: `theme:'base'` + `themeVariables` in `assets/app.js` (node fill
+   `--canvas`, border `--hairline-strong` #d2d2d7, text `--ink`, edges `--ink-48` #7a7a7a, SF Pro Text
+   stack, 14px); `style.css` adds `rx:var(--r-md)` on process rects and 1.5px edge stroke with
+   `!important` — mermaid injects a per-diagram `#mermaid-<id> .edge-thickness-normal{stroke-width:2px}`
+   rule whose ID specificity beats any non-important override. Bare `pre.mermaid` wrapped in `.diagram`
+   cards (flowcharts §2, concepts §6) so figures match the other pages' figure pattern; the §1 symbol
+   legend strokes switched to the same hairline/grey tokens so the key matches rendered nodes.
+   Divergence: process boxes get the 11px soft radius, diamonds/parallelograms stay sharp — shape
+   geometry is flowchart notation, not decoration.

@@ -73,8 +73,8 @@ if(window.mermaid){
   mermaid.initialize({
     startOnLoad:true, theme:'base',
     themeVariables:{
-      primaryColor:'#ffffff', primaryBorderColor:'#1d1d1f', primaryTextColor:'#1d1d1f',
-      lineColor:'#1d1d1f', fontFamily:'system-ui, -apple-system, "Segoe UI", sans-serif', fontSize:'14px',
+      primaryColor:'#ffffff', primaryBorderColor:'#d2d2d7', primaryTextColor:'#1d1d1f',
+      lineColor:'#7a7a7a', fontFamily:'"SF Pro Text",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif', fontSize:'14px',
       edgeLabelBackground:'#ffffff'
     },
     flowchart:{htmlLabels:true, curve:'linear'}

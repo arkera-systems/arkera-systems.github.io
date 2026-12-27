@@ -183,6 +183,9 @@ code{font:400 .88em/1.5 var(--font-mono);background:var(--chip);color:var(--ink)
 pre code,pre.mermaid code{background:none;padding:0;color:inherit}
 pre.mermaid{background:none;padding:0;text-align:center;white-space:normal}
 pre.mermaid svg{display:block;margin:0 auto;max-width:100%;height:auto}
+pre.mermaid rect.basic{rx:var(--r-md)}
+pre.mermaid path.edge-thickness-normal{stroke-width:1.5px!important}
+.fc-row .diagram{margin:0}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--hairline);
   border-radius:var(--r-lg);overflow:hidden;margin:16px 0;background:var(--canvas)}
 .compare > div{padding:16px 18px}

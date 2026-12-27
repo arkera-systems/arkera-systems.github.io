@@ -226,12 +226,12 @@ flowchart TD
 <section class="band soft" id="testing">
   <div class="wrap" style="padding:0">
     <div class="sec-head"><span class="cap">§6</span><h2>Testing, validation and debugging</h2></div>
-    <pre class="mermaid" role="img" aria-label="Validation loop diagram">
+    <div class="diagram"><pre class="mermaid" role="img" aria-label="Validation loop diagram">
 flowchart TD
   R[/"read sc"/] --> C{"sc ≤ 0 OR sc ≥ 100 ?"}
   C -->|yes| R
   C -->|no| A["accept sc"]
-</pre>
+</pre></div>
     <p>The <strong>validation loop</strong> keeps asking until the data is acceptable. The condition inside the loop
     is the <em>negation</em> of the valid range: valid is <code>0 &lt; sc &lt; 100</code>, so the loop runs while
     <code>sc &lt;= 0 or sc &gt;= 100</code>.</p>
