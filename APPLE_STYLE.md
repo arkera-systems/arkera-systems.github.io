@@ -177,3 +177,14 @@ application — including deliberate divergences, because a pattern copied witho
    generous gaps (34px measured on the probed hero row; button tokens: 980px radius, 9/16 padding, 14px
    horizontal margin, 60px min-width basis — already adopted verbatim in §3/§5). Applied: flex centered,
    12px gap, wraps. Divergence: 12px not 34 — two compact study CTAs, not four marketing buttons.
+10. **Figures sized to their content, centred in the column** — job: a diagram reads as a precise figure;
+   dead margin or a clipped glyph undermines it. Apple: illustrations are cropped to their content and
+   centred within the measure. Applied: five SVG viewBoxes trimmed to content bbox + 10px pad with
+   `width`/`height` attrs equal to the viewBox dims (scale stays 1:1): data-structures array/2D/stack/queue
+   and concepts variable boxes. The stack svg was the visible defect — content sat +89px right of centre
+   and clipped 59px at the right edge; the others carried 50–366px of dead space. `.diagram svg{margin:0 auto}`
+   then centres them. Same pass: `.card + .card{margin-top:16px}` (meant for stacked cards) leaked into grid
+   rows, seating every 2nd/3rd card 16px low; zeroed inside `.grid/.grid2/.two-col/.grid5` since the grid
+   `gap` already spaces rows at every breakpoint. Divergence: sql.html `.grid--2{align-items:start}` and
+   papers `.qcols{columns:2}` keep ragged bottoms — stretching a 1837px-vs-1123px code pair would add
+   ~700px of dead space, so masonry is the correct pattern inside those containers.

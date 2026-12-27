@@ -133,6 +133,8 @@ em{color:var(--ink)}
 .sec-head .cap{display:block;margin-bottom:8px}
 .card{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:24px}
 .card + .card{margin-top:16px}
+/* grid gap already spaces rows; the stacking margin would misalign row tops */
+.grid > .card + .card,.grid2 > .card + .card,.two-col > .card + .card,.grid5 > .card + .card{margin-top:0}
 .grid2,.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .grid3,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
