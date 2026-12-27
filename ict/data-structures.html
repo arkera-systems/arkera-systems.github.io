@@ -34,7 +34,8 @@
     <p class="muted" style="max-width:70ch">An array is a row of labelled boxes. The label is the <b>index</b>.
     Two exam realities: legacy pseudocode boxes are numbered <b>from 1</b>; Python and new-syllabus code boxes
     are numbered <b>from 0</b>. The question always tells you which — circle it before you trace.</p>
-    <svg viewBox="0 0 720 150" class="diagram" role="img" aria-label="1-based and 0-based array diagram">
+    <div class="diagram">
+    <svg viewBox="0 0 720 150" width="720" height="150" role="img" aria-label="1-based and 0-based array diagram">
       <text x="10" y="24" class="dlabel">legacy pseudocode (1-based)</text>
       <rect x="10" y="34" width="86" height="44" class="dbox"/>
       <text x="53" y="61" class="dcell">Beef</text>
@@ -48,6 +49,7 @@
       <text x="10" y="130" class="dlabel" style="fill:#7a7a7a">Python / new syllabus (0-based)</text>
       <rect x="10" y="140" width="86" height="0" class="dbox"/><rect x="96" y="140" width="86" height="0" class="dbox"/><rect x="182" y="140" width="86" height="0" class="dbox"/><rect x="268" y="140" width="86" height="0" class="dbox"/>
     </svg>
+    </div>
     <div class="grid" style="margin-top:8px">
       <div class="card"><h3>Reading &amp; writing</h3>
         <pre class="code"><span class="lang">Python</span><span class="c"># Python, 0-based</span>
@@ -82,7 +84,8 @@ B[N-1] = ch</pre>
   <div class="wrap" style="padding:0">
     <div class="sec-head"><span class="cap">§2</span><h2>Two-dimensional arrays</h2>
       <p class="muted">A grid: <code>A[row, col]</code>. Seating plans, game boards, floor plans and maps all use them.</p></div>
-    <svg viewBox="0 0 460 220" class="diagram" role="img" aria-label="2D array grid example">
+    <div class="diagram">
+    <svg viewBox="0 0 460 220" width="460" height="220" role="img" aria-label="2D array grid example">
       <text x="20" y="30" class="didx">j=1</text><text x="92" y="30" class="didx">j=2</text><text x="164" y="30" class="didx">j=3</text><text x="236" y="30" class="didx">j=4</text><text x="308" y="30" class="didx">j=5</text>
       <text x="30" y="62" class="didx">i=1</text><rect x="50" y="44" width="72" height="32" class="dbox"/>
             <text x="86" y="65" class="dcell">1</text><rect x="122" y="44" width="72" height="32" class="dbox"/>
@@ -102,6 +105,7 @@ B[N-1] = ch</pre>
             <text x="374" y="137" class="dcell">15</text>
       <text x="50" y="170" class="dlabel">row 2 runs right-to-left (serpentine)</text>
     </svg>
+    </div>
     <div class="callout idea"><span class="cap">DSE 2023 Q2 flavour</span>
       The floor-plan question stores booth numbers as <code>5*(i-1)+j</code>; the serpentine variant flips odd/even rows.
       Draw the grid and fill 3 cells by hand first — the formula then writes itself.</div>
@@ -111,7 +115,8 @@ B[N-1] = ch</pre>
 <section class="band" id="stacks" style="padding:48px 0">
   <div class="wrap" style="padding:0">
     <div class="sec-head"><span class="cap">§3</span><h2>Stacks — last in, first out</h2></div>
-    <svg viewBox="0 0 420 210" class="diagram" role="img" aria-label="stack diagram">
+    <div class="diagram">
+    <svg viewBox="0 0 420 210" width="420" height="210" role="img" aria-label="stack diagram">
       <rect x="120" y="150" width="180" height="38" class="dbox"/>
       <text x="210" y="174" class="dcell">Bread</text><rect x="120" y="112" width="180" height="38" class="dbox"/>
       <text x="210" y="136" class="dcell">Beef</text><rect x="120" y="74" width="180" height="38" class="dbox"/>
@@ -119,6 +124,7 @@ B[N-1] = ch</pre>
       <text x="330" y="135" class="dlabel">push / pop here (the TOP)</text>
       <text x="330" y="190" class="dlabel" style="fill:#7a7a7a">bottom — untouched</text>
     </svg>
+    </div>
     <div class="grid">
       <div class="card"><h3>Operations</h3>
         <pre class="code"><span class="lang">Python</span>push(S, x)   # put on top
@@ -152,7 +158,8 @@ pop(S)       # take from top
 <section class="band soft" id="queues" style="padding:48px 0">
   <div class="wrap" style="padding:0">
     <div class="sec-head"><span class="cap">§4</span><h2>Queues — first in, first out</h2></div>
-    <svg viewBox="0 0 560 120" class="diagram" role="img" aria-label="queue diagram">
+    <div class="diagram">
+    <svg viewBox="0 0 560 120" width="560" height="120" role="img" aria-label="queue diagram">
       <rect x="20" y="30" width="100" height="44" class="dbox"/>
       <text x="70" y="57" class="dcell">Beef</text><rect x="120" y="30" width="100" height="44" class="dbox"/>
       <text x="170" y="57" class="dcell">Onion</text><rect x="220" y="30" width="100" height="44" class="dbox"/>
@@ -160,6 +167,7 @@ pop(S)       # take from top
       <text x="20" y="100" class="dlabel">deq / pop from FRONT (head H)</text>
       <text x="270" y="100" class="dlabel">enq / push to TAIL</text>
     </svg>
+    </div>
     <div class="grid">
       <div class="card"><h3>Simple array queue</h3>
         <p class="small">Store items in <code>A[H..T]</code>; deq removes A[H] and (in naive versions) shifts everything left —

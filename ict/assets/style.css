@@ -274,7 +274,7 @@ details.step .body{padding:16px}
 /* ---------- diagrams ---------- */
 .diagram{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);
   padding:24px;overflow-x:auto;margin:16px 0}
-.diagram svg{display:block;margin:0 auto}
+.diagram svg{display:block;margin:0 auto;max-width:none}
 .diagram figcaption,.alt{font-size:13px;color:var(--ink-48);margin-top:10px;font-style:italic}
 svg .dbox{fill:var(--canvas);stroke:var(--ink);stroke-width:1.5}
 svg .dcell{font:400 13px/1 var(--font-mono);fill:var(--ink);text-anchor:middle}
